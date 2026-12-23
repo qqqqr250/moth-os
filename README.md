@@ -59,7 +59,17 @@ with the `olddeb-*` update packages already installed:
 
 Add an ext4 partition labelled `persistence` holding a `persistence.conf`
 with the line `/ union`. The default command line already contains
-`persistence`, so changes under `/` survive reboots.
+`persistence`, so changes under `/` survive reboots. On the live medium the
+`olddeb` control center can prepare a USB stick or spare partition for you:
+
+```sh
+sudo olddeb persist-setup          # pick a device interactively
+olddeb status                      # shows Persistence: active after reboot
+```
+
+It erases the chosen device, formats it ext4 as `persistence`, writes
+`/persistence.conf` and asks you to reboot. `--device /dev/sdX` selects one
+directly and `--dry-run` shows the plan without touching anything.
 
 ## Ventoy
 
@@ -98,10 +108,10 @@ low-RAM machines.
 ## Updates
 
 OldDeb's own components (desktop, browser, installer, low-RAM tuning) are
-Debian packages served from the OldDeb apt repository:
+Debian packages served from the signed OldDeb apt repository:
 
 ```
-deb [trusted=yes] https://qqqqr250.github.io/olddeb/repo ./
+deb [signed-by=/usr/share/keyrings/olddeb-archive-keyring.gpg] https://qqqqr250.github.io/olddeb/repo ./
 ```
 
 Installed systems update in place — no reinstall for a new OldDeb release:
@@ -119,16 +129,78 @@ sudo apt install ./olddeb-repo_12.3_all.deb
 sudo olddeb-enable-repo --install
 ```
 
-The repository is unsigned and served over HTTPS; apt trusts it explicitly.
+The repository `Release` is signed, and `olddeb-repo` installs the public
+keyring at `/usr/share/keyrings/olddeb-archive-keyring.gpg`:
+
+```
+OldDeb Archive Signing Key <olddeb@users.noreply.github.com>
+Fingerprint: DC18 1961 AEEF C176 D809  917A 54A9 58D0 051A 5060
+```
+
+`olddeb-enable-repo` rewrites `/etc/apt/sources.list.d/olddeb.list` to the
+`signed-by=` form above. The key is also published at
+<https://qqqqr250.github.io/olddeb/repo/olddeb-archive-keyring.gpg>; check an
+installed copy with
+`gpg --show-keys --with-fingerprint /usr/share/keyrings/olddeb-archive-keyring.gpg`.
 Reinstalling is only needed when the base distribution changes (for example
 Debian 12 → 13).
 
-The current package set is **12.4.1**, which adds the firewall below plus the
-installer-entry and browser-icon fixes. Systems still on 12.3 or 12.4 pick it
-up with the same `sudo apt update && sudo apt upgrade` and a reboot (or
-`sudo systemctl start olddeb-firewall`). Boot-to-desktop applies to new
-installs and the raw images; existing systems keep their login setting (the
-release notes show how to opt in).
+The current package set is **12.5.0**: it carries the graphical installer,
+the `olddeb` control center, hardware-revival presets, the signed repository
+keyring and the desktop additions below. Systems on older package versions
+pick them up with the same `sudo apt update && sudo apt upgrade` and a reboot.
+
+## Control center: `olddeb`
+
+`olddeb` is a small static binary (amd64 and i386, no runtime dependencies)
+that gives the console a single control center:
+
+```sh
+olddeb                    # interactive dashboard (TUI on a terminal)
+olddeb status [--json]    # architecture, memory/zram, firewall, persistence
+olddeb mem top            # top memory processes; sudo olddeb mem drop frees page cache
+olddeb firewall list      # default-deny base rules, persistent and temporary allows
+sudo olddeb firewall allow ssh --temp 30m
+sudo olddeb firewall allow http
+sudo olddeb firewall deny ssh
+olddeb ssh status         # or: sudo olddeb ssh on | off
+sudo olddeb persist-setup
+olddeb preset list
+```
+
+The TUI shows the architecture (i386/amd64, SSE2), zram compression,
+allowed firewall ports and the persistence mode. Up/Down or `j`/`k` select a
+service, Enter toggles its persistent firewall allow, `d` drops page cache,
+`s` toggles SSH, `r` refreshes and `p` starts `persist-setup`. Read-only
+views work without root; changes ask for it (`sudo` or `pkexec olddeb`).
+
+### Hardware-revival presets
+
+`/usr/share/olddeb/presets/*.conf` describes curated package sets, services
+and firewall rules. `olddeb preset list` shows them, `olddeb preset info
+<name>` explains the plan and `sudo olddeb preset apply <name> [--dry-run]`
+installs it:
+
+| Preset | For | Includes |
+|---|---|---|
+| `rescue` | failing disks and rescue work | smartmontools, testdisk, gddrescue, memtester, stress-ng, sleuthkit, cryptsetup, ntfs-3g, dosfstools, e2fsprogs, xfsprogs, btrfs-progs, exfatprogs, rsync |
+| `writer` | minimal terminal, writing and retro development | wordgrinder, neovim/vim, tmux, mc, calcurse, newsboat, tig, git, gcc, make, gdb, python3, minicom, picocom, frotz |
+| `lan` | home LAN node | Samba, CUPS, Avahi, rsync; enables `smbd`, `nmbd`, `avahi-daemon`, `cups`; allows `ssh`, `samba`, `cups`, `mdns` through the firewall |
+
+### Desktop additions
+
+- The deshell panel has a **memory-pressure indicator**: used RAM and the
+  zram compression ratio, amber below 20% available and red below 10%
+  (earlyoom acts at 5%). Click it for the breakdown, top memory processes and
+  a **Free Page Cache** button.
+- The deshell launcher (`Super+Space`) is also a command palette: type
+  `>wifi`, `>ssh`, `>ram`, `>status`, `>firewall`, `>persist` or `>presets`.
+- When there is no default route the launcher switches to **offline mode**:
+  online entries (app store, browsers) are hidden and local tools — OldDeb
+  Manual, Links2 and w3m starting on that manual — come first. On a weak
+  Wi-Fi link they are prioritised rather than hidden.
+- The console prompt (login shells, `xterm -ls`) and MOTD use a restrained
+  retro `OLDEB // 12` style.
 
 ## Firewall
 
@@ -142,16 +214,24 @@ ruleset loaded at boot:
 - outbound: unrestricted
 
 SSH is installed but off, and it stays unreachable even after
-`sudo systemctl start ssh`. To allow it, uncomment `tcp dport 22 accept` in
-`/etc/olddeb/firewall.nft` and reload:
+`sudo systemctl start ssh`. Allow services through the firewall with the
+`olddeb` tool:
 
 ```sh
-sudo systemctl reload olddeb-firewall
+sudo olddeb firewall allow ssh            # persistent (also: http, https, dns,
+                                          # mdns, samba, cups, rsync, vnc, rdp)
+sudo olddeb firewall allow ssh --temp 30m # temporary; expires on its own
+sudo olddeb firewall list                 # persistent and temporary rules
+sudo olddeb firewall deny ssh
+sudo olddeb ssh on                        # shortest path: allow tcp/22 + start sshd
 ```
 
-The unit is enabled during installation but never started by the package
-scripts, so upgrading over SSH cannot cut the session. It takes effect at the
-next boot.
+Persistent allows are stored in `/etc/olddeb/firewall.allowed`, temporary ones
+in `/run/olddeb-firewall.temp`; `olddeb-firewall.service` applies the base file
+and all allowed rules in one `nft` transaction. Raw ports work too (`22`,
+`tcp/8080`, `udp/5353`). The unit is enabled during installation but never
+started by the package scripts, so upgrading over SSH cannot cut the session.
+It takes effect at the next boot.
 
 ## Notes
 

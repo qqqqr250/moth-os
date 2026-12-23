@@ -252,7 +252,12 @@
           <strong>Helium</strong> on amd64 and <strong>Firefox ESR</strong> on
           i386; Helium starts at 512 MB (slow first launch) and is comfortable
           with 1 GB. <strong>PCManFM</strong> is the file manager: small, GTK,
-          and at home on 256–512 MB. Every package is listed in the release.</p>
+          and at home on 256–512 MB. The deshell panel adds a memory-pressure
+          indicator (used RAM, zram ratio, earlyoom thresholds; click to list
+          top processes or free page cache), the launcher doubles as a
+          <code>&gt;wifi</code>/<code>&gt;ssh</code>/<code>&gt;ram</code>
+          command palette and switches to an offline ordering that puts the
+          manual, Links2 and w3m first.</p>
         </div>
         <div class="card">
           <span class="tag">live · install · persist</span>
@@ -292,6 +297,16 @@
           Debian archive: 218 curated applications in nine categories, search,
           package details, install and remove buttons, and an Updates page with
           one-click upgrades.</p>
+        </div>
+        <div class="card">
+          <span class="tag">console · tui</span>
+          <h3><code>olddeb</code> control center</h3>
+          <p>One static binary for amd64 and i386: a dashboard for
+          architecture, zram compression, firewall ports and persistence, plus
+          <code>sudo olddeb firewall allow ssh --temp 30m</code>,
+          <code>sudo olddeb ssh on</code>,
+          <code>sudo olddeb persist-setup</code> and hardware-revival presets
+          (<code>olddeb preset apply rescue|writer|lan</code>).</p>
         </div>
       </div>
 
@@ -342,7 +357,11 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         <code>https://qqqqr250.github.io/olddeb/repo</code>, so an installed
         system updates in place with
         <code>sudo apt update &amp;&amp; sudo apt upgrade</code> — no reinstall
-        for a new OldDeb release. Installs older than v12.3 enable the
+        for a new OldDeb release. The repository is signed by the OldDeb
+        archive key (fingerprint <code>DC18 1961 AEEF C176 D809 917A 54A9 58D0
+        051A 5060</code>), shipped in <code>olddeb-repo</code> at
+        <code>/usr/share/keyrings/olddeb-archive-keyring.gpg</code> and used
+        with <code>signed-by=</code>. Installs older than v12.3 enable the
         repository once with <code>sudo olddeb-enable-repo --install</code>
         after installing the small <code>olddeb-repo</code> package. The 12.4.3
         update adds <strong>PCManFM</strong> as the desktop file manager; 12.4.4
@@ -359,6 +378,11 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         <strong>Install OldDeb</strong>, a GTK3 graphical installer that runs
         from the live desktop and still uses the same
         <code>install-to-disk</code> engine as the text installer.
+        The 12.5.0 packages also add the <code>olddeb</code> control center
+        with the <code>olddeb firewall</code>, <code>olddeb ssh</code>,
+        <code>olddeb persist-setup</code> and <code>olddeb preset</code>
+        commands, plus the deshell memory indicator, launcher <code>&gt;</code>
+        command palette and offline mode.
         Upgrading a live session runs in RAM and needs about 2.5 GB for 12.4.6;
         installed systems update on disk and stay fine at 512 MB. 12.4.2
         added optional LUKS full-disk encryption to the installer, the
@@ -499,20 +523,25 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         <strong>Firewall.</strong> Inbound connections are denied by default.
         <code>olddeb-firewall</code> (nftables) allows loopback, replies to
         outgoing connections, ping and DHCP, and drops everything else —
-        including SSH on port 22. Outbound traffic is unrestricted. SSH stays
-        closed even after <code>sudo systemctl start ssh</code>; to open it,
-        uncomment <code>tcp dport 22 accept</code> in
-        <code>/etc/olddeb/firewall.nft</code> and run
-        <code>sudo systemctl reload olddeb-firewall</code>. The rule ships in
-        the 12.4.1 packages, so a 12.3 or 12.4 install gets it with
-        <code>sudo apt update &amp;&amp; sudo apt upgrade</code> and a reboot.
+        including SSH on port 22. Outbound traffic is unrestricted. Allow
+        services without editing files: <code>sudo olddeb firewall allow ssh</code>
+        (persistent), <code>sudo olddeb firewall allow ssh --temp 30m</code>
+        (expires by itself), <code>olddeb firewall list</code>,
+        <code>sudo olddeb firewall deny ssh</code>, or
+        <code>sudo olddeb ssh on</code> to allow tcp/22 and start sshd in one
+        step. Named services: ssh, http, https, dns, mdns, samba, cups, rsync,
+        vnc, rdp; raw ports also work. The unit is never started by the
+        package scripts, so upgrading over SSH cannot cut the session.
       </div>
 
       <div class="note">
         <strong>Persistence.</strong> Create an ext4 partition labelled
         <code>persistence</code> on the stick with <code>/ union</code> in
-        <code>persistence.conf</code>. The default command line already contains
-        <code>persistence</code>, so changes survive reboots.
+        <code>persistence.conf</code>, or on the live medium run
+        <code>sudo olddeb persist-setup</code> to format a USB stick or spare
+        partition and write the file for you, then reboot. The default command
+        line already contains <code>persistence</code>, so changes survive
+        reboots; <code>olddeb status</code> shows when it is active.
       </div>
 
       <div class="note">
