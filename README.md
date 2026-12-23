@@ -5,53 +5,55 @@ and 64-bit PCs that still have a job to do.
 
 Debian 12 "bookworm" · CLI first · optional deshell desktop · BIOS · i386 + amd64
 
-Read more at **[qqqqr250.github.io/olddeb](https://qqqqr250.github.io/olddeb)**
-and [download the latest release](https://github.com/qqqqr250/olddeb/releases/latest).
+Read more at **[qqqqr250.github.io/olddeb](https://qqqqr250.github.io/olddeb)**.
 
 ![OldDeb desktop](docs/assets/desktop.png)
 
-## Quick start
+## Download
+
+Open the [latest release](https://github.com/qqqqr250/olddeb/releases/latest)
+and download **one** file:
+
+| Your PC | File | Size |
+|---|---|---|
+| 64-bit PC (most PCs) | [`olddeb-12-amd64-desktop.iso`](https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64-desktop.iso) | 938 MB |
+| Old 32-bit PC | [`olddeb-12-i386-desktop.iso`](https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386-desktop.iso) | 846 MB |
+
+Both are the same live system: console, installer and desktop.
+
+Write the ISO to a USB stick or CD-RW, boot it and log in as `user` / `live`
+(autologin on tty1, passwordless `sudo`):
 
 ```sh
-gh release download v12.4 -R qqqqr250/olddeb
-sha256sum -c SHA256SUMS
-sudo dd if=olddeb-12-i386-desktop.iso of=/dev/sdX \
-        bs=4M status=progress conv=fsync
+sha256sum -c SHA256SUMS-v12.5.0                    # optional: check the file
+sudo dd if=olddeb-12-amd64-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
-Boot the medium and log in as `user` / `live` (autologin on tty1, passwordless
-`sudo`). It starts on a text console. For the desktop — Xorg, Openbox and the
-[deshell](https://github.com/qqqqr250/deshell) shell — run:
+On the live system:
 
-```sh
-startx
-```
-
-You get the panel, launcher, notifications and system tray; `Super+Space` opens
-the launcher, right-clicking the desktop opens the Openbox menu. Programs in the
-launcher include Terminal, htop, Midnight Commander, **Helium** (amd64) or
-**Firefox ESR** (i386), and **Install OldDeb to disk**. The desktop needs about
-512 MB RAM; the console stays comfortable at 256 MB. Helium is a modern
-Chromium build: it runs at 512 MB but the first launch is slow (give it a
-minute or two); 1 GB is comfortable.
+- Run `startx` for the desktop: Xorg, Openbox and the
+  [deshell](https://github.com/qqqqr250/deshell) shell (panel, launcher,
+  notifications, tray). It needs about 512 MB RAM — 1 GB is comfortable with
+  Helium; the console is fine at 256 MB.
+- `Super+Space` opens the launcher and right-clicking the desktop opens the
+  Openbox menu. The launcher has Terminal, htop, Midnight Commander,
+  **Helium** (amd64) or **Firefox ESR** (i386), and **Install OldDeb to disk**.
+- Install to a disk from that launcher entry, or with `sudo install-to-disk`
+  on the console.
 
 ![OldDeb launcher](docs/assets/launcher.png)
 
-To install to a disk:
+### Other files in the release
 
-```sh
-sudo install-to-disk
-```
+You do not need these for a normal install. Every file is the same system,
+with the `olddeb-*` update packages already installed:
 
-| Live ISO (v12.4) | Raw disk image (v12.4) | Rootfs tarball (v12.4) |
-|---|---|---|
-| live system + installer + persistence + desktop | MBR/ext4 + GRUB, `dd` to disk, desktop included | zstd tar of the root filesystem, desktop included |
-| i386 681 MB · amd64 735 MB | i386 531 MB · amd64 603 MB | i386 539 MB · amd64 611 MB |
-
-Every artifact is the same system, with the `olddeb-*` update packages already
-installed. The live ISO boots to a console: log in and run `startx` for Xorg,
-Openbox and deshell. The raw images autologin `user` on tty1 and start deshell
-automatically; `Ctrl+Alt+F2` gives a console and `sudo` asks for the password.
+| File | What it is |
+|---|---|
+| `olddeb-12-<arch>.img.zst` | Raw MBR/ext4 disk image with GRUB and the desktop included — `dd` it to a disk, no installer. It autologins `user` on tty1 and starts the desktop; `Ctrl+Alt+F2` gives a console. |
+| `olddeb-12-<arch>-rootfs.tar.zst` | Root filesystem tarball with the desktop included (for chroot or containers). |
+| `SHA256SUMS-v12.5.0`, `MANIFEST.txt` | Checksums and sizes of the release files. |
+| `olddeb-repo_12.4.1_all.deb` | One-time apt repository setup for systems installed from v12.2 or older. |
 
 ## Persistence
 

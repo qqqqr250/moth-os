@@ -525,29 +525,39 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
 
     <section id="downloads">
       <h2>Downloads</h2>
+      <p class="muted">Download <strong>one</strong> file — both are the same live system with the installer and desktop:</p>
+      <table>
+        <thead>
+          <tr><th>Your PC</th><th>File</th><th>Size</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>64-bit (most PCs)</td><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64-desktop.iso">olddeb-12-amd64-desktop.iso</a></td><td>938 MB</td></tr>
+          <tr><td>Old 32-bit PC</td><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386-desktop.iso">olddeb-12-i386-desktop.iso</a></td><td>846 MB</td></tr>
+        </tbody>
+      </table>
+      <p class="muted" style="margin-top:16px">
+        The live ISO boots to a console; log in as <code>user</code> / <code>live</code>,
+        run <code>startx</code> for Xorg + Openbox + deshell, then install to disk with
+        <strong>Install OldDeb to disk</strong> in the launcher or <code>sudo install-to-disk</code>
+        on the console. Helium is the default browser on amd64, Firefox ESR on i386.
+      </p>
+
+      <h3 style="margin-top:28px">Other files in the release</h3>
+      <p class="muted">Not needed for a normal install — every file includes the same desktop:</p>
       <table>
         <thead>
           <tr><th>File</th><th>Size</th><th>What it is</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386-desktop.iso">olddeb-12-i386-desktop.iso</a></td><td>846 MB</td><td>live ISO + installer + desktop, 32-bit</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64-desktop.iso">olddeb-12-amd64-desktop.iso</a></td><td>938 MB</td><td>live ISO + installer + desktop, 64-bit</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386.img.zst">olddeb-12-i386.img.zst</a></td><td>697 MB</td><td>raw MBR/ext4 disk image with GRUB, desktop included</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64.img.zst">olddeb-12-amd64.img.zst</a></td><td>772 MB</td><td>raw MBR/ext4 disk image with GRUB, desktop included</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386-rootfs.tar.zst">olddeb-12-i386-rootfs.tar.zst</a></td><td>707 MB</td><td>root filesystem tarball, desktop included</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64-rootfs.tar.zst">olddeb-12-amd64-rootfs.tar.zst</a></td><td>780 MB</td><td>root filesystem tarball, desktop included</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386.img.zst">olddeb-12-i386.img.zst</a> / <a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64.img.zst">olddeb-12-amd64.img.zst</a></td><td>697 / 772 MB</td><td>raw MBR/ext4 disk image with GRUB — <code>dd</code> to a disk, no installer. Autologins <code>user</code> on tty1 and starts the desktop; <code>Ctrl+Alt+F2</code> for a console</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386-rootfs.tar.zst">olddeb-12-i386-rootfs.tar.zst</a> / <a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64-rootfs.tar.zst">olddeb-12-amd64-rootfs.tar.zst</a></td><td>707 / 780 MB</td><td>root filesystem tarball (for chroot or containers)</td></tr>
           <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-repo_12.4.1_all.deb">olddeb-repo_12.4.1_all.deb</a></td><td>3 KB</td><td>one-time repository bootstrap for v12.2 and older installs</td></tr>
           <tr><td>SHA256SUMS-v12.5.0 / MANIFEST.txt</td><td>—</td><td>checksums and sizes for this release</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
-        All six media artifacts are from the
-        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.5.0">v12.5.0 release</a>
-        and include the same optional desktop. The live ISO boots to a console;
-        run <code>startx</code> for Xorg + Openbox + deshell. The raw images
-        autologin <code>user</code> on tty1 and start the desktop automatically,
-        with <code>Ctrl+Alt+F2</code> for a console. Helium is the default
-        browser on amd64, Firefox ESR on i386.
+        All files are from the
+        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.5.0">v12.5.0 release</a>.
       </p>
     </section>
 
