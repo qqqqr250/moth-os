@@ -6,19 +6,19 @@ under a new name, look and control center.
 
 Debian 12 "bookworm" · CLI first · optional deshell desktop · BIOS · i386 + amd64
 
-Read more at **[qqqqr250.github.io/olddeb](https://qqqqr250.github.io/olddeb)**.
+Read more at **[qqqqr250.github.io/moth-os](https://qqqqr250.github.io/moth-os)**.
 
 ![MOTH OS desktop](docs/assets/desktop.png)
 
 ## Download
 
-Open the [latest release](https://github.com/qqqqr250/olddeb/releases/latest)
+Open the [latest release](https://github.com/qqqqr250/moth-os/releases/latest)
 and download **one** file:
 
 | Your PC | File |
 |---|---|
-| 64-bit PC (most PCs) | [`moth-13-amd64-desktop.iso`](https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-amd64-desktop.iso) |
-| Old 32-bit PC | [`moth-13-i386-desktop.iso`](https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-i386-desktop.iso) |
+| 64-bit PC (most PCs) | [`moth-13-amd64-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-desktop.iso) |
+| Old 32-bit PC | [`moth-13-i386-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386-desktop.iso) |
 
 Both are the same live system: console, installer and desktop.
 
@@ -118,11 +118,11 @@ the ext4 persistence partition above instead.
 ## Build from source
 
 The live-build configuration, hooks and scripts live in
-[olddeb-build](https://github.com/qqqqr250/olddeb-build):
+[moth-os-build](https://github.com/qqqqr250/moth-os-build):
 
 ```sh
-git clone https://github.com/qqqqr250/olddeb-build
-cd olddeb-build
+git clone https://github.com/qqqqr250/moth-os-build
+cd moth-os-build
 sudo ./scripts/build.sh i386            # or amd64
 sudo ./scripts/make-disk-image.sh i386
 sudo ./scripts/make-rootfs.sh i386
@@ -130,9 +130,9 @@ sudo ./scripts/make-rootfs.sh i386
 
 Artifacts are written to `out/` as `moth-13-<arch>-desktop.iso`,
 `moth-13-<arch>.img.zst` and `moth-13-<arch>-rootfs.tar.zst`. The full
-procedure is in the [website](https://qqqqr250.github.io/olddeb); boot and
+procedure is in the [website](https://qqqqr250.github.io/moth-os); boot and
 persistence evidence for the OldDeb 12 series is in
-[olddeb-verification](https://github.com/qqqqr250/olddeb-verification).
+[moth-verification](https://github.com/qqqqr250/moth-verification).
 
 ## Browser
 
@@ -149,7 +149,7 @@ MOTH OS components (desktop, browser, installer, low-RAM tuning, `mothctl`)
 are Debian packages served from the signed MOTH OS apt repository:
 
 ```
-deb [signed-by=/usr/share/keyrings/moth-archive-keyring.gpg] https://qqqqr250.github.io/olddeb/repo ./
+deb [signed-by=/usr/share/keyrings/moth-archive-keyring.gpg] https://qqqqr250.github.io/moth-os/repo ./
 ```
 
 Installed systems update in place — no reinstall for a new MOTH OS release:
@@ -159,8 +159,10 @@ sudo apt update && sudo apt upgrade
 ```
 
 Debian security updates come from Debian's own repositories, as usual. The
-Repository URL unchanged. A system installed from an OldDeb 12 ISO that has
-not enabled the repository yet can install the transitional
+repository URL is now `https://qqqqr250.github.io/moth-os/repo`; the old
+`https://qqqqr250.github.io/olddeb/repo` URL stays available as a mirror for
+existing OldDeb 12 apt sources. A system installed from an OldDeb 12 ISO that
+has not enabled the repository yet can install the transitional
 `olddeb-repo_13.0.0_all.deb` from the release (it pulls in `moth-repo` and
 `moth-keyring`) and then enable it once:
 
@@ -182,7 +184,7 @@ Fingerprint: DC18 1961 AEEF C176 D809  917A 54A9 58D0 051A 5060
 The key identity and fingerprint are deliberately unchanged from OldDeb, so
 releases signed before and after the rename stay verifiable. The key is also
 published at
-<https://qqqqr250.github.io/olddeb/repo/moth-archive-keyring.gpg> (ASCII armor:
+<https://qqqqr250.github.io/moth-os/repo/moth-archive-keyring.gpg> (ASCII armor:
 `moth-archive-keyring.asc`); check an installed copy with
 `gpg --show-keys --with-fingerprint /usr/share/keyrings/moth-archive-keyring.gpg`
 and verify `InRelease` with
@@ -326,7 +328,7 @@ It takes effect at the next boot.
   live ISO stays CLI-first, and the installer asks whether to enable this.
 - Debian 12 is the last bootable 32-bit Debian; LTS support ends June 2028.
 - OldDeb 12.x verification logs and screenshots remain at
-  [olddeb-verification](https://github.com/qqqqr250/olddeb-verification); the
+  [moth-verification](https://github.com/qqqqr250/moth-verification); the
   MOTH OS 13 images are rebuilt from this tree and should be re-verified in
   QEMU on a Debian host before publishing a release.
 

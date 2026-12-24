@@ -7,7 +7,7 @@
 <meta name="description" content="MOTH OS (飞蛾系统) is a Debian 12 based, command-line-first live system for old PCs. BIOS, i386 and amd64, live ISO with installer and persistence, raw disk images and rootfs tarballs, and an optional deshell desktop with Dim / Low-Power mode and a glow command palette.">
 <meta property="og:title" content="MOTH OS — tiny, plain &amp; old-hardware-friendly Linux">
 <meta property="og:description" content="Debian 12 bookworm · CLI first · optional desktop · BIOS · i386 + amd64">
-<meta property="og:image" content="https://qqqqr250.github.io/olddeb/assets/social-card.png">
+<meta property="og:image" content="https://qqqqr250.github.io/moth-os/assets/social-card.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307080c'/%3E%3Cpath d='M16 15 6 8c1 8 4 13 10 16 6-3 9-8 10-16z' stroke='%23ffb454' stroke-width='2' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M16 11v13M11 12l5 3 5-3' stroke='%23e6e8ee' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -188,7 +188,7 @@
       <a href="#install">Install</a>
       <a href="#downloads">Downloads</a>
       <a href="#build" class="hide-sm">Build</a>
-      <a href="https://github.com/qqqqr250/olddeb">GitHub</a>
+      <a href="https://github.com/qqqqr250/moth-os">GitHub</a>
     </nav>
   </div>
 </header>
@@ -208,9 +208,9 @@
         and a <strong>glow command palette</strong>.
       </p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
-        <a class="btn" href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
-        <a class="all" href="https://github.com/qqqqr250/olddeb/releases">all artifacts &amp; checksums →</a>
+        <a class="btn primary" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
+        <a class="btn" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
+        <a class="all" href="https://github.com/qqqqr250/moth-os/releases">all artifacts &amp; checksums →</a>
       </div>
     </div>
 
@@ -332,7 +332,7 @@
       <h2>Install</h2>
       <p class="muted">Write the ISO to a USB stick or CD-RW, boot it, and install:</p>
 <pre><span class="c"># on any Linux machine</span>
-gh release download v13.0.0 -R qqqqr250/olddeb
+gh release download v13.0.0 -R qqqqr250/moth-os
 sha256sum -c SHA256SUMS-v13.0.0
 <span class="p">sudo</span> dd if=moth-13-i386-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
 
@@ -368,7 +368,7 @@ mothctl dim status
 
       <h3 style="margin-top:28px">Or write a disk image directly</h3>
       <p class="muted">The raw images are in the v13.0.0 release:</p>
-<pre>gh release download v13.0.0 -R qqqqr250/olddeb
+<pre>gh release download v13.0.0 -R qqqqr250/moth-os
 zstd -d moth-13-i386.img.zst -o moth.img
 <span class="p">sudo</span> dd if=moth.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
       <p class="muted">Disk-image login: <code>user</code> / <code>live</code>.
@@ -378,8 +378,10 @@ zstd -d moth-13-i386.img.zst -o moth.img
 
       <div class="note">
         <strong>Updates and migration.</strong> MOTH OS components are Debian
-        packages from <code>https://qqqqr250.github.io/olddeb/repo</code> (the
-        URL is unchanged), so an installed system updates in place with
+        packages from <code>https://qqqqr250.github.io/moth-os/repo</code> (the
+        old <code>https://qqqqr250.github.io/olddeb/repo</code> URL stays as a
+        mirror for OldDeb 12 apt sources), so an installed system updates in
+        place with
         <code>sudo apt update &amp;&amp; sudo apt upgrade</code> — no reinstall
         for a new MOTH OS release. The repository is signed by the same archive
         key as OldDeb (fingerprint <code>DC18 1961 AEEF C176 D809 917A 54A9 58D0
@@ -615,8 +617,8 @@ zstd -d moth-13-i386.img.zst -o moth.img
           <tr><th>Your PC</th><th>File</th></tr>
         </thead>
         <tbody>
-          <tr><td>64-bit (most PCs)</td><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-amd64-desktop.iso">moth-13-amd64-desktop.iso</a></td></tr>
-          <tr><td>Old 32-bit PC</td><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-i386-desktop.iso">moth-13-i386-desktop.iso</a></td></tr>
+          <tr><td>64-bit (most PCs)</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-desktop.iso">moth-13-amd64-desktop.iso</a></td></tr>
+          <tr><td>Old 32-bit PC</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386-desktop.iso">moth-13-i386-desktop.iso</a></td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
@@ -633,16 +635,16 @@ zstd -d moth-13-i386.img.zst -o moth.img
           <tr><th>File</th><th>What it is</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-i386.img.zst">moth-13-i386.img.zst</a> / <a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-amd64.img.zst">moth-13-amd64.img.zst</a></td><td>raw MBR/ext4 disk image with GRUB — <code>dd</code> to a disk, no installer. Autologins <code>user</code> on tty1 and starts the desktop; <code>Ctrl+Alt+F2</code> for a console</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-i386-rootfs.tar.zst">moth-13-i386-rootfs.tar.zst</a> / <a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-amd64-rootfs.tar.zst">moth-13-amd64-rootfs.tar.zst</a></td><td>root filesystem tarball (for chroot or containers)</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/olddeb-repo_13.0.0_all.deb">olddeb-repo_13.0.0_all.deb</a></td><td>13.0.0 transitional package that pulls in <code>moth-repo</code> and <code>moth-keyring</code></td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386.img.zst">moth-13-i386.img.zst</a> / <a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64.img.zst">moth-13-amd64.img.zst</a></td><td>raw MBR/ext4 disk image with GRUB — <code>dd</code> to a disk, no installer. Autologins <code>user</code> on tty1 and starts the desktop; <code>Ctrl+Alt+F2</code> for a console</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386-rootfs.tar.zst">moth-13-i386-rootfs.tar.zst</a> / <a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-rootfs.tar.zst">moth-13-amd64-rootfs.tar.zst</a></td><td>root filesystem tarball (for chroot or containers)</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/olddeb-repo_13.0.0_all.deb">olddeb-repo_13.0.0_all.deb</a></td><td>13.0.0 transitional package that pulls in <code>moth-repo</code> and <code>moth-keyring</code></td></tr>
           <tr><td>SHA256SUMS-v13.0.0 / MANIFEST.txt</td><td>checksums and sizes for this release</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
         All files are from the
-        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v13.0.0">v13.0.0 release</a>.
-        The <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.5.0">v12.5.0 release</a>
+        <a href="https://github.com/qqqqr250/moth-os/releases/tag/v13.0.0">v13.0.0 release</a>.
+        The <a href="https://github.com/qqqqr250/moth-os/releases/tag/v12.5.0">v12.5.0 release</a>
         remains available as the last OldDeb 12 build; its systems upgrade in
         place through <code>apt</code>.
       </p>
@@ -651,11 +653,11 @@ zstd -d moth-13-i386.img.zst -o moth.img
     <section id="build">
       <h2>Build it yourself</h2>
       <p class="muted">The live-build source lives in
-      <a href="https://github.com/qqqqr250/olddeb-build">olddeb-build</a>.
+      <a href="https://github.com/qqqqr250/moth-os-build">moth-os-build</a>.
       Requires a Debian or Ubuntu host with live-build; the scripts install
       what they need and build outside the source tree:</p>
-<pre>git clone https://github.com/qqqqr250/olddeb-build
-<span class="p">cd</span> olddeb-build
+<pre>git clone https://github.com/qqqqr250/moth-os-build
+<span class="p">cd</span> moth-os-build
 <span class="p">sudo</span> ./scripts/build.sh i386      <span class="c"># or amd64</span>
 <span class="p">sudo</span> ./scripts/make-disk-image.sh i386
 <span class="p">sudo</span> ./scripts/make-rootfs.sh i386</pre>
@@ -702,7 +704,7 @@ zstd -d moth-13-i386.img.zst -o moth.img
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
-        <a href="https://github.com/qqqqr250/olddeb-verification">Serial-console logs and screenshots →</a>
+        <a href="https://github.com/qqqqr250/moth-verification">Serial-console logs and screenshots →</a>
       </p>
     </section>
 
@@ -714,9 +716,9 @@ zstd -d moth-13-i386.img.zst -o moth.img
     <span class="mono">MOTH OS 13 · MIT</span>
     <span>Debian 12 LTS ends June 2028.</span>
     <span class="right">
-      <a href="https://github.com/qqqqr250/olddeb">Source</a>
-      <a href="https://github.com/qqqqr250/olddeb/releases">Releases</a>
-      <a href="https://github.com/qqqqr250/olddeb/issues">Issues</a>
+      <a href="https://github.com/qqqqr250/moth-os">Source</a>
+      <a href="https://github.com/qqqqr250/moth-os/releases">Releases</a>
+      <a href="https://github.com/qqqqr250/moth-os/issues">Issues</a>
     </span>
   </div>
 </footer>
