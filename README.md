@@ -1,23 +1,24 @@
-# OldDeb
+# MOTH OS (飞蛾系统)
 
-OldDeb is a tiny, plain & old-hardware-friendly Linux distribution for 32-bit
-and 64-bit PCs that still have a job to do.
+MOTH OS is a tiny, plain & old-hardware-friendly Linux distribution for 32-bit
+and 64-bit PCs that still have a job to do. It is the continuation of OldDeb 12
+under a new name, look and control center.
 
 Debian 12 "bookworm" · CLI first · optional deshell desktop · BIOS · i386 + amd64
 
 Read more at **[qqqqr250.github.io/olddeb](https://qqqqr250.github.io/olddeb)**.
 
-![OldDeb desktop](docs/assets/desktop.png)
+![MOTH OS desktop](docs/assets/desktop.png)
 
 ## Download
 
 Open the [latest release](https://github.com/qqqqr250/olddeb/releases/latest)
 and download **one** file:
 
-| Your PC | File | Size |
-|---|---|---|
-| 64-bit PC (most PCs) | [`olddeb-12-amd64-desktop.iso`](https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64-desktop.iso) | 938 MB |
-| Old 32-bit PC | [`olddeb-12-i386-desktop.iso`](https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386-desktop.iso) | 846 MB |
+| Your PC | File |
+|---|---|
+| 64-bit PC (most PCs) | [`moth-13-amd64-desktop.iso`](https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-amd64-desktop.iso) |
+| Old 32-bit PC | [`moth-13-i386-desktop.iso`](https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-i386-desktop.iso) |
 
 Both are the same live system: console, installer and desktop.
 
@@ -25,51 +26,86 @@ Write the ISO to a USB stick or CD-RW, boot it and log in as `user` / `live`
 (autologin on tty1, passwordless `sudo`):
 
 ```sh
-sha256sum -c SHA256SUMS-v12.5.0                    # optional: check the file
-sudo dd if=olddeb-12-amd64-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
+sha256sum -c SHA256SUMS-v13.0.0                   # optional: check the file
+sudo dd if=moth-13-amd64-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
 On the live system:
 
 - Run `startx` for the desktop: Xorg, Openbox and the
   [deshell](https://github.com/qqqqr250/deshell) shell (panel, launcher,
-  notifications, tray). It needs about 512 MB RAM — 1 GB is comfortable with
-  Helium; the console is fine at 256 MB.
+  notifications, tray) in the MOTH night palette. It needs about 512 MB RAM —
+  1 GB is comfortable with Helium; the console is fine at 256 MB.
 - `Super+Space` opens the launcher and right-clicking the desktop opens the
   Openbox menu. The launcher has Terminal, htop, Midnight Commander,
-  **Helium** (amd64) or **Firefox ESR** (i386), and **Install OldDeb to disk**.
+  **Helium** (amd64) or **Firefox ESR** (i386), and **Install MOTH OS to disk**.
 - Install to a disk from that launcher entry, or with `sudo install-to-disk`
   on the console.
+- A cheap **Dim / Low-Power** mode is one click away: the `dim` pill on the
+  panel, `>dim` in the launcher, or `mothctl dim toggle` in a terminal.
+- The launcher is also a **command palette**: type `>` for `>wifi`, `>ssh`,
+  `>ssh 30m`, `>ram`, `>dim`, `>lamp`, `>cocoon`, `>status` and more.
 
-![OldDeb launcher](docs/assets/launcher.png)
+![MOTH OS launcher and glow command palette](docs/assets/launcher.png)
 
 ### Other files in the release
 
 You do not need these for a normal install. Every file is the same system,
-with the `olddeb-*` update packages already installed:
+with the `moth-*` update packages already installed:
 
 | File | What it is |
 |---|---|
-| `olddeb-12-<arch>.img.zst` | Raw MBR/ext4 disk image with GRUB and the desktop included — `dd` it to a disk, no installer. It autologins `user` on tty1 and starts the desktop; `Ctrl+Alt+F2` gives a console. |
-| `olddeb-12-<arch>-rootfs.tar.zst` | Root filesystem tarball with the desktop included (for chroot or containers). |
-| `SHA256SUMS-v12.5.0`, `MANIFEST.txt` | Checksums and sizes of the release files. |
-| `olddeb-repo_12.4.1_all.deb` | One-time apt repository setup for systems installed from v12.2 or older. |
+| `moth-13-<arch>.img.zst` | Raw MBR/ext4 disk image with GRUB and the desktop included — `dd` it to a disk, no installer. It autologins `user` on tty1 and starts the desktop; `Ctrl+Alt+F2` gives a console. |
+| `moth-13-<arch>-rootfs.tar.zst` | Root filesystem tarball with the desktop included (for chroot or containers). |
+| `SHA256SUMS-v13.0.0`, `MANIFEST.txt` | Checksums and sizes of the release files. |
+| `olddeb-repo_13.0.0_all.deb` | Transitional package for systems that only have the old repository package; it pulls in `moth-repo`, which switches apt to `/etc/apt/sources.list.d/moth.list` and `moth-keyring`. |
 
-## Persistence
+## What MOTH OS 13 adds
+
+Version 13 keeps the OldDeb 12 base, installer, desktop and low-RAM tuning,
+and evolves them into one coherent system:
+
+- **Unified "moth" look and naming.** A low-glare night/charcoal palette with
+  moon-white text and a fluorescent amber lamp accent, a new MOTH logo, and
+  `MOTH // ...` prompts, MOTD, launcher and boot menu. Internal paths move to
+  `/etc/moth`, `/usr/lib/moth` and `/usr/share/moth`; packages, commands,
+  desktop entries, services and modules are `moth*`.
+- **Dim / Low-Power mode.** The panel `dim` pill, `>dim` in the launcher or
+  `mothctl dim on|off|toggle|status` flips a per-user flag
+  (`~/.config/moth/dim`, `MOTH_DIM_FILE` overrides). It dims the panel and
+  slows its background polling (the memory indicator reads `/proc` every 30 s
+  instead of every 5 s). No root needed.
+- **Glow command palette.** The launcher search doubles as a command palette;
+  type `>` and commands take arguments: `>ssh 30m` opens tcp/22 for 30 minutes
+  only, `>ssh off`, `>dim on`, `>cocoon init`, `>lamp --dry-run`.
+- **Control center `mothctl`** (static Rust, amd64 + i386): the old `olddeb`
+  dashboard commands plus `cocoon [init]` (grow live persistence),
+  `lamp [--dry-run]` (apply the home-LAN preset) and `dim`; `/usr/bin/olddeb`
+  stays as a compatibility shim. `cocoon` and `lamp` are also installed as
+  wrappers.
+- **Keyring package and migration.** `moth-keyring` owns
+  `/usr/share/keyrings/moth-archive-keyring.gpg`; `moth-repo` depends on it
+  and installs `/etc/apt/sources.list.d/moth.list`. Normal apt upgrades migrate
+  OldDeb 12 systems in place; `olddeb-*` remain as empty 13.0.0 transitional
+  packages that depend on the new `moth-*` packages.
+
+## Persistence: `cocoon`
 
 Add an ext4 partition labelled `persistence` holding a `persistence.conf`
 with the line `/ union`. The default command line already contains
 `persistence`, so changes under `/` survive reboots. On the live medium the
-`olddeb` control center can prepare a USB stick or spare partition for you:
+`mothctl` control center can prepare a USB stick or spare partition for you:
 
 ```sh
-sudo olddeb persist-setup          # pick a device interactively
-olddeb status                      # shows Persistence: active after reboot
+sudo mothctl cocoon                # or: sudo mothctl persist-setup
+mothctl status                     # shows Persistence: active after reboot
 ```
 
-It erases the chosen device, formats it ext4 as `persistence`, writes
-`/persistence.conf` and asks you to reboot. `--device /dev/sdX` selects one
-directly and `--dry-run` shows the plan without touching anything.
+`cocoon` is the friendly name for the same step (`mothctl cocoon init` and
+`/usr/bin/cocoon` work too). It erases the chosen device, formats it ext4 as
+`persistence`, writes `/persistence.conf` and asks you to reboot.
+`--device /dev/sdX` selects one directly and `--dry-run` shows the plan
+without touching anything.
 
 ## Ventoy
 
@@ -92,9 +128,11 @@ sudo ./scripts/make-disk-image.sh i386
 sudo ./scripts/make-rootfs.sh i386
 ```
 
-Artifacts are written to `out/`. The full procedure is in the
-[website](https://qqqqr250.github.io/olddeb); boot and persistence evidence is
-in [olddeb-verification](https://github.com/qqqqr250/olddeb-verification).
+Artifacts are written to `out/` as `moth-13-<arch>-desktop.iso`,
+`moth-13-<arch>.img.zst` and `moth-13-<arch>-rootfs.tar.zst`. The full
+procedure is in the [website](https://qqqqr250.github.io/olddeb); boot and
+persistence evidence for the OldDeb 12 series is in
+[olddeb-verification](https://github.com/qqqqr250/olddeb-verification).
 
 ## Browser
 
@@ -107,78 +145,105 @@ low-RAM machines.
 
 ## Updates
 
-OldDeb's own components (desktop, browser, installer, low-RAM tuning) are
-Debian packages served from the signed OldDeb apt repository:
+MOTH OS components (desktop, browser, installer, low-RAM tuning, `mothctl`)
+are Debian packages served from the signed MOTH OS apt repository:
 
 ```
-deb [signed-by=/usr/share/keyrings/olddeb-archive-keyring.gpg] https://qqqqr250.github.io/olddeb/repo ./
+deb [signed-by=/usr/share/keyrings/moth-archive-keyring.gpg] https://qqqqr250.github.io/olddeb/repo ./
 ```
 
-Installed systems update in place — no reinstall for a new OldDeb release:
+Installed systems update in place — no reinstall for a new MOTH OS release:
 
 ```sh
 sudo apt update && sudo apt upgrade
 ```
 
-Debian security updates come from Debian's own repositories, as usual. If you
-installed v12.2 or earlier, enable the OldDeb repository once:
+Debian security updates come from Debian's own repositories, as usual. The
+Repository URL unchanged. A system installed from an OldDeb 12 ISO that has
+not enabled the repository yet can install the transitional
+`olddeb-repo_13.0.0_all.deb` from the release (it pulls in `moth-repo` and
+`moth-keyring`) and then enable it once:
 
 ```sh
-curl -fLO https://github.com/qqqqr250/olddeb/releases/download/v12.3/olddeb-repo_12.3_all.deb
-sudo apt install ./olddeb-repo_12.3_all.deb
-sudo olddeb-enable-repo --install
+sudo moth-enable-repo --install
 ```
 
-The repository `Release` is signed, and `olddeb-repo` installs the public
-keyring at `/usr/share/keyrings/olddeb-archive-keyring.gpg`:
+The old `/usr/bin/olddeb-enable-repo` name remains as a compatibility shim
+that forwards to `moth-enable-repo`.
+
+The repository `Release` is signed, and `moth-keyring` installs the public
+keyring at `/usr/share/keyrings/moth-archive-keyring.gpg`:
 
 ```
 OldDeb Archive Signing Key <olddeb@users.noreply.github.com>
 Fingerprint: DC18 1961 AEEF C176 D809  917A 54A9 58D0 051A 5060
 ```
 
-`olddeb-enable-repo` rewrites `/etc/apt/sources.list.d/olddeb.list` to the
-`signed-by=` form above. The key is also published at
-<https://qqqqr250.github.io/olddeb/repo/olddeb-archive-keyring.gpg>; check an
-installed copy with
-`gpg --show-keys --with-fingerprint /usr/share/keyrings/olddeb-archive-keyring.gpg`.
-Reinstalling is only needed when the base distribution changes (for example
-Debian 12 → 13).
+The key identity and fingerprint are deliberately unchanged from OldDeb, so
+releases signed before and after the rename stay verifiable. The key is also
+published at
+<https://qqqqr250.github.io/olddeb/repo/moth-archive-keyring.gpg> (ASCII armor:
+`moth-archive-keyring.asc`); check an installed copy with
+`gpg --show-keys --with-fingerprint /usr/share/keyrings/moth-archive-keyring.gpg`
+and verify `InRelease` with
+`gpgv --keyring /usr/share/keyrings/moth-archive-keyring.gpg InRelease`.
 
-The current package set is **12.5.0**: it carries the graphical installer,
-the `olddeb` control center, hardware-revival presets, the signed repository
-keyring and the desktop additions below. Systems on older package versions
-pick them up with the same `sudo apt update && sudo apt upgrade` and a reboot.
+The current package set is **13.0.0**. A normal upgrade from OldDeb 12
+migrates in place:
 
-## Control center: `olddeb`
+- `olddeb-base`, `olddeb-desktop`, `olddeb-browser`, `olddeb-repo` and
+  `olddeb-fetch` are empty transitional packages at 13.0.0 depending on
+  `moth-base`, `moth-desktop`, `moth-browser`, `moth-repo` and `moth-base`.
+- The new packages use `Breaks`/`Replaces: olddeb-* (<< 13.0.0)`.
+- `moth-base`'s postinst copies `/etc/olddeb` state (`firewall.allowed`,
+  `desktop`, `installed`, legacy `firewall.nft`) to `/etc/moth`; existing
+  `/etc/moth` files win.
+- `moth-repo`'s postinst removes the old `olddeb.list` and
+  `olddeb-archive-keyring.gpg` and uses `/etc/apt/sources.list.d/moth.list`
+  with `moth-keyring`.
+- The transitional packages can be removed after the upgrade.
 
-`olddeb` is a small static binary (amd64 and i386, no runtime dependencies)
-that gives the console a single control center:
+New installs use the scenario packages: `moth-lamp` (the low-power CLI
+scenario: `moth-base`) and `moth-desk` (`moth-base` + `moth-desktop` +
+`moth-browser`). Reinstalling is only needed when the base distribution
+changes (for example Debian 12 → 13).
+
+## Control center: `mothctl`
+
+`mothctl` is a small static Rust binary (amd64 and i386, no runtime
+dependencies) that gives the console a single control center. `/usr/bin/olddeb`
+forwards to it, so OldDeb command lines keep working:
 
 ```sh
-olddeb                    # interactive dashboard (TUI on a terminal)
-olddeb status [--json]    # architecture, memory/zram, firewall, persistence
-olddeb mem top            # top memory processes; sudo olddeb mem drop frees page cache
-olddeb firewall list      # default-deny base rules, persistent and temporary allows
-sudo olddeb firewall allow ssh --temp 30m
-sudo olddeb firewall allow http
-sudo olddeb firewall deny ssh
-olddeb ssh status         # or: sudo olddeb ssh on | off
-sudo olddeb persist-setup
-olddeb preset list
+mothctl                    # interactive dashboard (TUI on a terminal)
+mothctl status [--json]    # architecture, memory/zram, firewall, persistence
+mothctl mem top            # top memory processes; sudo mothctl mem drop frees page cache
+mothctl firewall list      # default-deny base rules, persistent and temporary allows
+sudo mothctl firewall allow ssh --temp 30m
+sudo mothctl firewall allow http
+sudo mothctl firewall deny ssh
+mothctl ssh status         # or: sudo mothctl ssh on [--temp 30m] | off
+sudo mothctl cocoon        # grow live persistence (alias: persist-setup, `cocoon init`)
+sudo mothctl lamp          # apply the home-LAN preset (alias: `lan` preset)
+mothctl dim toggle         # Dim / Low-Power mode (no root)
+mothctl preset list
+mothctl preset apply rescue|writer|lan --dry-run
 ```
 
 The TUI shows the architecture (i386/amd64, SSE2), zram compression,
 allowed firewall ports and the persistence mode. Up/Down or `j`/`k` select a
 service, Enter toggles its persistent firewall allow, `d` drops page cache,
-`s` toggles SSH, `r` refreshes and `p` starts `persist-setup`. Read-only
-views work without root; changes ask for it (`sudo` or `pkexec olddeb`).
+`s` toggles SSH, `r` refreshes and `p` starts the persistence setup. Read-only
+views work without root; changes ask for it (`sudo` or `pkexec mothctl`).
+`/usr/bin/cocoon` and `/usr/bin/lamp` are thin wrappers for
+`mothctl cocoon` and `mothctl lamp`; `>cocoon` and `>lamp` work in the
+launcher palette too.
 
 ### Hardware-revival presets
 
-`/usr/share/olddeb/presets/*.conf` describes curated package sets, services
-and firewall rules. `olddeb preset list` shows them, `olddeb preset info
-<name>` explains the plan and `sudo olddeb preset apply <name> [--dry-run]`
+`/usr/share/moth/presets/*.conf` describes curated package sets, services
+and firewall rules. `mothctl preset list` shows them, `mothctl preset info
+<name>` explains the plan and `sudo mothctl preset apply <name> [--dry-run]`
 installs it:
 
 | Preset | For | Includes |
@@ -187,25 +252,38 @@ installs it:
 | `writer` | minimal terminal, writing and retro development | wordgrinder, neovim/vim, tmux, mc, calcurse, newsboat, tig, git, gcc, make, gdb, python3, minicom, picocom, frotz |
 | `lan` | home LAN node | Samba, CUPS, Avahi, rsync; enables `smbd`, `nmbd`, `avahi-daemon`, `cups`; allows `ssh`, `samba`, `cups`, `mdns` through the firewall |
 
+`mothctl lamp` (or `>lamp`) is the shortcut for the `lan` preset.
+
 ### Desktop additions
 
 - The deshell panel has a **memory-pressure indicator**: used RAM and the
   zram compression ratio, amber below 20% available and red below 10%
   (earlyoom acts at 5%). Click it for the breakdown, top memory processes and
   a **Free Page Cache** button.
-- The deshell launcher (`Super+Space`) is also a command palette: type
-  `>wifi`, `>ssh`, `>ram`, `>status`, `>firewall`, `>persist` or `>presets`.
+- The **`dim` pill** next to it toggles Dim / Low-Power mode, as does `>dim`
+  or `mothctl dim toggle`. The flag is per user and shared by the panel,
+  palette and command; the panel and memory indicator poll less often while
+  it is on.
+- The deshell launcher (`Super+Space`) is also the **glow command palette**:
+  type `>` and then `wifi`, `ssh [30m|off|status]`, `ram`, `status`,
+  `firewall`, `persist`, `cocoon [init]`, `lamp [--dry-run]`,
+  `dim [on|off|toggle|status]` or `presets`.
 - When there is no default route the launcher switches to **offline mode**:
-  online entries (app store, browsers) are hidden and local tools — OldDeb
+  online entries (MOTH Store, browsers) are hidden and local tools — MOTH OS
   Manual, Links2 and w3m starting on that manual — come first. On a weak
   Wi-Fi link they are prioritised rather than hidden.
 - The console prompt (login shells, `xterm -ls`) and MOTD use a restrained
-  retro `OLDEB // 12` style.
+  retro `MOTH // 13` / `MOTH OS // 13` style. Appearance settings now use the
+  same night palette and gain the `dim` panel module once
+  (`modules_version = 3`).
+- Settings, Store and Installer keep their roles under the MOTH name:
+  `moth-settings`, `moth-store` and `moth-installer` (launcher: **MOTH OS
+  Settings**, **MOTH Store**, **Install MOTH OS to disk**).
 
 ## Firewall
 
-Inbound connections are denied by default. `olddeb-base` ships
-`/etc/olddeb/firewall.nft` and enables `olddeb-firewall.service`, an nftables
+Inbound connections are denied by default. `moth-base` ships
+`/etc/moth/firewall.nft` and enables `moth-firewall.service`, an nftables
 ruleset loaded at boot:
 
 - allowed: loopback, replies to outgoing connections, ICMP/ping, DHCP client
@@ -214,20 +292,20 @@ ruleset loaded at boot:
 - outbound: unrestricted
 
 SSH is installed but off, and it stays unreachable even after
-`sudo systemctl start ssh`. Allow services through the firewall with the
-`olddeb` tool:
+`sudo systemctl start ssh`. Allow services through the firewall with
+`mothctl`:
 
 ```sh
-sudo olddeb firewall allow ssh            # persistent (also: http, https, dns,
-                                          # mdns, samba, cups, rsync, vnc, rdp)
-sudo olddeb firewall allow ssh --temp 30m # temporary; expires on its own
-sudo olddeb firewall list                 # persistent and temporary rules
-sudo olddeb firewall deny ssh
-sudo olddeb ssh on                        # shortest path: allow tcp/22 + start sshd
+sudo mothctl firewall allow ssh            # persistent (also: http, https, dns,
+                                           # mdns, samba, cups, rsync, vnc, rdp)
+sudo mothctl firewall allow ssh --temp 30m # temporary; expires on its own
+mothctl firewall list                      # persistent and temporary rules
+sudo mothctl firewall deny ssh
+sudo mothctl ssh on                        # shortest path: allow tcp/22 + start sshd
 ```
 
-Persistent allows are stored in `/etc/olddeb/firewall.allowed`, temporary ones
-in `/run/olddeb-firewall.temp`; `olddeb-firewall.service` applies the base file
+Persistent allows are stored in `/etc/moth/firewall.allowed`, temporary ones
+in `/run/moth-firewall.temp`; `moth-firewall.service` applies the base file
 and all allowed rules in one `nft` transaction. Raw ports work too (`22`,
 `tcp/8080`, `udp/5353`). The unit is enabled during installation but never
 started by the package scripts, so upgrading over SSH cannot cut the session.
@@ -241,13 +319,17 @@ It takes effect at the next boot.
   older CPUs.
 - zram (50 %, zstd), earlyoom and volatile journald keep low-RAM machines
   usable; networking through `dhcpcd`.
-- Inbound connections are denied by default (`olddeb-firewall`); SSH is
+- Inbound connections are denied by default (`moth-firewall`); SSH is
   installed but closed until explicitly allowed.
 - Installed raw images autologin `user` on tty1 and start the desktop;
   `Ctrl+Alt+F2` gives a console and `sudo` still asks for the password. The
   live ISO stays CLI-first, and the installer asks whether to enable this.
 - Debian 12 is the last bootable 32-bit Debian; LTS support ends June 2028.
+- OldDeb 12.x verification logs and screenshots remain at
+  [olddeb-verification](https://github.com/qqqqr250/olddeb-verification); the
+  MOTH OS 13 images are rebuilt from this tree and should be re-verified in
+  QEMU on a Debian host before publishing a release.
 
 ## License
 
-OldDeb is released under the [MIT License](https://opensource.org/licenses/MIT).
+MOTH OS is released under the [MIT License](https://opensource.org/licenses/MIT).

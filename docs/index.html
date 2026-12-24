@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OldDeb — tiny, plain &amp; old-hardware-friendly Linux</title>
-<meta name="description" content="A Debian 12 based, command-line-first live system for old PCs. BIOS, i386 and amd64, live ISO with installer and persistence, raw disk images and rootfs tarballs, and an optional deshell desktop.">
-<meta property="og:title" content="OldDeb — tiny, plain &amp; old-hardware-friendly Linux">
+<title>MOTH OS — tiny, plain &amp; old-hardware-friendly Linux</title>
+<meta name="description" content="MOTH OS (飞蛾系统) is a Debian 12 based, command-line-first live system for old PCs. BIOS, i386 and amd64, live ISO with installer and persistence, raw disk images and rootfs tarballs, and an optional deshell desktop with Dim / Low-Power mode and a glow command palette.">
+<meta property="og:title" content="MOTH OS — tiny, plain &amp; old-hardware-friendly Linux">
 <meta property="og:description" content="Debian 12 bookworm · CLI first · optional desktop · BIOS · i386 + amd64">
 <meta property="og:image" content="https://qqqqr250.github.io/olddeb/assets/social-card.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d10'/%3E%3Cpath d='M9 9v14M9 9h7a4 4 0 0 1 0 8H9m0 0h8a4 4 0 0 1 0 8H9' stroke='%238bd17c' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307080c'/%3E%3Cpath d='M16 15 6 8c1 8 4 13 10 16 6-3 9-8 10-16z' stroke='%23ffb454' stroke-width='2' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M16 11v13M11 12l5 3 5-3' stroke='%23e6e8ee' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #0b0d10;
-    --panel: #111418;
-    --panel-2: #0e1116;
-    --text: #e8ebef;
-    --dim: #98a0ac;
-    --faint: #6c7480;
-    --accent: #8bd17c;
-    --accent-dim: #3f6b39;
-    --line: #22272e;
+    --bg: #07080c;
+    --panel: #0f1218;
+    --panel-2: #0b0e14;
+    --text: #e6e8ee;
+    --dim: #9aa1b1;
+    --faint: #6a7180;
+    --accent: #ffb454;
+    --accent-dim: #6e5326;
+    --line: #1d2230;
     --mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace;
     --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
@@ -40,7 +40,7 @@
   header {
     border-bottom: 1px solid var(--line);
     position: sticky; top: 0; z-index: 10;
-    background: rgba(11, 13, 16, 0.88);
+    background: rgba(7, 8, 12, 0.88);
     background: color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter: blur(8px);
   }
@@ -84,10 +84,10 @@
   }
   .btn:hover { text-decoration: none; border-color: var(--faint); }
   .btn.primary {
-    background: var(--accent); border-color: var(--accent); color: #0b120a;
+    background: var(--accent); border-color: var(--accent); color: #1a1206;
     font-weight: 700;
   }
-  .btn.primary:hover { background: #9ddd8f; }
+  .btn.primary:hover { background: #ffc473; }
   .btn small { font-weight: 400; opacity: 0.75; }
   .cta .all { font-family: var(--mono); font-size: 13px; color: var(--dim); }
 
@@ -183,7 +183,7 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="/olddeb/">OldDeb</a>
+    <a class="brand" href="/olddeb/">MOTH OS</a>
     <nav>
       <a href="#install">Install</a>
       <a href="#downloads">Downloads</a>
@@ -197,39 +197,46 @@
   <div class="wrap">
 
     <div class="hero">
-      <div class="eyebrow">Debian 12 · bookworm · i386 + amd64 · deshell desktop</div>
+      <div class="eyebrow">MOTH OS 13 · Debian 12 bookworm · i386 + amd64 · deshell desktop</div>
       <h1>A tiny Linux for computers that still have a job to do.</h1>
       <p class="lede">
-        OldDeb is a <strong>command-line-first</strong> live system for old PCs:
-        a BIOS-booting ISO with an installer and optional persistence, plus
-        disk images and rootfs tarballs. The live medium boots to a console;
-        installed systems start <strong>deshell</strong> automatically.
+        MOTH OS (飞蛾系统) is a <strong>command-line-first</strong> live system for
+        old PCs: a BIOS-booting ISO with an installer and optional persistence,
+        plus disk images and rootfs tarballs. The live medium boots to a console;
+        installed systems start <strong>deshell</strong> automatically, now in the
+        low-glare MOTH night palette with a <strong>Dim / Low-Power</strong> mode
+        and a <strong>glow command palette</strong>.
       </p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
-        <a class="btn" href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
+        <a class="btn primary" href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
+        <a class="btn" href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
         <a class="all" href="https://github.com/qqqqr250/olddeb/releases">all artifacts &amp; checksums →</a>
       </div>
     </div>
 
     <figure class="shot">
-      <img src="assets/desktop.png" alt="The OldDeb desktop: deshell panel with launcher, workspaces, clock and power button above an Openbox-managed terminal">
-      <figcaption>The optional desktop — Xorg, Openbox and deshell, i386, 512 MB RAM. Installed systems start it at boot; on the live ISO run <code>startx</code>.</figcaption>
+      <img src="assets/desktop.png" alt="The MOTH OS desktop: deshell panel with launcher, workspaces, clock, dim toggle and power button above an Openbox-managed terminal">
+      <figcaption>The optional desktop — Xorg, Openbox and deshell in the MOTH palette, i386, 512 MB RAM. Installed systems start it at boot; on the live ISO run <code>startx</code>.</figcaption>
     </figure>
 
     <figure class="shot">
-      <img src="assets/settings.png" alt="OldDeb Settings showing the Language page with locale and keyboard menus and the six-page sidebar">
-      <figcaption>OldDeb Settings (12.4.7) — language and keyboard, appearance, display, Wi-Fi, date and time, and system information in one small GTK3 app.</figcaption>
+      <img src="assets/launcher.png" alt="deshell launcher and glow command palette showing Terminal, Install MOTH OS to disk, htop, Midnight Commander and command entries">
+      <figcaption><code>Super+Space</code> opens the launcher, which doubles as the glow command palette: type <code>&gt;</code> for <code>&gt;ssh 30m</code>, <code>&gt;dim</code>, <code>&gt;lamp</code>, <code>&gt;cocoon</code> and more.</figcaption>
     </figure>
 
     <figure class="shot">
-      <img src="assets/store.png" alt="OldDeb Store showing featured applications and categories in a GTK3 window">
-      <figcaption>OldDeb Store (12.4.9) — 218 curated applications, categories and full-archive search, with install, remove and an Updates page, all through PolicyKit.</figcaption>
+      <img src="assets/settings.png" alt="MOTH OS Settings showing the Language page with locale and keyboard menus and the sidebar">
+      <figcaption>MOTH OS Settings — language and keyboard, appearance, display, Wi-Fi, date and time, and system information in one small GTK3 app, in the MOTH night palette.</figcaption>
     </figure>
 
     <figure class="shot">
-      <img src="assets/installer.png" alt="Install OldDeb wizard showing the disk, computer name, language, keyboard, desktop, SSH and encryption choices before installing">
-      <figcaption>Install OldDeb (12.5.0) — a GTK3 wizard for the disk, account, language and options, with a summary and live progress. The console installer stays available as <code>sudo install-to-disk</code>.</figcaption>
+      <img src="assets/store.png" alt="MOTH Store showing featured applications and categories in a GTK3 window">
+      <figcaption>MOTH Store — 218 curated applications, categories and full-archive search, with install, remove and an Updates page, all through PolicyKit.</figcaption>
+    </figure>
+
+    <figure class="shot">
+      <img src="assets/installer.png" alt="Install MOTH OS wizard showing the disk, computer name, language, keyboard, desktop, SSH and encryption choices before installing">
+      <figcaption>Install MOTH OS — a GTK3 wizard for the disk, account, language and options, with a summary and live progress. The console installer stays available as <code>sudo install-to-disk</code>.</figcaption>
     </figure>
 
     <section id="why">
@@ -251,22 +258,48 @@
           <code>Ctrl+Alt+F2</code> for a console. The desktop ships
           <strong>Helium</strong> on amd64 and <strong>Firefox ESR</strong> on
           i386; Helium starts at 512 MB (slow first launch) and is comfortable
-          with 1 GB. <strong>PCManFM</strong> is the file manager: small, GTK,
-          and at home on 256–512 MB. The deshell panel adds a memory-pressure
-          indicator (used RAM, zram ratio, earlyoom thresholds; click to list
-          top processes or free page cache), the launcher doubles as a
-          <code>&gt;wifi</code>/<code>&gt;ssh</code>/<code>&gt;ram</code>
-          command palette and switches to an offline ordering that puts the
-          manual, Links2 and w3m first.</p>
+          with 1 GB. <strong>PCManFM</strong> is the file manager. The deshell
+          panel adds a memory-pressure indicator and the <strong>dim</strong>
+          pill; the launcher is also a glow command palette and switches to an
+          offline ordering that puts the manual, Links2 and w3m first.</p>
+        </div>
+        <div class="card">
+          <span class="tag">the moth look</span>
+          <h3>Night palette, one name</h3>
+          <p>Version 13 rebrands OldDeb as <strong>MOTH OS (飞蛾系统)</strong>:
+          charcoal night backdrop, moon-white text and a fluorescent amber lamp
+          accent across the panel, launcher, prompt, MOTD and boot menu. Paths
+          become <code>/etc/moth</code>, <code>/usr/lib/moth</code> and
+          <code>/usr/share/moth</code>; packages and tools are <code>moth*</code>.</p>
+        </div>
+        <div class="card">
+          <span class="tag">dim · low-power</span>
+          <h3>Dim mode in one click</h3>
+          <p>The <strong>dim</strong> pill on the panel, <code>&gt;dim</code> in
+          the launcher or <code>mothctl dim on|off|toggle|status</code> flips a
+          per-user low-power flag (<code>~/.config/moth/dim</code>, no root).
+          It dims the panel and slows its background polling — the memory
+          indicator reads <code>/proc</code> every 30 s instead of every 5 s.</p>
+        </div>
+        <div class="card">
+          <span class="tag">glow palette</span>
+          <h3>Type a command, give it arguments</h3>
+          <p><code>Super+Space</code>, then <code>&gt;ssh 30m</code> opens tcp/22
+          for 30 minutes only; <code>&gt;ssh off</code>, <code>&gt;dim on</code>,
+          <code>&gt;cocoon init</code>, <code>&gt;lamp --dry-run</code>,
+          <code>&gt;wifi</code>, <code>&gt;ram</code>, <code>&gt;status</code>,
+          <code>&gt;firewall</code>, <code>&gt;persist</code> and
+          <code>&gt;presets</code> all run from the launcher.</p>
         </div>
         <div class="card">
           <span class="tag">live · install · persist</span>
           <h3>Try it, keep it, move it</h3>
           <p>Boot the ISO, run <code>startx</code> and open
-          <strong>Install OldDeb to disk</strong> for a GTK3 wizard with a
+          <strong>Install MOTH OS to disk</strong> for a GTK3 wizard with a
           summary and progress bars, or run <code>sudo install-to-disk</code>
           on the console. Or keep the live system on a stick with a
-          <code>persistence</code> partition.</p>
+          <code>persistence</code> partition — <code>mothctl cocoon</code>
+          prepares one for you.</p>
         </div>
         <div class="card">
           <span class="tag">low ram</span>
@@ -276,58 +309,37 @@
         </div>
         <div class="card">
           <span class="tag">3d · fetch</span>
-          <h3>A spinning OldDeb logo</h3>
-          <p><code>fetch</code> renders the OldDeb logo as a rotating 3D
-          object with live system info. The 12.4.2 update adds it to
-          <code>olddeb-base</code>, so a normal upgrade installs it; future
-          media include it too.</p>
-        </div>
-        <div class="card">
-          <span class="tag">settings</span>
-          <h3>One control center</h3>
-          <p><strong>OldDeb Settings</strong> covers language and keyboard,
-          wallpaper and panel colours, display resolution, Wi-Fi, time zone
-          and system information. It is a small GTK3 app and asks for
-          authentication only when a change needs root.</p>
-        </div>
-        <div class="card">
-          <span class="tag">store</span>
-          <h3>Install apps without the terminal</h3>
-          <p><strong>OldDeb Store</strong> is a small GTK3 installer for the
-          Debian archive: 218 curated applications in nine categories, search,
-          package details, install and remove buttons, and an Updates page with
-          one-click upgrades.</p>
+          <h3>A spinning MOTH logo</h3>
+          <p><code>fetch</code> renders the MOTH logo as a rotating 3D object
+          with live system information. It ships in <code>moth-base</code>, so
+          any upgrade delivers it.</p>
         </div>
         <div class="card">
           <span class="tag">console · tui</span>
-          <h3><code>olddeb</code> control center</h3>
-          <p>One static binary for amd64 and i386: a dashboard for
+          <h3><code>mothctl</code> control center</h3>
+          <p>One static Rust binary for amd64 and i386: a dashboard for
           architecture, zram compression, firewall ports and persistence, plus
-          <code>sudo olddeb firewall allow ssh --temp 30m</code>,
-          <code>sudo olddeb ssh on</code>,
-          <code>sudo olddeb persist-setup</code> and hardware-revival presets
-          (<code>olddeb preset apply rescue|writer|lan</code>).</p>
+          <code>sudo mothctl ssh on [--temp 30m]</code>,
+          <code>sudo mothctl cocoon</code> (grow persistence),
+          <code>sudo mothctl lamp</code> (home-LAN preset) and
+          <code>sudo mothctl preset apply rescue|writer|lan</code>.
+          <code>/usr/bin/olddeb</code> stays as a compatibility shim.</p>
         </div>
       </div>
-
-      <figure class="shot" style="margin-top:32px">
-        <img src="assets/launcher.png" alt="deshell application launcher showing Terminal, Install OldDeb to disk, htop, Midnight Commander and links2">
-        <figcaption><code>Super+Space</code> opens the deshell launcher; the installer is a normal launcher entry.</figcaption>
-      </figure>
     </section>
 
     <section id="install">
       <h2>Install</h2>
       <p class="muted">Write the ISO to a USB stick or CD-RW, boot it, and install:</p>
 <pre><span class="c"># on any Linux machine</span>
-gh release download v12.5.0 -R qqqqr250/olddeb
-sha256sum -c SHA256SUMS-v12.5.0
-<span class="p">sudo</span> dd if=olddeb-12-i386-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
+gh release download v13.0.0 -R qqqqr250/olddeb
+sha256sum -c SHA256SUMS-v13.0.0
+<span class="p">sudo</span> dd if=moth-13-i386-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
 
 <span class="c"># boot the stick: user / live, then start the desktop</span>
 startx
-<span class="c"># open "Install OldDeb to disk", or run the wizard from a console</span>
-olddeb-installer
+<span class="c"># open "Install MOTH OS to disk", or run the wizard from a console</span>
+moth-installer
 
 <span class="c"># the text installer is still there</span>
 <span class="p">sudo</span> install-to-disk</pre>
@@ -342,92 +354,123 @@ olddeb-installer
       rest is a LUKS2 container, and the initramfs asks for your passphrase at
       every boot. The passphrase is separate from the user password.</p>
 
+      <p class="muted">On the live desktop, try the new controls:</p>
+<pre><span class="c"># Dim / Low-Power mode (no root; or the panel dim pill, or &gt;dim)</span>
+mothctl dim toggle
+mothctl dim status
+
+<span class="c"># grow live persistence on a USB stick or spare partition</span>
+<span class="p">sudo</span> mothctl cocoon
+
+<span class="c"># apply the home-LAN preset (SSH, Samba, CUPS, mDNS, rsync)</span>
+<span class="p">sudo</span> mothctl lamp --dry-run
+<span class="p">sudo</span> mothctl lamp</pre>
+
       <h3 style="margin-top:28px">Or write a disk image directly</h3>
-      <p class="muted">The raw images are in the v12.5.0 release:</p>
-<pre>gh release download v12.5.0 -R qqqqr250/olddeb
-zstd -d olddeb-12-i386.img.zst -o olddeb.img
-<span class="p">sudo</span> dd if=olddeb.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
+      <p class="muted">The raw images are in the v13.0.0 release:</p>
+<pre>gh release download v13.0.0 -R qqqqr250/olddeb
+zstd -d moth-13-i386.img.zst -o moth.img
+<span class="p">sudo</span> dd if=moth.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
       <p class="muted">Disk-image login: <code>user</code> / <code>live</code>.
       tty1 autologins and starts the desktop; <code>Ctrl+Alt+F2</code> gives a
       console and <code>sudo</code> still asks for the password. The image grows
       to fill the card if you resize the partition.</p>
 
       <div class="note">
-        <strong>Updates.</strong> OldDeb components are Debian packages from
-        <code>https://qqqqr250.github.io/olddeb/repo</code>, so an installed
-        system updates in place with
+        <strong>Updates and migration.</strong> MOTH OS components are Debian
+        packages from <code>https://qqqqr250.github.io/olddeb/repo</code> (the
+        URL is unchanged), so an installed system updates in place with
         <code>sudo apt update &amp;&amp; sudo apt upgrade</code> — no reinstall
-        for a new OldDeb release. The repository is signed by the OldDeb
-        archive key (fingerprint <code>DC18 1961 AEEF C176 D809 917A 54A9 58D0
-        051A 5060</code>), shipped in <code>olddeb-repo</code> at
-        <code>/usr/share/keyrings/olddeb-archive-keyring.gpg</code> and used
-        with <code>signed-by=</code>. Installs older than v12.3 enable the
-        repository once with <code>sudo olddeb-enable-repo --install</code>
-        after installing the small <code>olddeb-repo</code> package. The 12.4.3
-        update adds <strong>PCManFM</strong> as the desktop file manager; 12.4.4
-        adds the GVFS trash backend so its Trash works; 12.4.5 adds the
-        remaining helpers: removable media, network shares, archive
-        extract/compress, a PolicyKit agent and the usual Places folders; 12.4.6
-        adds <strong>full language support</strong>: every Debian locale, Noto
-        fonts for all common scripts, IBus input methods and the
-        <code>olddeb-language</code> helper; 12.4.7 adds <strong>OldDeb
-        Settings</strong>, a control center for language, appearance, display,
-        Wi-Fi and time; 12.4.8 added <strong>OldDeb Store</strong>, a graphical
-        application installer with an Updates page, and 12.4.9 expands its
-        catalogue to 218 applications. 12.5.0 adds
-        <strong>Install OldDeb</strong>, a GTK3 graphical installer that runs
-        from the live desktop and still uses the same
-        <code>install-to-disk</code> engine as the text installer.
-        The 12.5.0 packages also add the <code>olddeb</code> control center
-        with the <code>olddeb firewall</code>, <code>olddeb ssh</code>,
-        <code>olddeb persist-setup</code> and <code>olddeb preset</code>
-        commands, plus the deshell memory indicator, launcher <code>&gt;</code>
-        command palette and offline mode.
-        Upgrading a live session runs in RAM and needs about 2.5 GB for 12.4.6;
-        installed systems update on disk and stay fine at 512 MB. 12.4.2
-        added optional LUKS full-disk encryption to the installer, the
-        <code>fetch</code> tool, and keeps the installed system's MOTD accurate
-        after an upgrade; 12.4.1 brought the firewall, installer-entry and
-        browser-icon fixes. PCManFM is a new package, but the normal
-        <code>sudo apt update &amp;&amp; sudo apt upgrade</code> installs it — the
-        <code>apt</code> command allows new dependencies
-        (<code>apt-get upgrade</code> does not). If the launcher does not show
-        it yet, restart the session: deshell scans applications at startup.
-        Boot-to-desktop applies to new installs and the raw images, while
-        existing systems keep their login setting.
+        for a new MOTH OS release. The repository is signed by the same archive
+        key as OldDeb (fingerprint <code>DC18 1961 AEEF C176 D809 917A 54A9 58D0
+        051A 5060</code>), shipped in <code>moth-keyring</code> at
+        <code>/usr/share/keyrings/moth-archive-keyring.gpg</code>;
+        <code>moth-repo</code> depends on it and installs
+        <code>/etc/apt/sources.list.d/moth.list</code> with
+        <code>signed-by=</code>. The 13.0.0 packaging renames every OldDeb
+        component: <code>moth-base</code>, <code>moth-desktop</code>,
+        <code>moth-browser</code>, <code>moth-keyring</code>,
+        <code>moth-repo</code>, plus the scenario metapackages
+        <code>moth-lamp</code> (low-power CLI) and <code>moth-desk</code>
+        (base + desktop + browser). Upgrading an OldDeb 12 system is a normal
+        <code>apt upgrade</code>:
+        <code>olddeb-base</code>, <code>olddeb-desktop</code>,
+        <code>olddeb-browser</code>, <code>olddeb-repo</code> and
+        <code>olddeb-fetch</code> are empty transitional packages at 13.0.0 that
+        depend on the matching <code>moth-*</code> package, while the new
+        packages use <code>Breaks</code>/<code>Replaces: olddeb-* (&lt;&lt;
+        13.0.0)</code>. <code>moth-base</code>'s postinst copies
+        <code>/etc/olddeb</code> state (<code>firewall.allowed</code>,
+        <code>desktop</code>, <code>installed</code>, legacy
+        <code>firewall.nft</code>) to <code>/etc/moth</code> (existing
+        <code>/etc/moth</code> files win), and <code>moth-repo</code>'s postinst
+        removes <code>olddeb.list</code> and the old
+        <code>olddeb-archive-keyring.gpg</code>. Older installs without the
+        repository can install the transitional
+        <code>olddeb-repo_13.0.0_all.deb</code> from the release (it pulls in
+        <code>moth-repo</code> and <code>moth-keyring</code>) and run
+        <code>sudo moth-enable-repo --install</code> once. The old
+        <code>olddeb-enable-repo</code> command remains as a shim.
+        Upgrading a live session runs in RAM and needs about 2.5 GB for the
+        language packages; installed systems update on disk and stay fine at
+        512 MB. <code>apt</code> installs new dependencies
+        (<code>apt-get upgrade</code> does not). If the launcher does not show a
+        new application yet, restart the session: deshell scans applications at
+        startup.
       </div>
 
       <div class="note">
-        <strong>Files.</strong> From 12.4.3, <code>olddeb-desktop</code> installs
+        <strong>Dim / Low-Power mode.</strong> The deshell panel's
+        <code>dim</code> pill, the launcher commands <code>&gt;dim</code>,
+        <code>&gt;dim on</code> and <code>&gt;dim off</code>, and
+        <code>mothctl dim on|off|toggle|status</code> all share one per-user
+        flag at <code>~/.config/moth/dim</code> (<code>$XDG_CONFIG_HOME/moth/dim</code>;
+        override with <code>MOTH_DIM_FILE</code>). When it is on, the panel gets
+        the <code>#panel.dim</code> styling and the memory indicator polls
+        <code>/proc</code> only every 30 s instead of every 5 s. It takes effect
+        immediately and needs no root. Appearance configs from OldDeb 12 are
+        migrated to the MOTH night palette and gain the <code>dim</code> module
+        once (<code>modules_version = 3</code>).
+      </div>
+
+      <div class="note">
+        <strong>Glow command palette.</strong> The launcher search treats a
+        leading <code>&gt;</code> as a command and forwards the remaining words
+        as arguments: <code>&gt;ssh 30m</code> allows tcp/22 temporarily,
+        <code>&gt;ssh off</code>, <code>&gt;cocoon init</code>,
+        <code>&gt;lamp --dry-run</code>, <code>&gt;dim on</code>. Without
+        arguments: <code>&gt;wifi</code> opens Settings on the Network page,
+        <code>&gt;ram</code> shows memory details, <code>&gt;status</code> opens
+        the <code>mothctl</code> dashboard, <code>&gt;firewall</code> lists the
+        rules, <code>&gt;persist</code> grows persistence and
+        <code>&gt;presets</code> lists the revival presets. The same commands
+        work from the terminal as <code>mothctl</code> subcommands, and
+        <code>/usr/bin/cocoon</code> and <code>/usr/bin/lamp</code> are thin
+        wrappers.
+      </div>
+
+      <div class="note">
+        <strong>Files.</strong> <code>moth-desktop</code> installs
         <a href="https://packages.debian.org/bookworm/pcmanfm">PCManFM</a> as the
-        file manager. It is small and GTK-based, starts from the launcher or with
-        <code>pcmanfm</code>, and stays comfortable at 256–512 MB. From 12.4.4
-        the desktop pulls in <code>gvfs</code> for the Trash, and from 12.4.5 it
-        also installs the helpers that make the rest of the menus work:
+        file manager, with <code>gvfs</code> for the Trash,
         <code>gvfs-backends</code> (removable media, phones, Windows/SFTP/NFS
-        shares, archives as folders), <code>gvfs-fuse</code> (GVFS paths for
-        non-GIO programs), <code>lxpolkit</code> (authorisation dialogs),
-        <code>xarchiver</code> and <code>p7zip-full</code> (extract/compress,
-        including 7z) and <code>xdg-user-dirs</code> (Documents, Downloads and
-        friends, seeded into the Places list). That is about 65 MiB of extra
-        packages. Use
-        <code>sudo apt update &amp;&amp; sudo apt upgrade</code>; <code>apt</code>
-        installs the new dependencies, <code>apt-get upgrade</code> does not.
-        Log out and start the session again afterwards so lxpolkit runs and the
-        Places folders appear. PCManFM is a deliberately lighter choice than
-        KDE Dolphin, which needs the full KDE Frameworks/Qt stack and around
-        1 GB of RAM.
+        shares), <code>gvfs-fuse</code>, <code>lxpolkit</code> (authorisation
+        dialogs), <code>xarchiver</code> and <code>p7zip-full</code>
+        (extract/compress, including 7z) and <code>xdg-user-dirs</code>
+        (Documents, Downloads and friends, seeded into the Places list).
+        PCManFM is a deliberately lighter choice than KDE Dolphin, which needs
+        the full KDE Frameworks/Qt stack and around 1 GB of RAM.
       </div>
 
       <div class="note">
-        <strong>Languages.</strong> From 12.4.6, <code>olddeb-base</code> pulls
-        in <code>locales-all</code>, so every Debian locale is compiled and
-        available; <code>olddeb-desktop</code> adds the Noto font families
+        <strong>Languages.</strong> <code>moth-base</code> pulls in
+        <code>locales-all</code>, so every Debian locale is compiled and
+        available; <code>moth-desktop</code> adds the Noto font families
         (core, UI, CJK, colour emoji and mono) and the IBus input-method stack.
         Change the system language and keyboard layout with
-        <code>sudo olddeb-language</code> (a menu, with “Other” for any
-        locale) or non-interactively, for example
-        <code>sudo olddeb-language de_DE.UTF-8 de</code>. It writes
+        <code>sudo moth-language</code> (a menu, with “Other” for any locale)
+        or non-interactively, for example
+        <code>sudo moth-language de_DE.UTF-8 de</code>. It writes
         <code>/etc/default/locale</code> and <code>/etc/default/keyboard</code>;
         log out and back in (or reboot) so the desktop uses the new locale. The
         installer asks for language and keyboard too. IBus starts with the X
@@ -435,44 +478,42 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         m17n layouts in IBus Preferences. Noto Core already covers Arabic,
         Hebrew, Indic, Thai, Tibetan and many other scripts; the extra Noto
         weights are not installed to keep the download smaller. This adds
-        about 750 MB of packages, so a live-session upgrade needs about 2.5 GB of
-        RAM (see above). Firefox ESR on i386 uses Debian language packs if you add them;
+        about 750 MB of packages, so a live-session upgrade needs about 2.5 GB
+        of RAM. Firefox ESR on i386 uses Debian language packs if you add them;
         Helium's own interface remains English.
       </div>
 
       <div class="note">
-        <strong>Settings.</strong> The 12.4.7 update adds <strong>OldDeb
-        Settings</strong>, a small GTK3 control center in the launcher
-        (<code>olddeb-settings</code>). It covers language and keyboard,
-        wallpaper, accent colour and panel layout, display resolution and
-        rotation, Wi-Fi scanning and connection, time zone and automatic
-        network time, and system information. Language, time and Wi-Fi changes
-        ask for authentication through PolicyKit and the lxpolkit agent;
-        display and settings files are per user. Appearance changes are read
-        when the desktop starts, so log out and back in to apply them. Open a
-        single page with <code>olddeb-settings display</code> (or
-        <code>network</code>, <code>time</code>, <code>about</code>).
+        <strong>Settings.</strong> <strong>MOTH OS Settings</strong>
+        (<code>moth-settings</code>) is a small GTK3 control center in the
+        launcher. It covers language and keyboard, wallpaper, accent colour and
+        panel layout, display resolution and rotation, Wi-Fi scanning and
+        connection, time zone and automatic network time, and system
+        information. Language, time and Wi-Fi changes ask for authentication
+        through PolicyKit and the lxpolkit agent; display and settings files
+        are per user. Appearance changes are read when the desktop starts, so
+        log out and back in to apply them. Open a single page with
+        <code>moth-settings display</code> (or <code>network</code>,
+        <code>time</code>, <code>about</code>).
       </div>
 
       <div class="note">
-        <strong>Store.</strong> The 12.4.8 update added <strong>OldDeb
-        Store</strong> (<code>olddeb-store</code>) to the launcher; 12.4.9
-        expands its curated catalogue to 218 applications. The front
-        page has featured applications and nine categories, and the search box
-        looks through every package in the configured Debian archive. Package
-        pages show the version, download and installed size, section and
-        description; the same page installs, upgrades or removes the package.
-        The Updates page lists installed packages with a newer candidate and
-        offers <em>Upgrade</em> per row plus <em>Upgrade All</em>; the toolbar
-        refreshes the package lists. All privileged work goes through
-        <code>pkexec</code> and the session's lxpolkit agent. The helper accepts
-        only validated package names, keeps existing configuration files during
-        upgrades, and refuses to remove OldDeb and other core system packages,
-        which stay under <code>apt</code> in a terminal. It installs no new
-        dependencies beyond the desktop and PolicyKit packages already present.
-        Open a page directly with <code>olddeb-store --updates</code>,
-        <code>olddeb-store --search firefox</code> or
-        <code>olddeb-store firefox-esr</code>.
+        <strong>Store.</strong> <strong>MOTH Store</strong>
+        (<code>moth-store</code>) has a front page with featured applications
+        and nine categories, and its search box looks through every package in
+        the configured Debian archive. Package pages show the version, download
+        and installed size, section and description; the same page installs,
+        upgrades or removes the package. The Updates page lists installed
+        packages with a newer candidate and offers <em>Upgrade</em> per row
+        plus <em>Upgrade All</em>; the toolbar refreshes the package lists. All
+        privileged work goes through <code>pkexec</code> and the session's
+        lxpolkit agent. The helper accepts only validated package names, keeps
+        existing configuration files during upgrades, and refuses to remove
+        MOTH OS and other core system packages, which stay under
+        <code>apt</code> in a terminal. Open a page directly with
+        <code>moth-store --updates</code>,
+        <code>moth-store --search firefox</code> or
+        <code>moth-store firefox-esr</code>.
       </div>
 
       <div class="note">
@@ -486,21 +527,21 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
       </div>
 
       <div class="note">
-        <strong>fetch.</strong> The 12.4.2 update adds <code>fetch</code> to
-        <code>olddeb-base</code>, so <code>sudo apt upgrade</code> installs it
-        on existing systems; future media include it too. It is an animated 3D
-        logo with live system information. <code>olddeb-fetch</code> remains
-        as a small transitional package for the old
-        <code>sudo apt install olddeb-fetch</code> command. The default logo
-        lives in <code>/etc/fetch/logo.txt</code> and a user copy in
+        <strong>fetch.</strong> <code>fetch</code> ships in
+        <code>moth-base</code>; it is an animated 3D MOTH logo with live system
+        information. <code>olddeb-fetch</code> remains as a small 13.0.0
+        transitional package for the old
+        <code>sudo apt install olddeb-fetch</code> command, depending on
+        <code>moth-base</code>. The default logo lives in
+        <code>/etc/fetch/logo.txt</code> and a user copy in
         <code>~/.config/fetch/logo.txt</code> overrides it. The binary is
         statically linked, so it does not pull in extra libraries.
       </div>
 
       <div class="note">
-        <strong>Installer entry.</strong> “Install OldDeb to disk” appears only
-        on live media. The installer removes it from the target disk, and the
-        <code>olddeb-desktop</code> upgrade removes leftovers from existing
+        <strong>Installer entry.</strong> “Install MOTH OS to disk” appears
+        only on live media. The installer removes it from the target disk, and
+        the <code>moth-desktop</code> upgrade removes leftovers from existing
         installs.
       </div>
 
@@ -509,28 +550,27 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         in a LUKS2 container with an unencrypted <code>/boot</code>. The
         passphrase is asked by the initramfs at every boot and can be changed
         with <code>sudo cryptsetup luksChangeKey /dev/sda2</code> (use the
-        encrypted partition, normally the second one). Encryption
-        needs <code>cryptsetup</code> and <code>cryptsetup-initramfs</code>; the
+        encrypted partition, normally the second one). Encryption needs
+        <code>cryptsetup</code> and <code>cryptsetup-initramfs</code>; the
         installer fetches them when the live medium does not include them, so
-        older media need network access for this step. On the v12.4 ISO, run
-        <code>sudo apt update &amp;&amp; sudo apt upgrade</code> in the live
-        session before <code>sudo install-to-disk</code> to get the LUKS
-        option; the next media rebuild includes it directly. Raw disk images
-        are not encrypted.
+        older media need network access for this step. Raw disk images are not
+        encrypted.
       </div>
 
       <div class="note">
         <strong>Firewall.</strong> Inbound connections are denied by default.
-        <code>olddeb-firewall</code> (nftables) allows loopback, replies to
+        <code>moth-firewall</code> (nftables) allows loopback, replies to
         outgoing connections, ping and DHCP, and drops everything else —
         including SSH on port 22. Outbound traffic is unrestricted. Allow
-        services without editing files: <code>sudo olddeb firewall allow ssh</code>
-        (persistent), <code>sudo olddeb firewall allow ssh --temp 30m</code>
-        (expires by itself), <code>olddeb firewall list</code>,
-        <code>sudo olddeb firewall deny ssh</code>, or
-        <code>sudo olddeb ssh on</code> to allow tcp/22 and start sshd in one
+        services without editing files: <code>sudo mothctl firewall allow
+        ssh</code> (persistent), <code>sudo mothctl firewall allow ssh --temp
+        30m</code> (expires by itself), <code>mothctl firewall list</code>,
+        <code>sudo mothctl firewall deny ssh</code>, or
+        <code>sudo mothctl ssh on</code> to allow tcp/22 and start sshd in one
         step. Named services: ssh, http, https, dns, mdns, samba, cups, rsync,
-        vnc, rdp; raw ports also work. The unit is never started by the
+        vnc, rdp; raw ports also work. Persistent allows live in
+        <code>/etc/moth/firewall.allowed</code> and temporary rules in
+        <code>/run/moth-firewall.temp</code>. The unit is never started by the
         package scripts, so upgrading over SSH cannot cut the session.
       </div>
 
@@ -538,17 +578,32 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
         <strong>Persistence.</strong> Create an ext4 partition labelled
         <code>persistence</code> on the stick with <code>/ union</code> in
         <code>persistence.conf</code>, or on the live medium run
-        <code>sudo olddeb persist-setup</code> to format a USB stick or spare
-        partition and write the file for you, then reboot. The default command
-        line already contains <code>persistence</code>, so changes survive
-        reboots; <code>olddeb status</code> shows when it is active.
+        <code>sudo mothctl cocoon</code> (or <code>sudo mothctl
+        persist-setup</code>) to format a USB stick or spare partition and
+        write the file for you, then reboot. The default command line already
+        contains <code>persistence</code>, so changes survive reboots;
+        <code>mothctl status</code> shows when it is active. The installed
+        marker lives at <code>/etc/moth/installed</code>.
+      </div>
+
+      <div class="note">
+        <strong>Presets.</strong> Hardware-revival presets live in
+        <code>/usr/share/moth/presets/</code>: <code>rescue</code> (failing
+        disks and rescue work), <code>writer</code> (minimal terminal, writing
+        and retro development) and <code>lan</code> (home LAN node). List them
+        with <code>mothctl preset list</code>, inspect one with
+        <code>mothctl preset info &lt;name&gt;</code>, and apply it with
+        <code>sudo mothctl preset apply &lt;name&gt; [--dry-run]</code>.
+        <code>sudo mothctl lamp</code> is the shortcut for the <code>lan</code>
+        preset.
       </div>
 
       <div class="note">
         <strong>Ventoy</strong> works on BIOS machines (tested with 1.1.18,
-        “Boot in normal mode”). UEFI and Secure Boot are not supported — the ISO
-        has no EFI bootloader. Ventoy’s <code>.dat</code> persistence is
-        casper-only; use the ext4 partition above instead.
+        “Boot in normal mode” for the OldDeb 12 ISOs). UEFI and Secure Boot are
+        not supported — the ISO has no EFI bootloader. Ventoy’s
+        <code>.dat</code> persistence is casper-only; use the ext4 partition
+        above instead.
       </div>
     </section>
 
@@ -557,17 +612,17 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
       <p class="muted">Download <strong>one</strong> file — both are the same live system with the installer and desktop:</p>
       <table>
         <thead>
-          <tr><th>Your PC</th><th>File</th><th>Size</th></tr>
+          <tr><th>Your PC</th><th>File</th></tr>
         </thead>
         <tbody>
-          <tr><td>64-bit (most PCs)</td><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64-desktop.iso">olddeb-12-amd64-desktop.iso</a></td><td>938 MB</td></tr>
-          <tr><td>Old 32-bit PC</td><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386-desktop.iso">olddeb-12-i386-desktop.iso</a></td><td>846 MB</td></tr>
+          <tr><td>64-bit (most PCs)</td><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-amd64-desktop.iso">moth-13-amd64-desktop.iso</a></td></tr>
+          <tr><td>Old 32-bit PC</td><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-i386-desktop.iso">moth-13-i386-desktop.iso</a></td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
         The live ISO boots to a console; log in as <code>user</code> / <code>live</code>,
         run <code>startx</code> for Xorg + Openbox + deshell, then install to disk with
-        <strong>Install OldDeb to disk</strong> in the launcher or <code>sudo install-to-disk</code>
+        <strong>Install MOTH OS to disk</strong> in the launcher or <code>sudo install-to-disk</code>
         on the console. Helium is the default browser on amd64, Firefox ESR on i386.
       </p>
 
@@ -575,18 +630,21 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
       <p class="muted">Not needed for a normal install — every file includes the same desktop:</p>
       <table>
         <thead>
-          <tr><th>File</th><th>Size</th><th>What it is</th></tr>
+          <tr><th>File</th><th>What it is</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386.img.zst">olddeb-12-i386.img.zst</a> / <a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64.img.zst">olddeb-12-amd64.img.zst</a></td><td>697 / 772 MB</td><td>raw MBR/ext4 disk image with GRUB — <code>dd</code> to a disk, no installer. Autologins <code>user</code> on tty1 and starts the desktop; <code>Ctrl+Alt+F2</code> for a console</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-i386-rootfs.tar.zst">olddeb-12-i386-rootfs.tar.zst</a> / <a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-12-amd64-rootfs.tar.zst">olddeb-12-amd64-rootfs.tar.zst</a></td><td>707 / 780 MB</td><td>root filesystem tarball (for chroot or containers)</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v12.5.0/olddeb-repo_12.4.1_all.deb">olddeb-repo_12.4.1_all.deb</a></td><td>3 KB</td><td>one-time repository bootstrap for v12.2 and older installs</td></tr>
-          <tr><td>SHA256SUMS-v12.5.0 / MANIFEST.txt</td><td>—</td><td>checksums and sizes for this release</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-i386.img.zst">moth-13-i386.img.zst</a> / <a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-amd64.img.zst">moth-13-amd64.img.zst</a></td><td>raw MBR/ext4 disk image with GRUB — <code>dd</code> to a disk, no installer. Autologins <code>user</code> on tty1 and starts the desktop; <code>Ctrl+Alt+F2</code> for a console</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-i386-rootfs.tar.zst">moth-13-i386-rootfs.tar.zst</a> / <a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/moth-13-amd64-rootfs.tar.zst">moth-13-amd64-rootfs.tar.zst</a></td><td>root filesystem tarball (for chroot or containers)</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/olddeb/releases/download/v13.0.0/olddeb-repo_13.0.0_all.deb">olddeb-repo_13.0.0_all.deb</a></td><td>13.0.0 transitional package that pulls in <code>moth-repo</code> and <code>moth-keyring</code></td></tr>
+          <tr><td>SHA256SUMS-v13.0.0 / MANIFEST.txt</td><td>checksums and sizes for this release</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
         All files are from the
-        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.5.0">v12.5.0 release</a>.
+        <a href="https://github.com/qqqqr250/olddeb/releases/tag/v13.0.0">v13.0.0 release</a>.
+        The <a href="https://github.com/qqqqr250/olddeb/releases/tag/v12.5.0">v12.5.0 release</a>
+        remains available as the last OldDeb 12 build; its systems upgrade in
+        place through <code>apt</code>.
       </p>
     </section>
 
@@ -601,13 +659,23 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
 <span class="p">sudo</span> ./scripts/build.sh i386      <span class="c"># or amd64</span>
 <span class="p">sudo</span> ./scripts/make-disk-image.sh i386
 <span class="p">sudo</span> ./scripts/make-rootfs.sh i386</pre>
-      <p class="muted">Artifacts land in <code>out/</code>. The build is
+      <p class="muted">Artifacts land in <code>out/</code> as
+      <code>moth-13-&lt;arch&gt;-desktop.iso</code>,
+      <code>moth-13-&lt;arch&gt;.img.zst</code> and
+      <code>moth-13-&lt;arch&gt;-rootfs.tar.zst</code>. The build is
       reproducible from a clean Debian 12 host; a full i386 build takes about
-      half an hour on four cores.</p>
+      half an hour on four cores. <code>mothctl</code> is a std-only Rust 2021
+      program in <code>tools/mothctl</code>, cross-built as static amd64 and
+      i386 binaries by <code>scripts/build-mothctl.sh</code>.</p>
     </section>
 
     <section id="verified">
-      <h2>Verified in QEMU</h2>
+      <h2>Verified in QEMU (OldDeb 12.x)</h2>
+      <p class="muted">These results were recorded on the OldDeb 12.x images
+      before the MOTH OS 13 rename. The MOTH OS 13.0.0 images carry the same
+      base, installer and desktop engine under the new package and file names
+      and should be re-verified in QEMU (including the in-place upgrade from
+      OldDeb 12) before a v13 release is published.</p>
       <table>
         <thead><tr><th>Test</th><th>Result</th></tr></thead>
         <tbody>
@@ -630,6 +698,7 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
           <tr><td>Store (12.4.8)</td><td class="ok">plain <code>apt upgrade</code> installs the store; curated home, categories, search, details and protected-package views render; installing and removing a package and upgrading another one run through <code>pkexec</code> and the session's lxpolkit agent, and the updates page lists the pending version (amd64 + i386)</td></tr>
           <tr><td>Store catalogue (12.4.9)</td><td class="ok">all 218 catalogue entries exist for amd64 and i386; the expanded Internet, Utilities, Sound &amp; Video and Games pages render, and full-archive search still finds installed and available packages (amd64 + i386)</td></tr>
           <tr><td>Graphical installer (12.5.0)</td><td class="ok">the live desktop wizard installed onto a 12 GiB virtio disk; the summary, progress stages and completion page matched the answers, the installed system had the requested hostname, locale, autologin, SSH and GRUB settings, and the live desktop entry, PolicyKit rule and sudoers entry were absent; the raw images and rootfs tarballs carry the installer but none of those live-only files; console <code>sudo install-to-disk</code> still works (amd64)</td></tr>
+          <tr><td>MOTH OS 13.0.0</td><td>pending: reboot, desktop, Dim mode, palette, <code>mothctl</code>, and OldDeb 12 → 13 <code>apt upgrade</code> verification on a Linux host</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
@@ -642,7 +711,7 @@ zstd -d olddeb-12-i386.img.zst -o olddeb.img
 
 <footer>
   <div class="wrap">
-    <span class="mono">OldDeb 12 · MIT</span>
+    <span class="mono">MOTH OS 13 · MIT</span>
     <span>Debian 12 LTS ends June 2028.</span>
     <span class="right">
       <a href="https://github.com/qqqqr250/olddeb">Source</a>
