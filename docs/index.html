@@ -694,9 +694,11 @@ zstd -d moth-13-i386.img.zst -o moth.img
       <h2>Verified in QEMU (OldDeb 12.x)</h2>
       <p class="muted">These results were recorded on the OldDeb 12.x images
       before the MOTH OS 13 rename. The MOTH OS 13.0.0 images carry the same
-      base, installer and desktop engine under the new package and file names
-      and should be re-verified in QEMU (including the in-place upgrade from
-      OldDeb 12) before a v13 release is published.</p>
+      base, installer and desktop engine under the new package and file names.
+      Their build-time checks passed (MOTH_13 volume label, MOTH OS os-release
+      identity and the new moth icons in the live filesystem); full QEMU
+      verification, including the in-place upgrade from OldDeb 12, is still
+      pending.</p>
       <table>
         <thead><tr><th>Test</th><th>Result</th></tr></thead>
         <tbody>
@@ -719,7 +721,7 @@ zstd -d moth-13-i386.img.zst -o moth.img
           <tr><td>Store (12.4.8)</td><td class="ok">plain <code>apt upgrade</code> installs the store; curated home, categories, search, details and protected-package views render; installing and removing a package and upgrading another one run through <code>pkexec</code> and the session's lxpolkit agent, and the updates page lists the pending version (amd64 + i386)</td></tr>
           <tr><td>Store catalogue (12.4.9)</td><td class="ok">all 218 catalogue entries exist for amd64 and i386; the expanded Internet, Utilities, Sound &amp; Video and Games pages render, and full-archive search still finds installed and available packages (amd64 + i386)</td></tr>
           <tr><td>Graphical installer (12.5.0)</td><td class="ok">the live desktop wizard installed onto a 12 GiB virtio disk; the summary, progress stages and completion page matched the answers, the installed system had the requested hostname, locale, autologin, SSH and GRUB settings, and the live desktop entry, PolicyKit rule and sudoers entry were absent; the raw images and rootfs tarballs carry the installer but none of those live-only files; console <code>sudo install-to-disk</code> still works (amd64)</td></tr>
-          <tr><td>MOTH OS 13.0.0</td><td>pending: reboot, desktop, Dim mode, palette, <code>mothctl</code>, and OldDeb 12 → 13 <code>apt upgrade</code> verification on a Linux host</td></tr>
+          <tr><td>MOTH OS 13.0.0</td><td>build-time checks passed for both ISOs (MOTH_13 volume label, MOTH OS os-release identity, new logo in squashfs); pending: QEMU boot, desktop, Dim mode, palette, <code>mothctl</code>, and OldDeb 12 → 13 <code>apt upgrade</code> verification on a Linux host</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
