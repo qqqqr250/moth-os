@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/logo.png" width="160" height="160" alt="MOTH OS logo">
+</p>
+
 # MOTH OS (飞蛾系统)
 
 MOTH OS is a tiny, plain & old-hardware-friendly Linux distribution for 32-bit

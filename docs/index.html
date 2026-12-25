@@ -8,7 +8,11 @@
 <meta property="og:title" content="MOTH OS — tiny, plain &amp; old-hardware-friendly Linux">
 <meta property="og:description" content="Debian 12 bookworm · CLI first · optional desktop · BIOS · i386 + amd64">
 <meta property="og:image" content="https://qqqqr250.github.io/moth-os/assets/social-card.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307080c'/%3E%3Cpath d='M16 15 6 8c1 8 4 13 10 16 6-3 9-8 10-16z' stroke='%23ffb454' stroke-width='2' fill='none' stroke-linejoin='round'/%3E%3Cpath d='M16 11v13M11 12l5 3 5-3' stroke='%23e6e8ee' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="MOTH OS — tiny, plain &amp; old-hardware-friendly Linux">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
 <style>
   :root {
     --bg: #07080c;
@@ -49,13 +53,15 @@
     height: 60px;
   }
   .brand {
+    display: inline-flex; align-items: center; gap: 10px;
     font-family: var(--mono); font-weight: 700; font-size: 18px;
     color: var(--text); letter-spacing: -0.02em;
   }
-  .brand::before {
-    content: ""; display: inline-block; width: 3px; height: 16px;
-    background: var(--accent); margin-right: 10px; vertical-align: -2px;
+  .brand img {
+    display: block; width: 38px; height: 38px; border-radius: 9px;
+    flex: none;
   }
+  .brand:hover { text-decoration: none; }
   nav { margin-left: auto; display: flex; gap: 22px; }
   nav a {
     color: var(--dim); font-family: var(--mono); font-size: 13px;
@@ -63,7 +69,11 @@
   }
   nav a:hover { color: var(--text); text-decoration: none; }
 
-  .hero { padding: 88px 0 56px; }
+  .hero { padding: 72px 0 56px; }
+  .hero-logo {
+    display: block; width: 128px; height: 128px; margin-bottom: 24px;
+    border-radius: 24px; border: 1px solid var(--line);
+  }
   .eyebrow {
     font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em;
     text-transform: uppercase; color: var(--accent); margin-bottom: 18px;
@@ -171,9 +181,14 @@
   footer .right { margin-left: auto; display: flex; gap: 22px; }
 
   @media (max-width: 640px) {
-    nav { gap: 14px; }
+    header .wrap { gap: 14px; }
+    .brand { gap: 8px; font-size: 16px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    nav { gap: 12px; }
+    nav a { font-size: 12px; }
     nav a.hide-sm { display: none; }
-    .hero { padding-top: 56px; }
+    .hero { padding-top: 48px; }
+    .hero-logo { width: 104px; height: 104px; border-radius: 20px; }
     .grid { grid-template-columns: 1fr; }
     footer .right { margin-left: 0; }
   }
@@ -183,7 +198,10 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="/olddeb/">MOTH OS</a>
+    <a class="brand" href="./" aria-label="MOTH OS home">
+      <img src="assets/logo-nav.png" width="38" height="38" alt="">
+      MOTH OS
+    </a>
     <nav>
       <a href="#install">Install</a>
       <a href="#downloads">Downloads</a>
@@ -197,6 +215,7 @@
   <div class="wrap">
 
     <div class="hero">
+      <img class="hero-logo" src="assets/logo.png" width="128" height="128" alt="MOTH OS logo: a white moth with amber wing tips breaking out of a white circle">
       <div class="eyebrow">MOTH OS 13 · Debian 12 bookworm · i386 + amd64 · deshell desktop</div>
       <h1>A tiny Linux for computers that still have a job to do.</h1>
       <p class="lede">
