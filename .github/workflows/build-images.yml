@@ -122,7 +122,6 @@ jobs:
             xorriso -indev "$iso" -report_el_torito plain | tee /tmp/moth-eltorito.txt
             grep -q 'isolinux.bin' /tmp/moth-eltorito.txt
             grep -q 'efi.img' /tmp/moth-eltorito.txt
-            grep -qi 'efi' /tmp/moth-eltorito.txt
             echo "Verified BIOS (isolinux) + UEFI/Secure Boot (shim + signed GRUB) boot images"
           fi
 
