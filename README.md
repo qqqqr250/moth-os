@@ -8,7 +8,7 @@ MOTH OS is a tiny, plain & old-hardware-friendly Linux distribution for 32-bit
 and 64-bit PCs that still have a job to do. It is the continuation of OldDeb 12
 under a new name, look and control center.
 
-Debian 12 "bookworm" · CLI first · optional deshell desktop · BIOS · i386 + amd64
+Debian 12 "bookworm" · CLI first · optional deshell desktop · BIOS + UEFI/Secure Boot (amd64) · i386 + amd64
 
 Read more at **[qqqqr250.github.io/moth-os](https://qqqqr250.github.io/moth-os)**.
 
@@ -59,7 +59,7 @@ with the `moth-*` update packages already installed:
 
 | File | What it is |
 |---|---|
-| `moth-13-<arch>.img.zst` | Raw MBR/ext4 disk image with GRUB and the desktop included — `dd` it to a disk, no installer. It autologins `user` on tty1 and starts the desktop; `Ctrl+Alt+F2` gives a console. |
+| `moth-13-<arch>.img.zst` | Raw MBR/ext4 disk image with GRUB and the desktop included — `dd` it to a disk, no installer. The amd64 image also carries an EFI System Partition and boots on UEFI/Secure Boot. It autologins `user` on tty1 and starts the desktop; `Ctrl+Alt+F2` gives a console. |
 | `moth-13-<arch>-rootfs.tar.zst` | Root filesystem tarball with the desktop included (for chroot or containers). |
 | `SHA256SUMS-v13.0.0`, `MANIFEST.txt` | Checksums and sizes of the release files. |
 | `olddeb-repo_13.0.0_all.deb` | Transitional package for systems that only have the old repository package; it pulls in `moth-repo`, which switches apt to `/etc/apt/sources.list.d/moth.list` and `moth-keyring`. |
@@ -114,10 +114,30 @@ without touching anything.
 ## Ventoy
 
 The ISO boots through [Ventoy](https://www.ventoy.net/) on BIOS machines
-(tested with 1.1.18, "Boot in normal mode"). UEFI and Secure Boot are not
-supported: the ISO is BIOS-only by design. Ventoy's built-in `.dat`
-persistence is for casper-based distros and is ignored by `live-boot`, so use
-the ext4 persistence partition above instead.
+(tested with 1.1.18, "Boot in normal mode"). On amd64 the ISO also boots
+directly on UEFI firmware with Secure Boot enabled (Microsoft-signed shim +
+Debian-signed GRUB + signed Debian kernel); i386 is BIOS-only. Ventoy's
+built-in `.dat` persistence is for casper-based distros and is ignored by
+`live-boot`, so use the ext4 persistence partition above instead.
+
+## UEFI and Secure Boot
+
+The **amd64** edition boots on BIOS and on UEFI firmware, with Secure Boot
+enabled or disabled; the **i386** edition stays BIOS-only (there is no
+Microsoft-signed 32-bit shim).
+
+- **Live ISO**: amd64 carries a FAT ESP with `EFI/BOOT/BOOTX64.EFI` (shim),
+  `EFI/BOOT/grubx64.efi` and the GRUB menu under `EFI/debian/grub.cfg`, plus
+  the usual isolinux BIOS path. Both `-cdrom` and a `dd`'ed USB stick boot on
+  UEFI firmware; the GRUB menu mirrors the Live / failsafe / serial entries.
+- **Installed systems**: the installer detects UEFI via `/sys/firmware/efi`
+  and then partitions GPT with an EFI System Partition (512 MiB; with LUKS
+  also a 512 MiB `/boot`) and installs shim + signed GRUB with Secure Boot
+  enabled. On BIOS it keeps the MBR + `grub-pc` layout. The raw amd64 disk
+  image has the same ESP layout.
+- The chain is Debian's own signed boot files (`shim-signed`,
+  `grub-efi-amd64-signed`, `linux-image-amd64`); nothing is self-signed.
+  Out-of-tree kernel modules would need their key enrolled with `mokutil`.
 
 ## Build from source
 

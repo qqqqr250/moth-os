@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MOTH OS — tiny, plain &amp; old-hardware-friendly Linux</title>
-<meta name="description" content="MOTH OS (飞蛾系统) is a Debian 12 based, command-line-first live system for old PCs. BIOS, i386 and amd64, live ISO with installer and persistence, raw disk images and rootfs tarballs, and an optional deshell desktop with Dim / Low-Power mode and a glow command palette.">
+<meta name="description" content="MOTH OS (飞蛾系统) is a Debian 12 based, command-line-first live system for old PCs. BIOS + UEFI with Secure Boot (amd64), i386 and amd64, live ISO with installer and persistence, raw disk images and rootfs tarballs, and an optional deshell desktop with Dim / Low-Power mode and a glow command palette.">
 <meta property="og:title" content="MOTH OS — tiny, plain &amp; old-hardware-friendly Linux">
-<meta property="og:description" content="Debian 12 bookworm · CLI first · optional desktop · BIOS · i386 + amd64">
+<meta property="og:description" content="Debian 12 bookworm · CLI first · optional desktop · BIOS + UEFI · i386 + amd64">
 <meta property="og:image" content="https://qqqqr250.github.io/moth-os/assets/social-card.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -220,7 +220,7 @@
       <h1>A tiny Linux for computers that still have a job to do.</h1>
       <p class="lede">
         MOTH OS (飞蛾系统) is a <strong>command-line-first</strong> live system for
-        old PCs: a BIOS-booting ISO with an installer and optional persistence,
+        old PCs: a BIOS and UEFI (Secure Boot) booting ISO with an installer and optional persistence,
         plus disk images and rootfs tarballs. The live medium boots to a console;
         installed systems start <strong>deshell</strong> automatically, now in the
         low-glare MOTH night palette with a <strong>Dim / Low-Power</strong> mode
@@ -264,7 +264,7 @@
         <div class="card">
           <span class="tag">old iron first</span>
           <h3>Runs where modern distros won't</h3>
-          <p>i686 minimum, 256 MB RAM to boot, plain BIOS. Two architectures:
+          <p>i686 minimum, 256 MB RAM to boot, plain BIOS or UEFI (Secure Boot on amd64). Two architectures:
           non-PAE 32-bit and 64-bit. Debian 12 is the last bootable 32-bit
           Debian, supported until June 2028.</p>
         </div>
@@ -621,8 +621,9 @@ zstd -d moth-13-i386.img.zst -o moth.img
 
       <div class="note">
         <strong>Ventoy</strong> works on BIOS machines (tested with 1.1.18,
-        “Boot in normal mode” for the OldDeb 12 ISOs). UEFI and Secure Boot are
-        not supported — the ISO has no EFI bootloader. Ventoy’s
+        “Boot in normal mode” for the OldDeb 12 ISOs). On amd64 the ISO also
+        boots on UEFI firmware with Secure Boot enabled (shim + signed GRUB);
+        i386 is BIOS-only. Ventoy’s
         <code>.dat</code> persistence is casper-only; use the ext4 partition
         above instead.
       </div>
