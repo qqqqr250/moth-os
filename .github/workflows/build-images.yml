@@ -11,6 +11,15 @@ on:
         description: Release tag to create or update as a draft
         required: true
         default: "v13.0.0"
+      arch:
+        description: "Architectures to build: all, amd64 or i386"
+        required: false
+        default: "all"
+      skip_disk:
+        description: "Skip the disk image and rootfs (ISO and boot smoke test only)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -21,6 +30,9 @@ jobs:
     outputs:
       version: ${{ steps.vars.outputs.version }}
       tag: ${{ steps.vars.outputs.tag }}
+      archs: ${{ steps.plan.outputs.archs }}
+      skip_disk: ${{ steps.plan.outputs.skip_disk }}
+      full: ${{ steps.plan.outputs.full }}
     steps:
       - name: Resolve version and tag
         id: vars
@@ -43,6 +55,28 @@ jobs:
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
+      - name: Plan the build
+        id: plan
+        env:
+          IN_ARCH: ${{ inputs.arch }}
+          IN_SKIP_DISK: ${{ inputs.skip_disk }}
+        run: |
+          set -euo pipefail
+          case "${IN_ARCH:-all}" in
+            all)   archs='["i386","amd64"]' ;;
+            amd64) archs='["amd64"]' ;;
+            i386)  archs='["i386"]' ;;
+            *) echo "Invalid arch input: $IN_ARCH" >&2; exit 1 ;;
+          esac
+          skip="${IN_SKIP_DISK:-false}"
+          full=false
+          if [ "$archs" = '["i386","amd64"]' ] && [ "$skip" != "true" ]; then
+            full=true
+          fi
+          echo "archs=$archs" >> "$GITHUB_OUTPUT"
+          echo "skip_disk=$skip" >> "$GITHUB_OUTPUT"
+          echo "full=$full" >> "$GITHUB_OUTPUT"
+
       - name: Create draft release if missing
         env:
           GH_TOKEN: ${{ github.token }}
@@ -64,7 +98,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arch: [i386, amd64]
+        arch: ${{ fromJSON(needs.prepare.outputs.archs) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
@@ -104,6 +138,7 @@ jobs:
           ls -lh out/
 
       - name: Build ${{ matrix.arch }} disk image and rootfs
+        if: needs.prepare.outputs.skip_disk != 'true'
         run: |
           set -euo pipefail
           sudo env VERSION="$VERSION" ./scripts/make-disk-image.sh "${{ matrix.arch }}"
@@ -173,13 +208,15 @@ jobs:
           ARCH: ${{ matrix.arch }}
         run: |
           set -euo pipefail
-          files=(
-            "out/moth-13-${ARCH}-desktop.iso"
-            "out/moth-13-${ARCH}.img.zst"
-            "out/moth-13-${ARCH}-rootfs.tar.zst"
-          )
-          if [ "$ARCH" = i386 ]; then
-            files+=("repo/olddeb-repo_${VERSION}_all.deb")
+          files=("out/moth-13-${ARCH}-desktop.iso")
+          if [ "${{ needs.prepare.outputs.skip_disk }}" != "true" ]; then
+            files+=(
+              "out/moth-13-${ARCH}.img.zst"
+              "out/moth-13-${ARCH}-rootfs.tar.zst"
+            )
+            if [ "$ARCH" = i386 ]; then
+              files+=("repo/olddeb-repo_${VERSION}_all.deb")
+            fi
           fi
           for f in "${files[@]}"; do
             test -s "$f" || { echo "missing artifact: $f" >&2; exit 1; }
@@ -188,6 +225,7 @@ jobs:
 
   manifest:
     needs: [prepare, build]
+    if: needs.prepare.outputs.full == 'true'
     runs-on: ubuntu-24.04
     steps:
       - name: Generate MANIFEST.txt and combined SHA256SUMS
