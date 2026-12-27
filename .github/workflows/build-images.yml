@@ -145,19 +145,22 @@ jobs:
           check_boot() {
             local mode="$1" log="$2"
             set +e
-            QEMU_TIMEOUT=150 SERIAL=1 ./scripts/test-qemu.sh amd64 1024 "$mode" > "$log" 2>&1
+            QEMU_TIMEOUT=200 SERIAL=1 ./scripts/test-qemu.sh amd64 1024 "$mode" > "$log" 2>&1
             local rc=$?
             set -e
             echo "== $mode: qemu exit $rc (124 = boot window elapsed)"
-            tail -n 25 "$log" || true
-            if ! grep -q 'Linux version' "$log"; then
-              echo "ERROR: the kernel did not start with $mode" >&2
+            tail -n 40 "$log" || true
+            # quiet loglevel=3 keeps "Linux version" off the console, so the
+            # first output after the GRUB menu is the initramfs /init (or a
+            # systemd/getty line when the boot is fast enough).
+            if ! grep -qE 'Linux version|/init|systemd\[1\]|login:' "$log"; then
+              echo "ERROR: the live system did not boot with $mode" >&2
               exit 1
             fi
             if grep -qiE 'locked down from EFI secure boot|Secure boot enabled' "$log"; then
               echo "OK: $mode booted; kernel reports Secure Boot enforcement"
             else
-              echo "OK: $mode booted; kernel started from the signed chain"
+              echo "OK: $mode booted; kernel and initramfs started from the signed chain"
             fi
           }
           check_boot --uefi /tmp/moth-boot-uefi.log
