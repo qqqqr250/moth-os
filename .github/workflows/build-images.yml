@@ -246,8 +246,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends \
             xvfb openbox x11-utils x11-xserver-utils dbus-x11 \
-            python3-gi gir1.2-gtk-3.0 gir1.2-gdkpixbuf-2.0 \
-            gir1.2-wnck-3.0 gir1.2-pango-1.0 python3-cairo xterm
+            python3-gi python3-gi-cairo python3-cairo \
+            gir1.2-gtk-3.0 gir1.2-gdkpixbuf-2.0 \
+            gir1.2-wnck-3.0 gir1.2-pango-1.0 xterm
 
       - name: Run deshell under Xvfb and check its session services
         working-directory: build
@@ -255,15 +256,25 @@ jobs:
           set -euo pipefail
           export PYTHONPATH="$PWD/config/includes.chroot/usr/lib/deshell"
           export HOME="$(mktemp -d)"
-          mkdir -p "$HOME/.config/deshell" "$HOME/Desktop"
+          export XDG_CONFIG_HOME="$HOME/.config"
+          mkdir -p "$HOME/.config/deshell" "$HOME/.config/openbox" \
+            "$HOME/.themes" "$HOME/Desktop"
           printf '[session]\nautostart = false\n[lock]\nidle_minutes = 0\n' \
             > "$HOME/.config/deshell/config.toml"
           echo "hello" > "$HOME/Desktop/note.txt"
+          # Use the MOTH Openbox config and theme from the build tree.
+          cp -r config/includes.chroot/usr/share/themes/MOTH "$HOME/.themes/MOTH"
+          cp config/includes.chroot/etc/xdg/moth/openbox/menu.xml \
+            "$HOME/.config/openbox/menu.xml"
+          sed "s|/etc/xdg/moth/openbox/menu.xml|$PWD/config/includes.chroot/etc/xdg/moth/openbox/menu.xml|" \
+            config/includes.chroot/etc/xdg/moth/openbox/rc.xml \
+            > "$HOME/.config/openbox/rc.xml"
           xvfb-run -a -s "-screen 0 1280x800x24" dbus-run-session -- bash -c '
             set -uo pipefail
-            openbox >/tmp/openbox.log 2>&1 &
+            openbox --config-file "$HOME/.config/openbox/rc.xml" >/tmp/openbox.log 2>&1 &
             sleep 1
-            python3 -m deshell --debug > /tmp/deshell.log 2>&1 &
+            python3 -m deshell --debug --config "$HOME/.config/deshell/config.toml" \
+              > /tmp/deshell.log 2>&1 &
             pid=$!
             for i in $(seq 1 25); do
               kill -0 $pid 2>/dev/null || break
@@ -280,15 +291,21 @@ jobs:
               --object-path /org/freedesktop/ScreenSaver \
               --method org.freedesktop.ScreenSaver.GetActive)
             echo "--- screensaver active: $active"
-            python3 -m deshell --lock
+            python3 -m deshell --lock >> /tmp/deshell.log 2>&1
             sleep 2
             xwininfo -root -tree > /tmp/tree-after-lock.txt
             echo "--- after lock"; grep -i "lock" /tmp/tree-after-lock.txt || true
             kill $pid 2>/dev/null || true
             wait $pid 2>/dev/null || true
-            if grep -q "Traceback" /tmp/deshell.log; then echo "ERROR: traceback in deshell log"; exit 1; fi
+            for pattern in "Traceback" "foreign struct converter" "Invalid XSETTINGS property" \
+                           "invalid accelerator" "hotkey grab(s) failed" "no screen locker"; do
+              if grep -q "$pattern" /tmp/deshell.log; then
+                echo "ERROR: found in deshell log: $pattern"; exit 1
+              fi
+            done
             grep -q "deshell panel" /tmp/tree-before-lock.txt
             grep -q "MOTH OS Lock Screen" /tmp/tree-after-lock.txt
+            grep -q "hotkeys ready:" /tmp/deshell.log
             [ "$owner" != "0" ]
             echo "$active" | grep -q "false"
           '
