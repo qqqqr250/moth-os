@@ -256,10 +256,23 @@ jobs:
           set -euo pipefail
           sudo useradd -m -s /bin/sh deshelltest
           echo 'deshelltest:deshell-test-pass' | sudo chpasswd
+          id deshelltest || true
+          ls -l /usr/sbin/unix_chkpwd /sbin/unix_chkpwd 2>/dev/null || true
+          cat /etc/pam.d/login || true
           PYTHONPATH="$PWD/config/includes.chroot/usr/lib/deshell" python3 - <<'PY'
+          import logging
+
+          logging.basicConfig(level=logging.DEBUG)
           from deshell import pam
 
-          assert pam.available(), "libpam is not available"
+          print("pam available:", pam.available())
+          for service in ("login", "su", "passwd", "other"):
+              print(
+                  "service",
+                  service,
+                  "->",
+                  pam.authenticate("deshelltest", "deshell-test-pass", service),
+              )
           assert pam.authenticate("deshelltest", "deshell-test-pass") is True
           assert pam.authenticate("deshelltest", "wrong-password") is False
           print("PAM authentication OK")
