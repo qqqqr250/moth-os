@@ -250,6 +250,21 @@ jobs:
             gir1.2-gtk-3.0 gir1.2-gdkpixbuf-2.0 \
             gir1.2-wnck-3.0 gir1.2-pango-1.0 xterm
 
+      - name: Check PAM authentication used by the lock screen
+        working-directory: build
+        run: |
+          set -euo pipefail
+          sudo useradd -m -s /bin/sh deshelltest
+          echo 'deshelltest:deshell-test-pass' | sudo chpasswd
+          PYTHONPATH="$PWD/config/includes.chroot/usr/lib/deshell" python3 - <<'PY'
+          from deshell import pam
+
+          assert pam.available(), "libpam is not available"
+          assert pam.authenticate("deshelltest", "deshell-test-pass") is True
+          assert pam.authenticate("deshelltest", "wrong-password") is False
+          print("PAM authentication OK")
+          PY
+
       - name: Run deshell under Xvfb and check its session services
         working-directory: build
         run: |
@@ -291,6 +306,9 @@ jobs:
               --object-path /org/freedesktop/ScreenSaver \
               --method org.freedesktop.ScreenSaver.GetActive)
             echo "--- screensaver active: $active"
+            gtk_settings=$(python3 -c "import gi; gi.require_version(\"Gtk\", \"3.0\"); from gi.repository import Gtk; s = Gtk.Settings.get_default(); print(s.get_property(\"gtk-theme-name\"), s.get_property(\"gtk-application-prefer-dark-theme\"), s.get_property(\"gtk-icon-theme-name\"), s.get_property(\"gtk-font-name\"))")
+            echo "--- gtk settings from xsettings: $gtk_settings"
+            echo "--- openbox log"; cat /tmp/openbox.log || true
             python3 -m deshell --lock >> /tmp/deshell.log 2>&1
             sleep 2
             xwininfo -root -tree > /tmp/tree-after-lock.txt
@@ -298,7 +316,8 @@ jobs:
             kill $pid 2>/dev/null || true
             wait $pid 2>/dev/null || true
             for pattern in "Traceback" "foreign struct converter" "Invalid XSETTINGS property" \
-                           "invalid accelerator" "hotkey grab(s) failed" "no screen locker"; do
+                           "invalid accelerator" "hotkey grab(s) failed" "no screen locker" \
+                           "could not build the desktop icons"; do
               if grep -q "$pattern" /tmp/deshell.log; then
                 echo "ERROR: found in deshell log: $pattern"; exit 1
               fi
@@ -306,6 +325,7 @@ jobs:
             grep -q "deshell panel" /tmp/tree-before-lock.txt
             grep -q "MOTH OS Lock Screen" /tmp/tree-after-lock.txt
             grep -q "hotkeys ready:" /tmp/deshell.log
+            echo "$gtk_settings" | grep -q "Adwaita True Adwaita"
             [ "$owner" != "0" ]
             echo "$active" | grep -q "false"
           '
