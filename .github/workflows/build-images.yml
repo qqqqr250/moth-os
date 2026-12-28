@@ -178,28 +178,34 @@ jobs:
         run: |
           set -euo pipefail
           check_boot() {
-            local mode="$1" log="$2"
+            local log="$1"; shift
+            local label="$*"
             set +e
-            QEMU_TIMEOUT=200 SERIAL=1 ./scripts/test-qemu.sh amd64 1024 "$mode" > "$log" 2>&1
+            QEMU_TIMEOUT=240 SERIAL=1 ./scripts/test-qemu.sh amd64 1024 "$@" > "$log" 2>&1
             local rc=$?
             set -e
-            echo "== $mode: qemu exit $rc (124 = boot window elapsed)"
+            echo "== $label: qemu exit $rc (124 = boot window elapsed)"
             tail -n 40 "$log" || true
             # quiet loglevel=3 keeps "Linux version" off the console, so the
             # first output after the GRUB menu is the initramfs /init (or a
             # systemd/getty line when the boot is fast enough).
             if ! grep -qE 'Linux version|/init|systemd\[1\]|login:' "$log"; then
-              echo "ERROR: the live system did not boot with $mode" >&2
+              echo "ERROR: the live system did not boot with $label" >&2
               exit 1
             fi
-            if grep -qiE 'locked down from EFI secure boot|Secure boot enabled' "$log"; then
-              echo "OK: $mode booted; kernel reports Secure Boot enforcement"
+            if grep -qE 'login:' "$log"; then
+              echo "OK: $label booted to the login prompt"
             else
-              echo "OK: $mode booted; kernel and initramfs started from the signed chain"
+              echo "OK: $label booted; kernel and initramfs started"
             fi
           }
-          check_boot --uefi /tmp/moth-boot-uefi.log
-          check_boot --secureboot /tmp/moth-boot-secureboot.log
+          check_boot /tmp/moth-boot-uefi.log --uefi
+          check_boot /tmp/moth-boot-secureboot.log --secureboot
+          if [ "${{ needs.prepare.outputs.skip_disk }}" != "true" ]; then
+            # The raw disk image boots through the ESP + UUID stub instead of
+            # the ISO, so exercise that path as well.
+            check_boot /tmp/moth-boot-disk-secureboot.log --secureboot --disk
+          fi
 
       - name: Upload artifacts to draft release
         env:
