@@ -324,6 +324,21 @@ jobs:
             gtk_settings=$(python3 -c "import gi; gi.require_version(\"Gtk\", \"3.0\"); from gi.repository import Gtk; s = Gtk.Settings.get_default(); print(s.get_property(\"gtk-theme-name\"), s.get_property(\"gtk-application-prefer-dark-theme\"), s.get_property(\"gtk-icon-theme-name\"), s.get_property(\"gtk-font-name\"))")
             echo "--- gtk settings from xsettings: $gtk_settings"
             echo "--- openbox log"; cat /tmp/openbox.log || true
+            dnd_on=$(python3 -m deshell --dnd on 2>>/tmp/deshell.log)
+            dnd_state=$(python3 -m deshell --dnd status 2>>/tmp/deshell.log)
+            python3 -m deshell --dnd off >/dev/null 2>>/tmp/deshell.log
+            echo "--- dnd: toggle=$dnd_on status=$dnd_state"
+            [ "$dnd_on" = "on" ] && [ "$dnd_state" = "on" ]
+            notify_id=$(gdbus call --session --dest org.freedesktop.Notifications \
+              --object-path /org/freedesktop/Notifications \
+              --method org.freedesktop.Notifications.Notify \
+              "deshell-test" 0 "" "Smoke test" "Hello from CI" "[]" "{}" 1500)
+            echo "--- notify returned: $notify_id"
+            echo "$notify_id" | grep -q "uint32"
+            python3 -m deshell --screenshot >> /tmp/deshell.log 2>&1
+            shot=$(ls "$HOME"/Screenshot*.png "$HOME"/Pictures/Screenshot*.png 2>/dev/null | head -n1 || true)
+            echo "--- screenshot: ${shot:-none}"
+            [ -n "$shot" ]
             python3 -m deshell --lock >> /tmp/deshell.log 2>&1
             sleep 2
             xwininfo -root -tree > /tmp/tree-after-lock.txt
@@ -332,7 +347,8 @@ jobs:
             wait $pid 2>/dev/null || true
             for pattern in "Traceback" "foreign struct converter" "Invalid XSETTINGS property" \
                            "invalid accelerator" "hotkey grab(s) failed" "no screen locker" \
-                           "could not build the desktop icons"; do
+                           "could not build the desktop icons" "failed to build" \
+                           "screenshot capture failed"; do
               if grep -q "$pattern" /tmp/deshell.log; then
                 echo "ERROR: found in deshell log: $pattern"; exit 1
               fi
