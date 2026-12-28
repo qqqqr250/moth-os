@@ -229,6 +229,70 @@ jobs:
           done
           gh release upload "$TAG" "${files[@]}" -R "$GITHUB_REPOSITORY" --clobber
 
+  deshell-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout build tree
+        uses: actions/checkout@v7
+        with:
+          repository: qqqqr250/moth-os-build
+          ref: main
+          path: build
+
+      - name: Install X test dependencies
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            xvfb openbox x11-utils x11-xserver-utils dbus-x11 \
+            python3-gi gir1.2-gtk-3.0 gir1.2-gdkpixbuf-2.0 \
+            gir1.2-wnck-3.0 gir1.2-pango-1.0 python3-cairo xterm
+
+      - name: Run deshell under Xvfb and check its session services
+        working-directory: build
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/config/includes.chroot/usr/lib/deshell"
+          export HOME="$(mktemp -d)"
+          mkdir -p "$HOME/.config/deshell" "$HOME/Desktop"
+          printf '[session]\nautostart = false\n[lock]\nidle_minutes = 0\n' \
+            > "$HOME/.config/deshell/config.toml"
+          echo "hello" > "$HOME/Desktop/note.txt"
+          xvfb-run -a -s "-screen 0 1280x800x24" dbus-run-session -- bash -c '
+            set -uo pipefail
+            openbox >/tmp/openbox.log 2>&1 &
+            sleep 1
+            python3 -m deshell --debug > /tmp/deshell.log 2>&1 &
+            pid=$!
+            for i in $(seq 1 25); do
+              kill -0 $pid 2>/dev/null || break
+              if xwininfo -root -tree 2>/dev/null | grep -q "deshell panel"; then break; fi
+              sleep 1
+            done
+            sleep 1
+            echo "--- deshell log"; cat /tmp/deshell.log
+            xwininfo -root -tree > /tmp/tree-before-lock.txt
+            echo "--- windows"; head -25 /tmp/tree-before-lock.txt
+            owner=$(python3 -c "from deshell.x11 import X11; x=X11(); print(x.selection_owner(\"_XSETTINGS_S0\"))")
+            echo "--- xsettings owner: $owner"
+            active=$(gdbus call --session --dest org.freedesktop.ScreenSaver \
+              --object-path /org/freedesktop/ScreenSaver \
+              --method org.freedesktop.ScreenSaver.GetActive)
+            echo "--- screensaver active: $active"
+            python3 -m deshell --lock
+            sleep 2
+            xwininfo -root -tree > /tmp/tree-after-lock.txt
+            echo "--- after lock"; grep -i "lock" /tmp/tree-after-lock.txt || true
+            kill $pid 2>/dev/null || true
+            wait $pid 2>/dev/null || true
+            if grep -q "Traceback" /tmp/deshell.log; then echo "ERROR: traceback in deshell log"; exit 1; fi
+            grep -q "deshell panel" /tmp/tree-before-lock.txt
+            grep -q "MOTH OS Lock Screen" /tmp/tree-after-lock.txt
+            [ "$owner" != "0" ]
+            echo "$active" | grep -q "false"
+          '
+
   manifest:
     needs: [prepare, build]
     if: needs.prepare.outputs.full == 'true'

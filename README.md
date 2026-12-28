@@ -37,12 +37,17 @@ sudo dd if=moth-13-amd64-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsyn
 On the live system:
 
 - Run `startx` for the desktop: Xorg, Openbox and the
-  [deshell](https://github.com/qqqqr250/deshell) shell (panel, launcher,
-  notifications, tray) in the MOTH night palette. It needs about 512 MB RAM —
-  1 GB is comfortable with Helium; the console is fine at 256 MB.
-- `Super+Space` opens the launcher and right-clicking the desktop opens the
-  Openbox menu. The launcher has Terminal, htop, Midnight Commander,
-  **Helium** (amd64) or **Firefox ESR** (i386), and **Install MOTH OS to disk**.
+  [deshell](https://github.com/qqqqr250/deshell) desktop environment (panel,
+  launcher, desktop icons and menu, lock screen, notifications, tray, hotkeys,
+  OSD, autostart and an XSETTINGS theme for GTK apps) in the MOTH night
+  palette. It needs about 512 MB RAM — 1 GB is comfortable with Helium; the
+  console is fine at 256 MB.
+- `Super+Space` opens the launcher and right-clicking the desktop opens
+  deshell's desktop menu. `Super+L` locks the screen (PAM password, also after
+  idle and before suspend), `Super+Return` opens a terminal, `Super+E` files,
+  `Super+D` shows the desktop and `Print` saves a screenshot to `~/Pictures`.
+  The launcher has Terminal, htop, Midnight Commander, **Helium** (amd64) or
+  **Firefox ESR** (i386), and **Install MOTH OS to disk**.
 - Install to a disk from that launcher entry, or with `sudo install-to-disk`
   on the console.
 - A cheap **Dim / Low-Power** mode is one click away: the `dim` pill on the
