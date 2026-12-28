@@ -256,26 +256,28 @@ jobs:
           set -euo pipefail
           sudo useradd -m -s /bin/sh deshelltest
           echo 'deshelltest:deshell-test-pass' | sudo chpasswd
-          id deshelltest || true
-          ls -l /usr/sbin/unix_chkpwd /sbin/unix_chkpwd 2>/dev/null || true
-          cat /etc/pam.d/login || true
-          PYTHONPATH="$PWD/config/includes.chroot/usr/lib/deshell" python3 - <<'PY'
+          # Root can always verify a password (reads /etc/shadow directly).
+          sudo env PYTHONPATH="$PWD/config/includes.chroot/usr/lib/deshell" python3 - <<'PY'
           import logging
 
-          logging.basicConfig(level=logging.DEBUG)
+          logging.basicConfig(level=logging.INFO)
           from deshell import pam
 
-          print("pam available:", pam.available())
-          for service in ("login", "su", "passwd", "other"):
-              print(
-                  "service",
-                  service,
-                  "->",
-                  pam.authenticate("deshelltest", "deshell-test-pass", service),
-              )
+          assert pam.available(), "libpam is not available"
           assert pam.authenticate("deshelltest", "deshell-test-pass") is True
           assert pam.authenticate("deshelltest", "wrong-password") is False
-          print("PAM authentication OK")
+          print("PAM root check OK")
+          PY
+          # The lock screen runs as the user it authenticates: non-root
+          # self-authentication goes through unix_chkpwd.
+          cp -r config/includes.chroot/usr/lib/deshell /tmp/deshell-pam
+          chmod -R a+rX /tmp/deshell-pam
+          sudo -u deshelltest env PYTHONPATH=/tmp/deshell-pam python3 - <<'PY'
+          from deshell import pam
+
+          assert pam.authenticate("deshelltest", "deshell-test-pass") is True
+          assert pam.authenticate("deshelltest", "wrong-password") is False
+          print("PAM non-root self-authentication OK")
           PY
 
       - name: Run deshell under Xvfb and check its session services
