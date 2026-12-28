@@ -363,12 +363,17 @@ moth-installer
 <span class="c"># the text installer is still there</span>
 <span class="p">sudo</span> install-to-disk</pre>
       <p class="muted">The graphical wizard asks for the target disk, hostname,
-      user and password, language, keyboard, whether to start the desktop
-      automatically at boot (yes by default), SSH and encryption. It shows a
-      summary of those choices before erasing anything and then reports
-      progress stage by stage. The text installer asks the same questions on
-      the console. Both install GRUB, and everything on the target disk is
-      erased. Answer yes to the LUKS question to encrypt the system:
+      language and keyboard, password, whether to start the desktop
+      automatically at boot (yes by default), SSH and encryption. Both
+      installers ask for language and keyboard before the password and switch
+      the live session to the chosen layout first; non-Latin layouts are paired
+      with <code>us</code> (for example <code>us,ru</code>) and Alt+Shift
+      switches layouts, so the password is typed with the same layout the
+      installed system will use. It shows a summary of those choices before
+      erasing anything and then reports progress stage by stage. The text
+      installer asks the same questions on the console. Both install GRUB, and
+      everything on the target disk is erased. Answer yes to the LUKS question
+      to encrypt the system:
       <code>/boot</code> stays unencrypted so GRUB can load the kernel, the
       rest is a LUKS2 container, and the initramfs asks for your passphrase at
       every boot. The passphrase is separate from the user password.</p>
@@ -493,8 +498,16 @@ zstd -d moth-13-i386.img.zst -o moth.img
         or non-interactively, for example
         <code>sudo moth-language de_DE.UTF-8 de</code>. It writes
         <code>/etc/default/locale</code> and <code>/etc/default/keyboard</code>;
-        log out and back in (or reboot) so the desktop uses the new locale. The
-        installer asks for language and keyboard too. IBus starts with the X
+        log out and back in (or reboot) so the desktop uses the new locale, while
+        the keyboard layout applies immediately inside a running X11 or Yami
+        session. Layouts without Latin letters (<code>ru</code>, <code>ar</code>,
+        <code>jp</code>, <code>kr</code>, and others) are paired with
+        <code>us</code> as the first layout (<code>us,ru</code>) and Alt+Shift
+        switches layouts, so a Latin password can always be typed. The console,
+        X11 sessions and Yami all read the same <code>/etc/default/keyboard</code>.
+        The installer asks for language and keyboard before the user password and
+        applies the chosen layout to the live session first, so the password is
+        typed with the layout the installed system uses. IBus starts with the X
         session; add or switch engines such as Pinyin, Anthy, Hangul or the
         m17n layouts in IBus Preferences. Noto Core already covers Arabic,
         Hebrew, Indic, Thai, Tibetan and many other scripts; the extra Noto
