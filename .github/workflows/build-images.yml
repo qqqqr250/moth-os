@@ -229,6 +229,50 @@ jobs:
           done
           gh release upload "$TAG" "${files[@]}" -R "$GITHUB_REPOSITORY" --clobber
 
+      - name: Checkout the site repository
+        if: matrix.arch == 'amd64' && needs.prepare.outputs.full == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}
+          ref: main
+          path: site
+
+      - name: Publish the apt repository (docs/repo)
+        if: matrix.arch == 'amd64' && needs.prepare.outputs.full == 'true'
+        env:
+          MOTH_GPG_KEY: ${{ secrets.MOTH_GPG_KEY }}
+          MOTH_GPG_PASSPHRASE: ${{ secrets.MOTH_GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MOTH_GPG_KEY:-}" ]; then
+            echo "::notice::MOTH_GPG_KEY secret is not set; skipping the apt repository publish."
+            exit 0
+          fi
+          # repo/ was produced by build.sh (make-packages.sh) with this version.
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends dpkg-dev apt-utils gnupg
+          sudo env VERSION="$VERSION" MOTH_GPG_KEY="$MOTH_GPG_KEY" \
+            MOTH_GPG_PASSPHRASE="${MOTH_GPG_PASSPHRASE:-}" \
+            ./scripts/make-repo.sh
+          test -s repo/InRelease
+          test -s repo/Packages
+          grep -q '^Package: moth-desktop$' repo/Packages
+          cd ../site
+          # Replace the published packages and index; keep legacy keyring files.
+          find docs/repo -maxdepth 1 -type f \( -name '*.deb' -o -name 'Packages' \
+            -o -name 'Packages.gz' -o -name 'Release' -o -name 'Release.gpg' \
+            -o -name 'InRelease' \) -delete
+          cp -a ../build/repo/. docs/repo/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs/repo
+          if git diff --cached --quiet; then
+            echo "docs/repo already up to date"
+            exit 0
+          fi
+          git commit -m "repo: publish MOTH OS ${VERSION} packages"
+          git push origin HEAD:main
+
   deshell-smoke:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
