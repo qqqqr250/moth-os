@@ -285,7 +285,7 @@
         <div class="card">
           <span class="tag">the moth look</span>
           <h3>Night palette, one name</h3>
-          <p>Version 13 rebrands OldDeb as <strong>MOTH OS (飞蛾系统)</strong>:
+          <p>Version 13 introduces <strong>MOTH OS (飞蛾系统)</strong>:
           charcoal night backdrop, moon-white text and a fluorescent amber lamp
           accent across the panel, launcher, prompt, MOTD and boot menu. Paths
           become <code>/etc/moth</code>, <code>/usr/lib/moth</code> and
@@ -341,8 +341,7 @@
           <code>sudo mothctl ssh on [--temp 30m]</code>,
           <code>sudo mothctl cocoon</code> (grow persistence),
           <code>sudo mothctl lamp</code> (home-LAN preset) and
-          <code>sudo mothctl preset apply rescue|writer|lan</code>.
-          <code>/usr/bin/olddeb</code> stays as a compatibility shim.</p>
+          <code>sudo mothctl preset apply rescue|writer|lan</code>.</p>
         </div>
       </div>
     </section>
@@ -415,40 +414,36 @@ zstd -d moth-13-i386.img.zst -o moth.img
       <div class="note">
         <strong>Updates and migration.</strong> MOTH OS components are Debian
         packages from <code>https://qqqqr250.github.io/moth-os/repo</code> (the
-        old <code>https://qqqqr250.github.io/olddeb/repo</code> URL stays as a
-        mirror for OldDeb 12 apt sources), so an installed system updates in
-        place with
+        legacy 12.x mirror <code>https://qqqqr250.github.io/olddeb/repo</code>
+        stays available for existing apt sources), so an installed system
+        updates in place with
         <code>sudo apt update &amp;&amp; sudo apt upgrade</code> — no reinstall
-        for a new MOTH OS release. The repository is signed by the same archive
-        key as OldDeb (fingerprint <code>DC18 1961 AEEF C176 D809 917A 54A9 58D0
-        051A 5060</code>), shipped in <code>moth-keyring</code> at
+        for a new MOTH OS release. The repository is signed by the archive
+        signing key from the 12.x series (fingerprint <code>DC18 1961 AEEF C176
+        D809 917A 54A9 58D0 051A 5060</code>), shipped in
+        <code>moth-keyring</code> at
         <code>/usr/share/keyrings/moth-archive-keyring.gpg</code>;
         <code>moth-repo</code> depends on it and installs
         <code>/etc/apt/sources.list.d/moth.list</code> with
-        <code>signed-by=</code>. The 13.0.0 packaging renames every OldDeb
-        component: <code>moth-base</code>, <code>moth-desktop</code>,
+        <code>signed-by=</code>. The 13.0 packaging renames every component
+        from the 12.x series: <code>moth-base</code>, <code>moth-desktop</code>,
         <code>moth-browser</code>, <code>moth-keyring</code>,
         <code>moth-repo</code>, plus the scenario metapackages
         <code>moth-lamp</code> (low-power CLI) and <code>moth-desk</code>
-        (base + desktop + browser). Upgrading an OldDeb 12 system is a normal
-        <code>apt upgrade</code>:
-        <code>olddeb-base</code>, <code>olddeb-desktop</code>,
-        <code>olddeb-browser</code>, <code>olddeb-repo</code> and
-        <code>olddeb-fetch</code> are empty transitional packages at 13.0.0 that
-        depend on the matching <code>moth-*</code> package, while the new
-        packages use <code>Breaks</code>/<code>Replaces: olddeb-* (&lt;&lt;
-        13.0.0)</code>. <code>moth-base</code>'s postinst copies
-        <code>/etc/olddeb</code> state (<code>firewall.allowed</code>,
-        <code>desktop</code>, <code>installed</code>, legacy
-        <code>firewall.nft</code>) to <code>/etc/moth</code> (existing
-        <code>/etc/moth</code> files win), and <code>moth-repo</code>'s postinst
-        removes <code>olddeb.list</code> and the old
-        <code>olddeb-archive-keyring.gpg</code>. Older installs without the
-        repository can install the transitional
-        <code>olddeb-repo_13.0.0_all.deb</code> from the release (it pulls in
+        (base + desktop + browser). Upgrading a system from the 12.x series is
+        a normal <code>apt upgrade</code>: empty transitional packages keep the
+        12.x package names installable at 13.0.0 and depend on the matching
+        <code>moth-*</code> package, while the new packages use
+        <code>Breaks</code>/<code>Replaces</code> on the legacy names below
+        13.0.0. <code>moth-base</code>'s postinst copies the 12.x state
+        (<code>firewall.allowed</code>, <code>desktop</code>,
+        <code>installed</code>, legacy <code>firewall.nft</code>) to
+        <code>/etc/moth</code> (existing <code>/etc/moth</code> files win), and
+        <code>moth-repo</code>'s postinst removes the old apt source list and
+        archive keyring. Older installs without the repository can install the
+        transitional repository package from the release (it pulls in
         <code>moth-repo</code> and <code>moth-keyring</code>) and run
-        <code>sudo moth-enable-repo --install</code> once. The old
-        <code>olddeb-enable-repo</code> command remains as a shim.
+        <code>sudo moth-enable-repo --install</code> once.
         Upgrading a live session runs in RAM and needs about 2.5 GB for the
         language packages; installed systems update on disk and stay fine at
         512 MB. <code>apt</code> installs new dependencies
@@ -466,7 +461,7 @@ zstd -d moth-13-i386.img.zst -o moth.img
         override with <code>MOTH_DIM_FILE</code>). When it is on, the panel gets
         the <code>#panel.dim</code> styling and the memory indicator polls
         <code>/proc</code> only every 30 s instead of every 5 s. It takes effect
-        immediately and needs no root. Appearance configs from OldDeb 12 are
+        immediately and needs no root. Appearance configs from the 12.x series are
         migrated to the MOTH night palette and gain the <code>dim</code> module
         once (<code>modules_version = 3</code>).
       </div>
@@ -575,9 +570,8 @@ zstd -d moth-13-i386.img.zst -o moth.img
       <div class="note">
         <strong>fetch.</strong> <code>fetch</code> ships in
         <code>moth-base</code>; it is an animated 3D MOTH logo with live system
-        information. <code>olddeb-fetch</code> remains as a small 13.0.0
-        transitional package for the old
-        <code>sudo apt install olddeb-fetch</code> command, depending on
+        information. A small 13.0.0 transitional package keeps the legacy
+        12.x fetch package name installable during upgrades, depending on
         <code>moth-base</code>. The default logo lives in
         <code>/etc/fetch/logo.txt</code> and a user copy in
         <code>~/.config/fetch/logo.txt</code> overrides it. The binary is
@@ -646,7 +640,7 @@ zstd -d moth-13-i386.img.zst -o moth.img
 
       <div class="note">
         <strong>Ventoy</strong> works on BIOS machines (tested with 1.1.18,
-        “Boot in normal mode” for the OldDeb 12 ISOs). On amd64 the ISO also
+        “Boot in normal mode” for the 12.x ISOs). On amd64 the ISO also
         boots on UEFI firmware with Secure Boot enabled (shim + signed GRUB);
         i386 is BIOS-only. Ventoy’s
         <code>.dat</code> persistence is casper-only; use the ext4 partition
@@ -682,7 +676,7 @@ zstd -d moth-13-i386.img.zst -o moth.img
         <tbody>
           <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386.img.zst">moth-13-i386.img.zst</a> / <a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64.img.zst">moth-13-amd64.img.zst</a></td><td>raw MBR/ext4 disk image with GRUB — <code>dd</code> to a disk, no installer. Autologins <code>user</code> on tty1 and starts the desktop; <code>Ctrl+Alt+F2</code> for a console</td></tr>
           <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386-rootfs.tar.zst">moth-13-i386-rootfs.tar.zst</a> / <a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-rootfs.tar.zst">moth-13-amd64-rootfs.tar.zst</a></td><td>root filesystem tarball (for chroot or containers)</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/olddeb-repo_13.0.0_all.deb">olddeb-repo_13.0.0_all.deb</a></td><td>13.0.0 transitional package that pulls in <code>moth-repo</code> and <code>moth-keyring</code></td></tr>
+          <tr><td>Legacy 12.x transitional repository package</td><td>In the v13.0.0 release assets (filename kept for compatibility); pulls in <code>moth-repo</code> and <code>moth-keyring</code></td></tr>
           <tr><td>SHA256SUMS-v13.0.0 / MANIFEST.txt</td><td>checksums and sizes for this release</td></tr>
         </tbody>
       </table>
@@ -690,7 +684,7 @@ zstd -d moth-13-i386.img.zst -o moth.img
         All files are from the
         <a href="https://github.com/qqqqr250/moth-os/releases/tag/v13.0.0">v13.0.0 release</a>.
         The <a href="https://github.com/qqqqr250/moth-os/releases/tag/v12.5.0">v12.5.0 release</a>
-        remains available as the last OldDeb 12 build; its systems upgrade in
+        remains available as the last 12.x build; its systems upgrade in
         place through <code>apt</code>.
       </p>
     </section>
@@ -717,14 +711,14 @@ zstd -d moth-13-i386.img.zst -o moth.img
     </section>
 
     <section id="verified">
-      <h2>Verified in QEMU (OldDeb 12.x)</h2>
-      <p class="muted">These results were recorded on the OldDeb 12.x images
-      before the MOTH OS 13 rename. The MOTH OS 13.0.0 images carry the same
-      base, installer and desktop engine under the new package and file names.
-      Their build-time checks passed (MOTH_13 volume label, MOTH OS os-release
+      <h2>Verified in QEMU (12.x series)</h2>
+      <p class="muted">These results were recorded on the 12.x images before
+      the MOTH OS 13 rename. The MOTH OS 13.0.0 images carry the same base,
+      installer and desktop engine under the new package and file names. Their
+      build-time checks passed (MOTH_13 volume label, MOTH OS os-release
       identity and the new moth icons in the live filesystem); full QEMU
-      verification, including the in-place upgrade from OldDeb 12, is still
-      pending.</p>
+      verification, including the in-place upgrade from the 12.x series, is
+      still pending.</p>
       <table>
         <thead><tr><th>Test</th><th>Result</th></tr></thead>
         <tbody>
@@ -737,17 +731,17 @@ zstd -d moth-13-i386.img.zst -o moth.img
           <tr><td>in-place updates (v12.4)</td><td class="ok">repo reachable, packages installed, <code>apt upgrade</code> clean</td></tr>
           <tr><td>LUKS install (12.4.2)</td><td class="ok">LUKS2 root unlocked at boot, separate <code>/boot</code>, GRUB and initramfs</td></tr>
           <tr><td>12.4.1 → 12.4.2 upgrade</td><td class="ok"><code>apt upgrade</code> installs <code>fetch</code>, MOTD and autologin preserved</td></tr>
-          <tr><td>fetch, amd64 + i386</td><td class="ok">static binary runs; transitional <code>olddeb-fetch</code> still installs</td></tr>
+          <tr><td>fetch, amd64 + i386</td><td class="ok">static binary runs; the transitional fetch package still installs</td></tr>
           <tr><td>PCManFM (12.4.3)</td><td class="ok">plain <code>apt upgrade</code> installs <code>pcmanfm</code>; launcher shows it with its icon after a restart</td></tr>
           <tr><td>Trash (12.4.4)</td><td class="ok"><code>gvfs</code> pulls in <code>gvfsd-trash</code>; <code>trash:///</code> lists discarded files</td></tr>
           <tr><td>PCManFM helpers (12.4.5)</td><td class="ok">plain <code>apt upgrade</code> adds the GVFS backends, lxpolkit, xarchiver, p7zip and xdg-user-dirs; archives, network, USB mount, thumbnails, extract menu and Places folders work (amd64 + i386)</td></tr>
-          <tr><td>Languages (12.4.6)</td><td class="ok">plain <code>apt upgrade</code> installs 502 locales, Noto fonts and 1424 IBus engines; <code>olddeb-language</code> selects German, the session starts with <code>de_DE.UTF-8</code>, a <code>de</code> keyboard and IBus, and PCManFM menus are German (amd64 + i386)</td></tr>
+          <tr><td>Languages (12.4.6)</td><td class="ok">plain <code>apt upgrade</code> installs 502 locales, Noto fonts and 1424 IBus engines; the language tool selects German, the session starts with <code>de_DE.UTF-8</code>, a <code>de</code> keyboard and IBus, and PCManFM menus are German (amd64 + i386)</td></tr>
           <tr><td>Settings (12.4.7)</td><td class="ok">plain <code>apt upgrade</code> installs the control center, <code>policykit-1</code> and <code>systemd-timesyncd</code>; all six pages render with the gear icon, and a time-zone change authenticated through the session's PolicyKit agent (amd64 + i386)</td></tr>
           <tr><td>Display (12.4.7)</td><td class="ok">applied 1024×768 and saved it per user, reopened with the mode and rotation selected, kept a left rotation across an X restart via <code>xinitrc</code>, and Reset to Automatic restored 1280×800 (amd64)</td></tr>
           <tr><td>Store (12.4.8)</td><td class="ok">plain <code>apt upgrade</code> installs the store; curated home, categories, search, details and protected-package views render; installing and removing a package and upgrading another one run through <code>pkexec</code> and the session's lxpolkit agent, and the updates page lists the pending version (amd64 + i386)</td></tr>
           <tr><td>Store catalogue (12.4.9)</td><td class="ok">all 218 catalogue entries exist for amd64 and i386; the expanded Internet, Utilities, Sound &amp; Video and Games pages render, and full-archive search still finds installed and available packages (amd64 + i386)</td></tr>
           <tr><td>Graphical installer (12.5.0)</td><td class="ok">the live desktop wizard installed onto a 12 GiB virtio disk; the summary, progress stages and completion page matched the answers, the installed system had the requested hostname, locale, autologin, SSH and GRUB settings, and the live desktop entry, PolicyKit rule and sudoers entry were absent; the raw images and rootfs tarballs carry the installer but none of those live-only files; console <code>sudo install-to-disk</code> still works (amd64)</td></tr>
-          <tr><td>MOTH OS 13.0.0</td><td>build-time checks passed for both ISOs (MOTH_13 volume label, MOTH OS os-release identity, new logo in squashfs); pending: QEMU boot, desktop, Dim mode, palette, <code>mothctl</code>, and OldDeb 12 → 13 <code>apt upgrade</code> verification on a Linux host</td></tr>
+          <tr><td>MOTH OS 13.0.0</td><td>build-time checks passed for both ISOs (MOTH_13 volume label, MOTH OS os-release identity, new logo in squashfs); pending: QEMU boot, desktop, Dim mode, palette, <code>mothctl</code>, and 12.x → 13 <code>apt upgrade</code> verification on a Linux host</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">

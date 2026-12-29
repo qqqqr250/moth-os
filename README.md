@@ -5,7 +5,7 @@
 # MOTH OS (飞蛾系统)
 
 MOTH OS is a tiny, plain & old-hardware-friendly Linux distribution for 32-bit
-and 64-bit PCs that still have a job to do. It is the continuation of OldDeb 12
+and 64-bit PCs that still have a job to do. It continues the 12.x series
 under a new name, look and control center.
 
 Debian 12 "bookworm" · CLI first · optional deshell desktop · BIOS + UEFI/Secure Boot (amd64) · i386 + amd64
@@ -70,11 +70,11 @@ with the `moth-*` update packages already installed:
 | `moth-13-<arch>.img.zst` | Raw MBR/ext4 disk image with GRUB and the desktop included — `dd` it to a disk, no installer. The amd64 image also carries an EFI System Partition and boots on UEFI/Secure Boot. It autologins `user` on tty1 and starts the desktop; `Ctrl+Alt+F2` gives a console. |
 | `moth-13-<arch>-rootfs.tar.zst` | Root filesystem tarball with the desktop included (for chroot or containers). |
 | `SHA256SUMS-v13.0.0`, `MANIFEST.txt` | Checksums and sizes of the release files. |
-| `olddeb-repo_13.0.0_all.deb` | Transitional package for systems that only have the old repository package; it pulls in `moth-repo`, which switches apt to `/etc/apt/sources.list.d/moth.list` and `moth-keyring`. |
+| Legacy 12.x transitional repository package | In the v13.0.0 release assets (filename kept for compatibility); pulls in `moth-repo`, which switches apt to `/etc/apt/sources.list.d/moth.list` and `moth-keyring`. |
 
 ## What MOTH OS 13 adds
 
-Version 13 keeps the OldDeb 12 base, installer, desktop and low-RAM tuning,
+Version 13 keeps the 12.x base, installer, desktop and low-RAM tuning,
 and evolves them into one coherent system:
 
 - **Unified "moth" look and naming.** A low-glare night/charcoal palette with
@@ -90,16 +90,16 @@ and evolves them into one coherent system:
 - **Glow command palette.** The launcher search doubles as a command palette;
   type `>` and commands take arguments: `>ssh 30m` opens tcp/22 for 30 minutes
   only, `>ssh off`, `>dim on`, `>cocoon init`, `>lamp --dry-run`.
-- **Control center `mothctl`** (static Rust, amd64 + i386): the old `olddeb`
+- **Control center `mothctl`** (static Rust, amd64 + i386): the 12.x
   dashboard commands plus `cocoon [init]` (grow live persistence),
-  `lamp [--dry-run]` (apply the home-LAN preset) and `dim`; `/usr/bin/olddeb`
-  stays as a compatibility shim. `cocoon` and `lamp` are also installed as
-  wrappers.
+  `lamp [--dry-run]` (apply the home-LAN preset) and `dim`. `cocoon` and `lamp`
+  are also installed as wrappers.
 - **Keyring package and migration.** `moth-keyring` owns
   `/usr/share/keyrings/moth-archive-keyring.gpg`; `moth-repo` depends on it
   and installs `/etc/apt/sources.list.d/moth.list`. Normal apt upgrades migrate
-  OldDeb 12 systems in place; `olddeb-*` remain as empty 13.0.0 transitional
-  packages that depend on the new `moth-*` packages.
+  systems from the 12.x series in place; empty transitional packages keep the
+  12.x package names installable at 13.0.0 and depend on the new `moth-*`
+  packages.
 
 ## Persistence: `cocoon`
 
@@ -163,7 +163,7 @@ sudo ./scripts/make-rootfs.sh i386
 Artifacts are written to `out/` as `moth-13-<arch>-desktop.iso`,
 `moth-13-<arch>.img.zst` and `moth-13-<arch>-rootfs.tar.zst`. The full
 procedure is in the [website](https://qqqqr250.github.io/moth-os); boot and
-persistence evidence for the OldDeb 12 series is in
+persistence evidence for the 12.x series is in
 [moth-verification](https://github.com/qqqqr250/moth-verification).
 
 ## Browser
@@ -191,50 +191,46 @@ sudo apt update && sudo apt upgrade
 ```
 
 Debian security updates come from Debian's own repositories, as usual. The
-repository URL is now `https://qqqqr250.github.io/moth-os/repo`; the old
-`https://qqqqr250.github.io/olddeb/repo` URL stays available as a mirror for
-existing OldDeb 12 apt sources. A system installed from an OldDeb 12 ISO that
-has not enabled the repository yet can install the transitional
-`olddeb-repo_13.0.0_all.deb` from the release (it pulls in `moth-repo` and
-`moth-keyring`) and then enable it once:
+repository URL is now `https://qqqqr250.github.io/moth-os/repo`; the legacy
+12.x mirror URL `https://qqqqr250.github.io/olddeb/repo` stays available for
+existing apt sources. A system installed from a 12.x ISO that has not enabled
+the repository yet can install the transitional repository package from the
+release (it pulls in `moth-repo` and `moth-keyring`) and then enable it once:
 
 ```sh
 sudo moth-enable-repo --install
 ```
 
-The old `/usr/bin/olddeb-enable-repo` name remains as a compatibility shim
-that forwards to `moth-enable-repo`.
-
 The repository `Release` is signed, and `moth-keyring` installs the public
 keyring at `/usr/share/keyrings/moth-archive-keyring.gpg`:
 
 ```
-OldDeb Archive Signing Key <olddeb@users.noreply.github.com>
-Fingerprint: DC18 1961 AEEF C176 D809  917A 54A9 58D0 051A 5060
+Archive signing key fingerprint:
+DC18 1961 AEEF C176 D809  917A 54A9 58D0 051A 5060
 ```
 
-The key identity and fingerprint are deliberately unchanged from OldDeb, so
-releases signed before and after the rename stay verifiable. The key is also
-published at
+The key identity and fingerprint are deliberately unchanged from the 12.x
+series, so releases signed before and after the rename stay verifiable. The
+key is also published at
 <https://qqqqr250.github.io/moth-os/repo/moth-archive-keyring.gpg> (ASCII armor:
 `moth-archive-keyring.asc`); check an installed copy with
 `gpg --show-keys --with-fingerprint /usr/share/keyrings/moth-archive-keyring.gpg`
 and verify `InRelease` with
 `gpgv --keyring /usr/share/keyrings/moth-archive-keyring.gpg InRelease`.
 
-The current package set is **13.0.0**. A normal upgrade from OldDeb 12
+The current package set is **13.0.0**. A normal upgrade from the 12.x series
 migrates in place:
 
-- `olddeb-base`, `olddeb-desktop`, `olddeb-browser`, `olddeb-repo` and
-  `olddeb-fetch` are empty transitional packages at 13.0.0 depending on
-  `moth-base`, `moth-desktop`, `moth-browser`, `moth-repo` and `moth-base`.
-- The new packages use `Breaks`/`Replaces: olddeb-* (<< 13.0.0)`.
-- `moth-base`'s postinst copies `/etc/olddeb` state (`firewall.allowed`,
-  `desktop`, `installed`, legacy `firewall.nft`) to `/etc/moth`; existing
-  `/etc/moth` files win.
-- `moth-repo`'s postinst removes the old `olddeb.list` and
-  `olddeb-archive-keyring.gpg` and uses `/etc/apt/sources.list.d/moth.list`
-  with `moth-keyring`.
+- Empty transitional packages keep the 12.x package names installable at
+  13.0.0; they depend on `moth-base`, `moth-desktop`, `moth-browser`,
+  `moth-repo` and `moth-base`.
+- The new packages use `Breaks`/`Replaces` on the legacy package names below
+  13.0.0.
+- `moth-base`'s postinst copies the 12.x state (`firewall.allowed`, `desktop`,
+  `installed`, legacy `firewall.nft`) to `/etc/moth`; existing `/etc/moth`
+  files win.
+- `moth-repo`'s postinst removes the old apt source list and archive keyring
+  and uses `/etc/apt/sources.list.d/moth.list` with `moth-keyring`.
 - The transitional packages can be removed after the upgrade.
 
 New installs use the scenario packages: `moth-lamp` (the low-power CLI
@@ -245,8 +241,7 @@ changes (for example Debian 12 → 13).
 ## Control center: `mothctl`
 
 `mothctl` is a small static Rust binary (amd64 and i386, no runtime
-dependencies) that gives the console a single control center. `/usr/bin/olddeb`
-forwards to it, so OldDeb command lines keep working:
+dependencies) that gives the console a single control center:
 
 ```sh
 mothctl                    # interactive dashboard (TUI on a terminal)
@@ -359,7 +354,7 @@ It takes effect at the next boot.
   `Ctrl+Alt+F2` gives a console and `sudo` still asks for the password. The
   live ISO stays CLI-first, and the installer asks whether to enable this.
 - Debian 12 is the last bootable 32-bit Debian; LTS support ends June 2028.
-- OldDeb 12.x verification logs and screenshots remain at
+- Verification logs and screenshots for the 12.x series remain at
   [moth-verification](https://github.com/qqqqr250/moth-verification); the
   MOTH OS 13 images are rebuilt from this tree and should be re-verified in
   QEMU on a Debian host before publishing a release.
