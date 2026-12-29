@@ -21,8 +21,8 @@ and download **one** file:
 
 | Your PC | File |
 |---|---|
-| 64-bit PC (most PCs) | [`moth-13-amd64-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-desktop.iso) |
-| Old 32-bit PC | [`moth-13-i386-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386-desktop.iso) |
+| 64-bit PC (most PCs) | [`moth-13-amd64-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.3/moth-13-amd64-desktop.iso) |
+| Old 32-bit PC | [`moth-13-i386-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.3/moth-13-i386-desktop.iso) |
 
 Both are the same live system: console, installer and desktop.
 
@@ -30,7 +30,7 @@ Write the ISO to a USB stick or CD-RW, boot it and log in as `user` / `live`
 (autologin on tty1, passwordless `sudo`):
 
 ```sh
-sha256sum -c SHA256SUMS-v13.0.0                   # optional: check the file
+sha256sum -c SHA256SUMS-v13.0.3                   # optional: check the file
 sudo dd if=moth-13-amd64-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
@@ -69,8 +69,8 @@ with the `moth-*` update packages already installed:
 |---|---|
 | `moth-13-<arch>.img.zst` | Raw MBR/ext4 disk image with GRUB and the desktop included — `dd` it to a disk, no installer. The amd64 image also carries an EFI System Partition and boots on UEFI/Secure Boot. It autologins `user` on tty1 and starts the desktop; `Ctrl+Alt+F2` gives a console. |
 | `moth-13-<arch>-rootfs.tar.zst` | Root filesystem tarball with the desktop included (for chroot or containers). |
-| `SHA256SUMS-v13.0.0`, `MANIFEST.txt` | Checksums and sizes of the release files. |
-| Legacy 12.x transitional repository package | In the v13.0.0 release assets (filename kept for compatibility); pulls in `moth-repo`, which switches apt to `/etc/apt/sources.list.d/moth.list` and `moth-keyring`. |
+| `SHA256SUMS-v13.0.3`, `MANIFEST.txt` | Checksums and sizes of the release files. |
+| Legacy 12.x transitional repository package | In the v13.0.3 release assets (filename kept for compatibility); pulls in `moth-repo`, which switches apt to `/etc/apt/sources.list.d/moth.list` and `moth-keyring`. |
 
 ## What MOTH OS 13 adds
 
@@ -218,7 +218,7 @@ key is also published at
 and verify `InRelease` with
 `gpgv --keyring /usr/share/keyrings/moth-archive-keyring.gpg InRelease`.
 
-The current package set is **13.0.0**. A normal upgrade from the 12.x series
+The current package set is **13.0.3**. A normal upgrade from the 12.x series
 migrates in place:
 
 - Empty transitional packages keep the 12.x package names installable at

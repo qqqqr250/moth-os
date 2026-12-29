@@ -227,8 +227,8 @@
         and a <strong>glow command palette</strong>.
       </p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
-        <a class="btn" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
+        <a class="btn primary" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.3/moth-13-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
+        <a class="btn" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.3/moth-13-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
         <a class="all" href="https://github.com/qqqqr250/moth-os/releases">all artifacts &amp; checksums →</a>
       </div>
     </div>
@@ -350,8 +350,8 @@
       <h2>Install</h2>
       <p class="muted">Write the ISO to a USB stick or CD-RW, boot it, and install:</p>
 <pre><span class="c"># on any Linux machine</span>
-gh release download v13.0.0 -R qqqqr250/moth-os
-sha256sum -c SHA256SUMS-v13.0.0
+gh release download v13.0.3 -R qqqqr250/moth-os
+sha256sum -c SHA256SUMS-v13.0.3
 <span class="p">sudo</span> dd if=moth-13-i386-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
 
 <span class="c"># boot the stick: user / live, then start the desktop</span>
@@ -402,8 +402,8 @@ mothctl dim status
 <span class="p">sudo</span> mothctl lamp</pre>
 
       <h3 style="margin-top:28px">Or write a disk image directly</h3>
-      <p class="muted">The raw images are in the v13.0.0 release:</p>
-<pre>gh release download v13.0.0 -R qqqqr250/moth-os
+      <p class="muted">The raw images are in the v13.0.3 release:</p>
+<pre>gh release download v13.0.3 -R qqqqr250/moth-os
 zstd -d moth-13-i386.img.zst -o moth.img
 <span class="p">sudo</span> dd if=moth.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
       <p class="muted">Disk-image login: <code>user</code> / <code>live</code>.
@@ -656,8 +656,8 @@ zstd -d moth-13-i386.img.zst -o moth.img
           <tr><th>Your PC</th><th>File</th></tr>
         </thead>
         <tbody>
-          <tr><td>64-bit (most PCs)</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-desktop.iso">moth-13-amd64-desktop.iso</a></td></tr>
-          <tr><td>Old 32-bit PC</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386-desktop.iso">moth-13-i386-desktop.iso</a></td></tr>
+          <tr><td>64-bit (most PCs)</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.3/moth-13-amd64-desktop.iso">moth-13-amd64-desktop.iso</a></td></tr>
+          <tr><td>Old 32-bit PC</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.3/moth-13-i386-desktop.iso">moth-13-i386-desktop.iso</a></td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
@@ -674,15 +674,15 @@ zstd -d moth-13-i386.img.zst -o moth.img
           <tr><th>File</th><th>What it is</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386.img.zst">moth-13-i386.img.zst</a> / <a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64.img.zst">moth-13-amd64.img.zst</a></td><td>raw MBR/ext4 disk image with GRUB — <code>dd</code> to a disk, no installer. Autologins <code>user</code> on tty1 and starts the desktop; <code>Ctrl+Alt+F2</code> for a console</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386-rootfs.tar.zst">moth-13-i386-rootfs.tar.zst</a> / <a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-rootfs.tar.zst">moth-13-amd64-rootfs.tar.zst</a></td><td>root filesystem tarball (for chroot or containers)</td></tr>
-          <tr><td>Legacy 12.x transitional repository package</td><td>In the v13.0.0 release assets (filename kept for compatibility); pulls in <code>moth-repo</code> and <code>moth-keyring</code></td></tr>
-          <tr><td>SHA256SUMS-v13.0.0 / MANIFEST.txt</td><td>checksums and sizes for this release</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.3/moth-13-i386.img.zst">moth-13-i386.img.zst</a> / <a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.3/moth-13-amd64.img.zst">moth-13-amd64.img.zst</a></td><td>raw MBR/ext4 disk image with GRUB — <code>dd</code> to a disk, no installer. Autologins <code>user</code> on tty1 and starts the desktop; <code>Ctrl+Alt+F2</code> for a console</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.3/moth-13-i386-rootfs.tar.zst">moth-13-i386-rootfs.tar.zst</a> / <a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.3/moth-13-amd64-rootfs.tar.zst">moth-13-amd64-rootfs.tar.zst</a></td><td>root filesystem tarball (for chroot or containers)</td></tr>
+          <tr><td>Legacy 12.x transitional repository package</td><td>In the v13.0.3 release assets (filename kept for compatibility); pulls in <code>moth-repo</code> and <code>moth-keyring</code></td></tr>
+          <tr><td>SHA256SUMS-v13.0.3 / MANIFEST.txt</td><td>checksums and sizes for this release</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
         All files are from the
-        <a href="https://github.com/qqqqr250/moth-os/releases/tag/v13.0.0">v13.0.0 release</a>.
+        <a href="https://github.com/qqqqr250/moth-os/releases/tag/v13.0.3">v13.0.3 release</a>.
         The <a href="https://github.com/qqqqr250/moth-os/releases/tag/v12.5.0">v12.5.0 release</a>
         remains available as the last 12.x build; its systems upgrade in
         place through <code>apt</code>.
@@ -742,6 +742,7 @@ zstd -d moth-13-i386.img.zst -o moth.img
           <tr><td>Store catalogue (12.4.9)</td><td class="ok">all 218 catalogue entries exist for amd64 and i386; the expanded Internet, Utilities, Sound &amp; Video and Games pages render, and full-archive search still finds installed and available packages (amd64 + i386)</td></tr>
           <tr><td>Graphical installer (12.5.0)</td><td class="ok">the live desktop wizard installed onto a 12 GiB virtio disk; the summary, progress stages and completion page matched the answers, the installed system had the requested hostname, locale, autologin, SSH and GRUB settings, and the live desktop entry, PolicyKit rule and sudoers entry were absent; the raw images and rootfs tarballs carry the installer but none of those live-only files; console <code>sudo install-to-disk</code> still works (amd64)</td></tr>
           <tr><td>MOTH OS 13.0.0</td><td>build-time checks passed for both ISOs (MOTH_13 volume label, MOTH OS os-release identity, new logo in squashfs); pending: QEMU boot, desktop, Dim mode, palette, <code>mothctl</code>, and 12.x → 13 <code>apt upgrade</code> verification on a Linux host</td></tr>
+          <tr><td>MOTH OS 13.0.3</td><td class="ok">full build passed for both ISOs and disk images: legacy BIOS and UEFI + Secure Boot boots reach <code>moth login:</code> in QEMU/OVMF (ISO and raw disk image), the deshell smoke suite passes (85 unit tests + Xvfb startup), the signed 13.0.3 apt repository is published, and an installed 13.0.0 system upgrades in place with <code>sudo apt update &amp;&amp; sudo apt upgrade</code> to <code>moth-desktop 13.0.3</code> (deshell 0.2.1)</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
