@@ -49,7 +49,10 @@ On the live system:
   The launcher has Terminal, htop, Midnight Commander, **Helium** (amd64) or
   **Firefox ESR** (i386), and **Install MOTH OS to disk**.
 - Install to a disk from that launcher entry, or with `sudo install-to-disk`
-  on the console.
+  on the console. The installer can also fetch other desktops from Debian
+  during installation (KDE Plasma, GNOME, Cinnamon, MATE, Budgie, UKUI, Xfce,
+  LXQt, LXDE, Enlightenment, Sugar, Window Maker + GNUstep; plus the Yami
+  Wayland shell on amd64). These choices need Internet access.
 - A cheap **Dim / Low-Power** mode is one click away: the `dim` pill on the
   panel, `>dim` in the launcher, or `mothctl dim toggle` in a terminal.
 - The launcher is also a **command palette**: type `>` for `>wifi`, `>ssh`,
