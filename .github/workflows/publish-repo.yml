@@ -1,0 +1,80 @@
+name: Publish apt repository
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Package version to publish (must be higher than installed, e.g. 13.0.1)
+        required: true
+        default: "13.0.1"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Checkout build tree
+        uses: actions/checkout@v7
+        with:
+          repository: qqqqr250/moth-os-build
+          ref: main
+          path: build
+
+      - name: Checkout the site repository
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}
+          ref: main
+          path: site
+
+      - name: Install build dependencies
+        working-directory: build
+        run: |
+          set -euo pipefail
+          sudo env DEBIAN_FRONTEND=noninteractive \
+            PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
+            ./scripts/setup-host.sh
+
+      - name: Build packages and sign the repository
+        working-directory: build
+        env:
+          MOTH_GPG_KEY: ${{ secrets.MOTH_GPG_KEY }}
+          MOTH_GPG_PASSPHRASE: ${{ secrets.MOTH_GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MOTH_GPG_KEY:-}" ]; then
+            echo "::error::MOTH_GPG_KEY secret is not set; cannot sign the repository."
+            exit 1
+          fi
+          sudo apt-get install -y --no-install-recommends dpkg-dev apt-utils gnupg
+          VERSION="$VERSION" ./scripts/make-packages.sh
+          MOTH_GPG_KEY="$MOTH_GPG_KEY" MOTH_GPG_PASSPHRASE="${MOTH_GPG_PASSPHRASE:-}" \
+            ./scripts/make-repo.sh
+          test -s repo/InRelease
+          test -s repo/Packages
+          grep -q '^Package: moth-desktop$' repo/Packages
+          grep -q "^Version: ${VERSION}$" repo/Packages
+
+      - name: Publish docs/repo
+        working-directory: site
+        run: |
+          set -euo pipefail
+          # Replace the published packages and index; keep legacy keyring files.
+          find docs/repo -maxdepth 1 -type f \( -name '*.deb' -o -name 'Packages' \
+            -o -name 'Packages.gz' -o -name 'Release' -o -name 'Release.gpg' \
+            -o -name 'InRelease' \) -delete
+          cp -a ../build/repo/. docs/repo/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A docs/repo
+          if git diff --cached --quiet; then
+            echo "docs/repo already up to date"
+            exit 0
+          fi
+          git commit -m "repo: publish MOTH OS ${VERSION} packages"
+          git push origin HEAD:main
