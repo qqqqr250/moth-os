@@ -216,7 +216,7 @@
 
     <div class="hero">
       <img class="hero-logo" src="assets/logo.png" width="128" height="128" alt="MOTH OS logo: a white moth with amber wing tips breaking out of a white circle">
-      <div class="eyebrow">MOTH OS 13 · Debian 12 bookworm · i386 + amd64 · deshell desktop</div>
+      <div class="eyebrow">MOTH OS 13 · Debian 12 bookworm · i386 + amd64 · deshell desktop · TV edition (amd64)</div>
       <h1>A tiny Linux for computers that still have a job to do.</h1>
       <p class="lede">
         MOTH OS (飞蛾系统) is a <strong>command-line-first</strong> live system for
@@ -229,6 +229,7 @@
       <div class="cta">
         <a class="btn primary" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
         <a class="btn" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
+        <a class="btn" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-tv.iso">Download TV <small>Kodi media center, amd64</small></a>
         <a class="all" href="https://github.com/qqqqr250/moth-os/releases">all artifacts &amp; checksums →</a>
       </div>
     </div>
@@ -321,6 +322,20 @@
           prepares one for you.</p>
         </div>
         <div class="card">
+          <span class="tag">TV edition · amd64</span>
+          <h3>Kodi media center with MOTH branding</h3>
+          <p>The dedicated <code>moth-13-amd64-tv.iso</code> auto-starts
+          <strong>Kodi 20</strong> in fullscreen on tty1 with a MOTH splash;
+          exiting Kodi lands on Openbox + deshell with a terminal, and
+          <code>moth-tv-kodi</code> or the <strong>MOTH TV (Kodi)</strong> menu
+          entry relaunches it. Included: IPTV Simple Client, inputstream
+          Adaptive/RTMP/FFmpegDirect, HDMI-CEC (<code>libcec6</code>,
+          <code>cec-utils</code>), IR remotes (<code>ir-keytable</code>,
+          <code>lirc</code>) and controllers. Both installers offer
+          <strong>MOTH OS TV (Kodi)</strong> on amd64; the TV ISO installs it
+          offline from the medium.</p>
+        </div>
+        <div class="card">
           <span class="tag">low ram</span>
           <h3>Tuned for small machines</h3>
           <p>zram swap (50 %, zstd), earlyoom, volatile journald and relaxed
@@ -360,7 +375,11 @@ startx
 moth-installer
 
 <span class="c"># the text installer is still there</span>
-<span class="p">sudo</span> install-to-disk</pre>
+<span class="p">sudo</span> install-to-disk
+
+<span class="c"># MOTH OS TV ISO (amd64): Kodi starts automatically on tty1;</span>
+<span class="c"># exit Kodi for the desktop/terminal, or install with the TV choice preselected</span>
+sudo dd if=moth-13-amd64-tv.iso of=/dev/sdX bs=4M status=progress conv=fsync</pre>
       <p class="muted">The graphical wizard asks for the target disk, hostname,
       language and keyboard, password, whether to start the desktop
       automatically at boot (yes by default), SSH and encryption. Both
@@ -382,7 +401,13 @@ moth-installer
       Plasma, GNOME, Cinnamon, MATE, Budgie, UKUI, Xfce, LXQt, LXDE,
       Enlightenment, Sugar and Window Maker + GNUstep are downloaded from
       Debian during installation (Internet required), plus the Yami Wayland
-      shell on sway on amd64. Those are all the environments from the wider
+      shell on sway and <strong>MOTH OS TV (Kodi)</strong> on amd64. On the
+      normal amd64 ISO the TV choice downloads <code>moth-tv</code> from the
+      MOTH OS repository and Kodi from Debian (Internet required); the
+      dedicated <code>moth-13-amd64-tv.iso</code> already contains the whole
+      Kodi stack in its squashfs, preselects the TV choice, and installs it
+      offline. The TV choice is not offered on i386. Those are all the
+      environments from the wider
       Linux desktop catalogue that Debian 12 packages; Pantheon, Deepin/DDE,
       Unity/UnityX, Moksha, COSMIC, Corten, Flame, Feather, Ferron, Ratspace,
       Vetrune, Lumina, PaperDE, Orbitiny, theDesk, Cutefish, SonicDE, ROX, UDE,
@@ -525,6 +550,42 @@ zstd -d moth-13-i386.img.zst -o moth.img
       </div>
 
       <div class="note">
+        <strong>MOTH OS TV (Kodi, amd64 only).</strong> The TV session runs
+        Kodi 20 (<code>2:20.1+dfsg-1</code>) inside the normal MOTH X11 session:
+        <code>xinitrc</code> starts Openbox with the MOTH config and deshell
+        underneath, then <code>moth-tv-kodi</code> runs
+        <code>kodi --fullscreen</code> on top. Exiting Kodi leaves the Openbox
+        + deshell desktop with a terminal; relaunch Kodi from the launcher,
+        the Openbox menu entry <strong>MOTH TV (Kodi)</strong>, or
+        <code>moth-tv-kodi</code>. The live TV ISO ships
+        <code>DESKTOP=tv</code> and the marker <code>/etc/moth/live-tv</code>,
+        so tty1 starts the TV session automatically (normal live media stay on
+        the console); the installer removes the live marker from the target.
+        The <code>moth-tv</code> metapackage (amd64) depends on
+        <code>moth-base</code>, <code>moth-desktop</code> and <code>kodi</code>,
+        <code>kodi-pvr-iptvsimple</code>, <code>kodi-inputstream-adaptive</code>,
+        <code>kodi-inputstream-rtmp</code>,
+        <code>kodi-inputstream-ffmpegdirect</code>,
+        <code>kodi-peripheral-joystick</code>,
+        <code>kodi-visualization-spectrum</code>, <code>libcec6</code>,
+        <code>cec-utils</code>, <code>ir-keytable</code>, <code>lirc</code>,
+        <code>lirc-x</code>, <code>evtest</code> and <code>joystick</code>; it
+        does not pull in a browser. The MOTH splash and icon are seeded at
+        <code>/usr/share/moth/tv/</code> and <code>~/.kodi/media/splash.jpg</code>
+        (<code>$KODI_DATA</code> is honoured). Remote notes: HDMI-CEC through
+        Kodi's built-in adapter support and <code>cec-client</code>; kernel IR
+        remotes through <code>ir-keytable</code> (<code>/etc/rc_maps.cfg</code>,
+        <code>ir-keytable -t</code>) and <code>lirc</code>/<code>lirc-x</code>;
+        controllers through <code>kodi-peripheral-joystick</code> and
+        <code>evtest</code>. IPTV Simple Client handles M3U/EPG playlists; the
+        inputstream addons cover HLS/MPEG-DASH/RTMP. Android TV/DRM streaming
+        apps are not part of the edition. Kodi settings live in
+        <code>~/.kodi</code> and persist on an installed disk or live
+        persistence. Normal amd64 images keep Helium and do not carry the Kodi
+        stack; the TV ISO does not include a browser.
+      </div>
+
+      <div class="note">
         <strong>Settings.</strong> <strong>MOTH OS Settings</strong>
         (<code>moth-settings</code>) is a small GTK3 control center in the
         launcher. It covers language and keyboard, wallpaper, accent colour and
@@ -650,13 +711,14 @@ zstd -d moth-13-i386.img.zst -o moth.img
 
     <section id="downloads">
       <h2>Downloads</h2>
-      <p class="muted">Download <strong>one</strong> file — both are the same live system with the installer and desktop:</p>
+      <p class="muted">Download <strong>one</strong> file — all are the same live system with the installer and desktop (the TV ISO adds the preinstalled Kodi stack):</p>
       <table>
         <thead>
           <tr><th>Your PC</th><th>File</th></tr>
         </thead>
         <tbody>
           <tr><td>64-bit (most PCs)</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-desktop.iso">moth-13-amd64-desktop.iso</a></td></tr>
+          <tr><td>64-bit TV / media center</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-tv.iso">moth-13-amd64-tv.iso</a></td></tr>
           <tr><td>Old 32-bit PC</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386-desktop.iso">moth-13-i386-desktop.iso</a></td></tr>
         </tbody>
       </table>
@@ -697,11 +759,12 @@ zstd -d moth-13-i386.img.zst -o moth.img
       what they need and build outside the source tree:</p>
 <pre>git clone https://github.com/qqqqr250/moth-os-build
 <span class="p">cd</span> moth-os-build
-<span class="p">sudo</span> ./scripts/build.sh i386      <span class="c"># or amd64</span>
+<span class="p">sudo</span> ./scripts/build.sh i386      <span class="c"># or amd64, or amd64-tv</span>
 <span class="p">sudo</span> ./scripts/make-disk-image.sh i386
 <span class="p">sudo</span> ./scripts/make-rootfs.sh i386</pre>
       <p class="muted">Artifacts land in <code>out/</code> as
       <code>moth-13-&lt;arch&gt;-desktop.iso</code>,
+      <code>moth-13-amd64-tv.iso</code> (TV edition, ISO only),
       <code>moth-13-&lt;arch&gt;.img.zst</code> and
       <code>moth-13-&lt;arch&gt;-rootfs.tar.zst</code>. The build is
       reproducible from a clean Debian 12 host; a full i386 build takes about
@@ -742,6 +805,7 @@ zstd -d moth-13-i386.img.zst -o moth.img
           <tr><td>Store catalogue (12.4.9)</td><td class="ok">all 218 catalogue entries exist for amd64 and i386; the expanded Internet, Utilities, Sound &amp; Video and Games pages render, and full-archive search still finds installed and available packages (amd64 + i386)</td></tr>
           <tr><td>Graphical installer (12.5.0)</td><td class="ok">the live desktop wizard installed onto a 12 GiB virtio disk; the summary, progress stages and completion page matched the answers, the installed system had the requested hostname, locale, autologin, SSH and GRUB settings, and the live desktop entry, PolicyKit rule and sudoers entry were absent; the raw images and rootfs tarballs carry the installer but none of those live-only files; console <code>sudo install-to-disk</code> still works (amd64)</td></tr>
           <tr><td>MOTH OS 13.0.0</td><td>build-time checks passed for both ISOs (MOTH_13 volume label, MOTH OS os-release identity, new logo in squashfs); pending: QEMU boot, desktop, Dim mode, palette, <code>mothctl</code>, and 12.x → 13 <code>apt upgrade</code> verification on a Linux host</td></tr>
+          <tr><td>MOTH OS 13 TV edition</td><td>pending: <code>moth-13-amd64-tv.iso</code> build-and-verify job checks the squashfs for <code>moth-tv</code>, Kodi 20, the IPTV/inputstream/CEC/IR packages, <code>DESKTOP=tv</code>, <code>/etc/moth/live-tv</code>, the wrapper, splash and launcher entry, and smoke-boots the ISO under UEFI; normal amd64 media are checked to carry no <code>moth-tv</code> stack. Full QEMU boot, auto-start, exit-to-desktop and TV install verification are still pending</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">

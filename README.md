@@ -22,9 +22,11 @@ and download **one** file:
 | Your PC | File |
 |---|---|
 | 64-bit PC (most PCs) | [`moth-13-amd64-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-desktop.iso) |
+| 64-bit PC as a TV / media center (amd64 only) | [`moth-13-amd64-tv.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-amd64-tv.iso) |
 | Old 32-bit PC | [`moth-13-i386-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.0/moth-13-i386-desktop.iso) |
 
-Both are the same live system: console, installer and desktop.
+All three are the same live system (console, installer and desktop); the TV
+ISO additionally carries Kodi and the media-center stack for offline installs.
 
 Write the ISO to a USB stick or CD-RW, boot it and log in as `user` / `live`
 (autologin on tty1, passwordless `sudo`):
@@ -52,7 +54,17 @@ On the live system:
   on the console. The installer can also fetch other desktops from Debian
   during installation (KDE Plasma, GNOME, Cinnamon, MATE, Budgie, UKUI, Xfce,
   LXQt, LXDE, Enlightenment, Sugar, Window Maker + GNUstep; plus the Yami
-  Wayland shell on amd64). These choices need Internet access.
+  Wayland shell and MOTH OS TV / Kodi on amd64). These choices need Internet
+  access, except MOTH OS TV on the dedicated TV ISO, which is included and
+  preselected there.
+- On the **MOTH OS TV** ISO (amd64) the live system auto-starts Kodi 20 in
+  fullscreen on tty1 with a MOTH splash. Exit Kodi to reach the Openbox +
+  deshell desktop and a terminal; relaunch it from **MOTH TV (Kodi)** in the
+  menu, the launcher, or `moth-tv-kodi`. The `moth-tv` metapackage includes
+  IPTV Simple Client, the Adaptive/RTMP/FFmpegDirect inputstream addons,
+  HDMI-CEC (`libcec6`, `cec-utils`), infrared remote support (`ir-keytable`,
+  `lirc`, `lirc-x`, `evtest`) and controllers (`kodi-peripheral-joystick`,
+  `joystick`). Android TV/DRM streaming apps are not part of it.
 - A cheap **Dim / Low-Power** mode is one click away: the `dim` pill on the
   panel, `>dim` in the launcher, or `mothctl dim toggle` in a terminal.
 - The launcher is also a **command palette**: type `>` for `>wifi`, `>ssh`,
@@ -98,8 +110,21 @@ and evolves them into one coherent system:
   `/usr/share/keyrings/moth-archive-keyring.gpg`; `moth-repo` depends on it
   and installs `/etc/apt/sources.list.d/moth.list`. Normal apt upgrades migrate
   systems from the 12.x series in place; empty transitional packages keep the
-  12.x package names installable at 13.0.0 and depend on the new `moth-*`
-  packages.
+  12.x package names installable and depend on the new `moth-*` packages.
+- **MOTH OS TV edition (amd64 only).** A dedicated `moth-13-amd64-tv.iso`
+  live media-center image and a **MOTH OS TV (Kodi)** desktop choice in both
+  installers. Kodi 20 starts automatically on tty1 inside the normal MOTH X11
+  session (Openbox + deshell underneath) with a MOTH splash; exiting Kodi
+  lands on that desktop with a terminal, and Kodi can be relaunched as
+  `moth-tv-kodi` or from the **MOTH TV (Kodi)** menu entry. The `moth-tv`
+  metapackage (amd64, based on `moth-base` + `moth-desktop`, no browser
+  dependency) carries the same Kodi/IPTV/CEC/IR/controller stack. The TV ISO
+  preinstalls it in the squashfs so TV installs work offline; normal amd64
+  media install `moth-tv` from the MOTH OS repository plus Kodi from Debian
+  when the TV choice is selected. The TV ISO is browser-free (links2/w3m
+  remain as text browsers; `sudo apt install moth-browser` adds Helium), while
+  normal amd64 images still ship Helium and do not contain the Kodi stack. The
+  TV choice is hidden and rejected on i386.
 
 ## Persistence: `cocoon`
 
@@ -155,13 +180,14 @@ The live-build configuration, hooks and scripts live in
 ```sh
 git clone https://github.com/qqqqr250/moth-os-build
 cd moth-os-build
-sudo ./scripts/build.sh i386            # or amd64
+sudo ./scripts/build.sh i386            # or amd64, or amd64-tv
 sudo ./scripts/make-disk-image.sh i386
 sudo ./scripts/make-rootfs.sh i386
 ```
 
 Artifacts are written to `out/` as `moth-13-<arch>-desktop.iso`,
-`moth-13-<arch>.img.zst` and `moth-13-<arch>-rootfs.tar.zst`. The full
+`moth-13-amd64-tv.iso` (TV edition, ISO only), `moth-13-<arch>.img.zst` and
+`moth-13-<arch>-rootfs.tar.zst`. The full
 procedure is in the [website](https://qqqqr250.github.io/moth-os); boot and
 persistence evidence for the 12.x series is in
 [moth-verification](https://github.com/qqqqr250/moth-verification).
@@ -218,12 +244,12 @@ key is also published at
 and verify `InRelease` with
 `gpgv --keyring /usr/share/keyrings/moth-archive-keyring.gpg InRelease`.
 
-The current package set is **13.0.0**. A normal upgrade from the 12.x series
+The current package set is **13.0.4**. A normal upgrade from the 12.x series
 migrates in place:
 
-- Empty transitional packages keep the 12.x package names installable at
-  13.0.0; they depend on `moth-base`, `moth-desktop`, `moth-browser`,
-  `moth-repo` and `moth-base`.
+- Empty transitional packages keep the 12.x package names installable; they
+  depend on `moth-base`, `moth-desktop`, `moth-browser`, `moth-repo` and
+  `moth-base`.
 - The new packages use `Breaks`/`Replaces` on the legacy package names below
   13.0.0.
 - `moth-base`'s postinst copies the 12.x state (`firewall.allowed`, `desktop`,
@@ -234,9 +260,11 @@ migrates in place:
 - The transitional packages can be removed after the upgrade.
 
 New installs use the scenario packages: `moth-lamp` (the low-power CLI
-scenario: `moth-base`) and `moth-desk` (`moth-base` + `moth-desktop` +
-`moth-browser`). Reinstalling is only needed when the base distribution
-changes (for example Debian 12 → 13).
+scenario: `moth-base`), `moth-desk` (`moth-base` + `moth-desktop` +
+`moth-browser`) and, for Kodi media centers on amd64, `moth-tv`
+(`moth-base` + `moth-desktop` + the Kodi/IPTV/CEC/IR/controller stack; no
+browser). Reinstalling is only needed when the base distribution changes (for
+example Debian 12 → 13).
 
 ## Control center: `mothctl`
 

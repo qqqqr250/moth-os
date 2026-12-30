@@ -58,6 +58,7 @@ jobs:
           test -s repo/InRelease
           test -s repo/Packages
           grep -q '^Package: moth-desktop$' repo/Packages
+          grep -q '^Package: moth-tv$' repo/Packages
           grep -q "^Version: ${VERSION}$" repo/Packages
 
       - name: Publish docs/repo

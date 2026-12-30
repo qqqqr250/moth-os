@@ -12,7 +12,7 @@ on:
         required: true
         default: "v13.0.0"
       arch:
-        description: "Architectures to build: all, amd64 or i386"
+        description: "Targets to build: all (i386 + amd64 + amd64-tv), amd64 (desktop + TV), i386 or tv"
         required: false
         default: "all"
       skip_disk:
@@ -30,7 +30,7 @@ jobs:
     outputs:
       version: ${{ steps.vars.outputs.version }}
       tag: ${{ steps.vars.outputs.tag }}
-      archs: ${{ steps.plan.outputs.archs }}
+      targets: ${{ steps.plan.outputs.targets }}
       skip_disk: ${{ steps.plan.outputs.skip_disk }}
       full: ${{ steps.plan.outputs.full }}
     steps:
@@ -63,17 +63,18 @@ jobs:
         run: |
           set -euo pipefail
           case "${IN_ARCH:-all}" in
-            all)   archs='["i386","amd64"]' ;;
-            amd64) archs='["amd64"]' ;;
-            i386)  archs='["i386"]' ;;
+            all)   targets='["i386","amd64","amd64-tv"]' ;;
+            amd64) targets='["amd64","amd64-tv"]' ;;
+            i386)  targets='["i386"]' ;;
+            tv)    targets='["amd64-tv"]' ;;
             *) echo "Invalid arch input: $IN_ARCH" >&2; exit 1 ;;
           esac
           skip="${IN_SKIP_DISK:-false}"
           full=false
-          if [ "$archs" = '["i386","amd64"]' ] && [ "$skip" != "true" ]; then
+          if [ "$targets" = '["i386","amd64","amd64-tv"]' ] && [ "$skip" != "true" ]; then
             full=true
           fi
-          echo "archs=$archs" >> "$GITHUB_OUTPUT"
+          echo "targets=$targets" >> "$GITHUB_OUTPUT"
           echo "skip_disk=$skip" >> "$GITHUB_OUTPUT"
           echo "full=$full" >> "$GITHUB_OUTPUT"
 
@@ -98,7 +99,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arch: ${{ fromJSON(needs.prepare.outputs.archs) }}
+        target: ${{ fromJSON(needs.prepare.outputs.targets) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 150
     env:
@@ -131,29 +132,33 @@ jobs:
             PATH="/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
             ./scripts/setup-host.sh
 
-      - name: Build ${{ matrix.arch }} ISO
+      - name: Build ${{ matrix.target }} ISO
         run: |
           set -euo pipefail
-          sudo env VERSION="$VERSION" ./scripts/build.sh "${{ matrix.arch }}"
+          sudo env VERSION="$VERSION" ./scripts/build.sh "${{ matrix.target }}"
           ls -lh out/
 
-      - name: Build ${{ matrix.arch }} disk image and rootfs
-        if: needs.prepare.outputs.skip_disk != 'true'
+      - name: Build ${{ matrix.target }} disk image and rootfs
+        if: needs.prepare.outputs.skip_disk != 'true' && matrix.target != 'amd64-tv'
         run: |
           set -euo pipefail
-          sudo env VERSION="$VERSION" ./scripts/make-disk-image.sh "${{ matrix.arch }}"
-          sudo env VERSION="$VERSION" ./scripts/make-rootfs.sh "${{ matrix.arch }}"
+          sudo env VERSION="$VERSION" ./scripts/make-disk-image.sh "${{ matrix.target }}"
+          sudo env VERSION="$VERSION" ./scripts/make-rootfs.sh "${{ matrix.target }}"
           ls -lh out/
 
       - name: Verify ISO name, identity and logo
         run: |
           set -euo pipefail
-          iso="out/moth-13-${{ matrix.arch }}-desktop.iso"
+          if [ "${{ matrix.target }}" = amd64-tv ]; then
+            iso="out/moth-13-amd64-tv.iso"
+          else
+            iso="out/moth-13-${{ matrix.target }}-desktop.iso"
+          fi
           test -s "$iso"
           xorriso -indev "$iso" -pvd_info | tee /tmp/moth-pvd.txt
           grep -q 'MOTH_13' /tmp/moth-pvd.txt
 
-          if [ "${{ matrix.arch }}" = amd64 ]; then
+          if [ "${{ matrix.target }}" = amd64 ] || [ "${{ matrix.target }}" = amd64-tv ]; then
             xorriso -indev "$iso" -report_el_torito plain | tee /tmp/moth-eltorito.txt
             grep -q 'isolinux.bin' /tmp/moth-eltorito.txt
             grep -q 'efi.img' /tmp/moth-eltorito.txt
@@ -171,10 +176,58 @@ jobs:
             usr/share/icons/hicolor/256x256/apps/moth-settings.png > "$tmp/icon.png"
           cmp "$tmp/icon.png" \
             config/includes.chroot/usr/share/icons/hicolor/256x256/apps/moth-settings.png
+
+          unsquashfs -cat "$tmp/filesystem.squashfs" var/lib/dpkg/status > "$tmp/status"
+          unsquashfs -ll "$tmp/filesystem.squashfs" > "$tmp/files"
+          if [ "${{ matrix.target }}" = amd64-tv ]; then
+            grep -qx 'Package: moth-tv$' "$tmp/status"
+            for pkg in kodi kodi-pvr-iptvsimple kodi-inputstream-adaptive \
+                       kodi-inputstream-rtmp kodi-inputstream-ffmpegdirect \
+                       kodi-peripheral-joystick kodi-visualization-spectrum \
+                       libcec6 cec-utils ir-keytable lirc lirc-x evtest joystick; do
+              grep -qx "Package: $pkg" "$tmp/status" || {
+                echo "ERROR: $pkg is missing from the TV ISO" >&2
+                exit 1
+              }
+            done
+            for pkg in moth-browser moth-desk olddeb-browser; do
+              if grep -qx "Package: $pkg" "$tmp/status"; then
+                echo "ERROR: the TV ISO must not include $pkg (browser-free edition)" >&2
+                exit 1
+              fi
+            done
+            if unsquashfs -cat "$tmp/filesystem.squashfs" usr/bin/helium >/dev/null 2>&1 ||
+               grep -q 'opt/helium/helium$' "$tmp/files" ||
+               grep -q 'usr/share/applications/helium.desktop$' "$tmp/files"; then
+              echo "ERROR: the TV ISO must not carry the Helium browser" >&2
+              exit 1
+            fi
+            unsquashfs -cat "$tmp/filesystem.squashfs" etc/moth/desktop \
+              | grep -qx 'DESKTOP=tv'
+            unsquashfs -cat "$tmp/filesystem.squashfs" etc/moth/live-tv >/dev/null
+            unsquashfs -cat "$tmp/filesystem.squashfs" usr/bin/moth-tv-kodi >/dev/null
+            unsquashfs -cat "$tmp/filesystem.squashfs" \
+              usr/share/moth/tv/kodi/media/splash.jpg >/dev/null
+            unsquashfs -cat "$tmp/filesystem.squashfs" \
+              usr/share/applications/moth-tv-kodi.desktop >/dev/null
+            echo "Verified MOTH OS TV edition: Kodi stack, tv session, live marker, splash, no browser"
+          elif [ "${{ matrix.target }}" = amd64 ]; then
+            if grep -qx 'Package: moth-tv$' "$tmp/status"; then
+              echo "ERROR: the normal amd64 ISO must not include moth-tv" >&2
+              exit 1
+            fi
+            if unsquashfs -cat "$tmp/filesystem.squashfs" usr/bin/moth-tv-kodi >/dev/null 2>&1; then
+              echo "ERROR: the normal amd64 ISO must not carry moth-tv session files" >&2
+              exit 1
+            fi
+            grep -qx 'Package: moth-browser$' "$tmp/status"
+            grep -q 'opt/helium/helium$' "$tmp/files"
+            echo "Verified normal amd64 ISO keeps Helium and carries no moth-tv"
+          fi
           echo "Verified MOTH OS identity and logo inside $iso"
 
       - name: Smoke-test UEFI and Secure Boot boot (QEMU + OVMF)
-        if: matrix.arch == 'amd64'
+        if: matrix.target == 'amd64'
         run: |
           set -euo pipefail
           check_boot() {
@@ -207,21 +260,41 @@ jobs:
             check_boot /tmp/moth-boot-disk-secureboot.log --secureboot --disk
           fi
 
+      - name: Smoke-test MOTH OS TV ISO boot (QEMU + OVMF)
+        if: matrix.target == 'amd64-tv'
+        run: |
+          set -euo pipefail
+          set +e
+          QEMU_TIMEOUT=240 SERIAL=1 ./scripts/test-qemu.sh amd64-tv 2048 --uefi > /tmp/moth-boot-tv.log 2>&1
+          rc=$?
+          set -e
+          echo "== MOTH OS TV UEFI: qemu exit $rc (124 = boot window elapsed)"
+          tail -n 60 /tmp/moth-boot-tv.log || true
+          if ! grep -qE 'Linux version|/init|systemd\[1\]|login:' /tmp/moth-boot-tv.log; then
+            echo "ERROR: the MOTH OS TV live system did not boot under UEFI" >&2
+            exit 1
+          fi
+          echo "OK: MOTH OS TV booted under UEFI"
+
       - name: Upload artifacts to draft release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.prepare.outputs.tag }}
-          ARCH: ${{ matrix.arch }}
+          TARGET: ${{ matrix.target }}
         run: |
           set -euo pipefail
-          files=("out/moth-13-${ARCH}-desktop.iso")
-          if [ "${{ needs.prepare.outputs.skip_disk }}" != "true" ]; then
-            files+=(
-              "out/moth-13-${ARCH}.img.zst"
-              "out/moth-13-${ARCH}-rootfs.tar.zst"
-            )
-            if [ "$ARCH" = i386 ]; then
-              files+=("repo/olddeb-repo_${VERSION}_all.deb")
+          if [ "$TARGET" = amd64-tv ]; then
+            files=("out/moth-13-amd64-tv.iso")
+          else
+            files=("out/moth-13-${TARGET}-desktop.iso")
+            if [ "${{ needs.prepare.outputs.skip_disk }}" != "true" ]; then
+              files+=(
+                "out/moth-13-${TARGET}.img.zst"
+                "out/moth-13-${TARGET}-rootfs.tar.zst"
+              )
+              if [ "$TARGET" = i386 ]; then
+                files+=("repo/olddeb-repo_${VERSION}_all.deb")
+              fi
             fi
           fi
           for f in "${files[@]}"; do
@@ -230,7 +303,7 @@ jobs:
           gh release upload "$TAG" "${files[@]}" -R "$GITHUB_REPOSITORY" --clobber
 
       - name: Checkout the site repository
-        if: matrix.arch == 'amd64' && needs.prepare.outputs.full == 'true'
+        if: matrix.target == 'amd64' && needs.prepare.outputs.full == 'true'
         uses: actions/checkout@v7
         with:
           repository: ${{ github.repository }}
@@ -238,7 +311,7 @@ jobs:
           path: site
 
       - name: Publish the apt repository (docs/repo)
-        if: matrix.arch == 'amd64' && needs.prepare.outputs.full == 'true'
+        if: matrix.target == 'amd64' && needs.prepare.outputs.full == 'true'
         env:
           MOTH_GPG_KEY: ${{ secrets.MOTH_GPG_KEY }}
           MOTH_GPG_PASSPHRASE: ${{ secrets.MOTH_GPG_PASSPHRASE }}
@@ -257,6 +330,7 @@ jobs:
           test -s repo/InRelease
           test -s repo/Packages
           grep -q '^Package: moth-desktop$' repo/Packages
+          grep -q '^Package: moth-tv$' repo/Packages
           cd ../site
           # Replace the published packages and index; keep legacy keyring files.
           find docs/repo -maxdepth 1 -type f \( -name '*.deb' -o -name 'Packages' \
@@ -423,6 +497,7 @@ jobs:
 
           names=(
             moth-13-amd64-desktop.iso
+            moth-13-amd64-tv.iso
             moth-13-i386-desktop.iso
             moth-13-amd64.img.zst
             moth-13-i386.img.zst
@@ -449,6 +524,7 @@ jobs:
             cat <<'EOF'
 
           Live ISO        : BIOS + UEFI/Secure Boot (amd64; i386 BIOS-only), Openbox + deshell desktop, installer, persistence; MOTH OS 13
+          TV ISO (amd64)  : Kodi 20 media center, auto-start, CEC/IR/remote stack, same boot paths; installer preselects MOTH OS TV
           Raw disk image  : zstd-compressed MBR/ext4 image with GRUB (amd64: + ESP, UEFI/Secure Boot); boots to deshell
           Rootfs tarball  : zstd-compressed root filesystem (no /proc /sys /dev /run)
           Browser         : Helium (amd64), Firefox ESR (i386)
