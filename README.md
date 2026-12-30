@@ -375,7 +375,7 @@ It takes effect at the next boot.
   needs SSE2 (Pentium 4 / Athlon 64 era or newer); links2 and w3m remain for
   older CPUs.
 - zram (50 %, zstd), earlyoom and volatile journald keep low-RAM machines
-  usable; networking through `dhcpcd`.
+  usable; networking through `NetworkManager` (`nmtui`, `nmcli`, or Settings → Network).
 - Inbound connections are denied by default (`moth-firewall`); SSH is
   installed but closed until explicitly allowed.
 - Installed raw images autologin `user` on tty1 and start the desktop;

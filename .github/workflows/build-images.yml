@@ -179,6 +179,36 @@ jobs:
 
           unsquashfs -cat "$tmp/filesystem.squashfs" var/lib/dpkg/status > "$tmp/status"
           unsquashfs -ll "$tmp/filesystem.squashfs" > "$tmp/files"
+
+          # Networking must ship NetworkManager (nmcli + nmtui), be enabled at
+          # boot, and carry Wi-Fi firmware. A live image without these boots to
+          # a desktop with no obvious way to get online.
+          for path in \
+            usr/sbin/NetworkManager \
+            usr/bin/nmcli \
+            usr/bin/nmtui \
+            usr/lib/moth/moth-wifi-scan \
+            usr/lib/moth/moth-wifi-connect-ui \
+            usr/local/sbin/wifi-connect \
+            etc/NetworkManager/conf.d/10-moth.conf \
+            etc/systemd/system/moth-rfkill.service \
+            etc/systemd/system/multi-user.target.wants/NetworkManager.service; do
+            grep -q "$path" "$tmp/files" || {
+              echo "ERROR: $path is missing from $iso" >&2
+              exit 1
+            }
+          done
+          if [ "${{ matrix.target }}" != i386 ]; then
+            grep -q 'lib/firmware/mediatek/' "$tmp/files" || {
+              echo "ERROR: MediaTek Wi-Fi firmware is missing from $iso" >&2
+              exit 1
+            }
+            grep -q 'lib/firmware/rtl_nic/' "$tmp/files" || {
+              echo "ERROR: Realtek NIC firmware is missing from $iso" >&2
+              exit 1
+            }
+          fi
+          echo "Verified NetworkManager, nmcli/nmtui and Wi-Fi firmware inside $iso"
           if [ "${{ matrix.target }}" = amd64-tv ]; then
             grep -qx 'Package: moth-tv$' "$tmp/status"
             for pkg in kodi kodi-pvr-iptvsimple kodi-inputstream-adaptive \
@@ -259,6 +289,12 @@ jobs:
             # the ISO, so exercise that path as well.
             check_boot /tmp/moth-boot-disk-secureboot.log --secureboot --disk
           fi
+
+      - name: Smoke-test live Internet (QEMU user networking)
+        if: matrix.target == 'amd64'
+        run: |
+          set -euo pipefail
+          python3 ./scripts/qemu-net-smoke.py --uefi
 
       - name: Smoke-test MOTH OS TV ISO boot (QEMU + OVMF)
         if: matrix.target == 'amd64-tv'
