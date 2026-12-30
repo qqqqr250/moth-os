@@ -565,7 +565,7 @@ jobs:
           Rootfs tarball  : zstd-compressed root filesystem (no /proc /sys /dev /run)
           Browser         : Helium (amd64), Firefox ESR (i386)
           Firewall        : default-deny inbound (moth-firewall), enabled at boot
-          Updates         : signed MOTH OS apt repository at https://qqqqr250.github.io/moth-os/repo
+          Updates         : signed MOTH OS apt repository at https://moth.nl0.net/repo
           EOF
           } > MANIFEST.txt
 

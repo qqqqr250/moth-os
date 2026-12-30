@@ -10,7 +10,7 @@ under a new name, look and control center.
 
 Debian 12 "bookworm" · CLI first · optional deshell desktop · BIOS + UEFI/Secure Boot (amd64) · i386 + amd64
 
-Read more at **[moth.nl0.net](http://moth.nl0.net/)**.
+Read more at **[moth.nl0.net](https://moth.nl0.net/)**.
 
 ![MOTH OS desktop](docs/assets/desktop.png)
 
@@ -188,7 +188,7 @@ sudo ./scripts/make-rootfs.sh i386
 Artifacts are written to `out/` as `moth-13-<arch>-desktop.iso`,
 `moth-13-amd64-tv.iso` (TV edition, ISO only), `moth-13-<arch>.img.zst` and
 `moth-13-<arch>-rootfs.tar.zst`. The full
-procedure is in the [website](http://moth.nl0.net/); boot and
+procedure is in the [website](https://moth.nl0.net/); boot and
 persistence evidence for the 12.x series is in
 [moth-verification](https://github.com/qqqqr250/moth-verification).
 
@@ -207,7 +207,7 @@ MOTH OS components (desktop, browser, installer, low-RAM tuning, `mothctl`)
 are Debian packages served from the signed MOTH OS apt repository:
 
 ```
-deb [signed-by=/usr/share/keyrings/moth-archive-keyring.gpg] https://qqqqr250.github.io/moth-os/repo ./
+deb [signed-by=/usr/share/keyrings/moth-archive-keyring.gpg] https://moth.nl0.net/repo ./
 ```
 
 Installed systems update in place — no reinstall for a new MOTH OS release:
@@ -217,7 +217,7 @@ sudo apt update && sudo apt upgrade
 ```
 
 Debian security updates come from Debian's own repositories, as usual. The
-repository URL is now `https://qqqqr250.github.io/moth-os/repo`; the legacy
+repository URL is now `https://moth.nl0.net/repo`; the legacy
 12.x mirror URL `https://qqqqr250.github.io/olddeb/repo` stays available for
 existing apt sources. A system installed from a 12.x ISO that has not enabled
 the repository yet can install the transitional repository package from the
@@ -238,7 +238,7 @@ DC18 1961 AEEF C176 D809  917A 54A9 58D0 051A 5060
 The key identity and fingerprint are deliberately unchanged from the 12.x
 series, so releases signed before and after the rename stay verifiable. The
 key is also published at
-<https://qqqqr250.github.io/moth-os/repo/moth-archive-keyring.gpg> (ASCII armor:
+<https://moth.nl0.net/repo/moth-archive-keyring.gpg> (ASCII armor:
 `moth-archive-keyring.asc`); check an installed copy with
 `gpg --show-keys --with-fingerprint /usr/share/keyrings/moth-archive-keyring.gpg`
 and verify `InRelease` with
