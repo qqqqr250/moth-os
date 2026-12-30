@@ -10,7 +10,7 @@ under a new name, look and control center.
 
 Debian 12 "bookworm" · CLI first · optional deshell desktop · BIOS + UEFI/Secure Boot (amd64) · i386 + amd64
 
-Read more at **[qqqqr250.github.io/moth-os](https://qqqqr250.github.io/moth-os)**.
+Read more at **[moth.nl0.net](http://moth.nl0.net/)**.
 
 ![MOTH OS desktop](docs/assets/desktop.png)
 
@@ -188,7 +188,7 @@ sudo ./scripts/make-rootfs.sh i386
 Artifacts are written to `out/` as `moth-13-<arch>-desktop.iso`,
 `moth-13-amd64-tv.iso` (TV edition, ISO only), `moth-13-<arch>.img.zst` and
 `moth-13-<arch>-rootfs.tar.zst`. The full
-procedure is in the [website](https://qqqqr250.github.io/moth-os); boot and
+procedure is in the [website](http://moth.nl0.net/); boot and
 persistence evidence for the 12.x series is in
 [moth-verification](https://github.com/qqqqr250/moth-verification).
 
