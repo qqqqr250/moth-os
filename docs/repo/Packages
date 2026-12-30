@@ -1,16 +1,16 @@
 Package: moth-base
-Version: 13.0.3
+Version: 13.0.4
 Architecture: all
 Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
-Installed-Size: 3740
+Installed-Size: 3748
 Depends: zram-tools, earlyoom, dhcpcd-base, nftables, systemd, ca-certificates, whiptail, locales-all, parted, e2fsprogs, util-linux
 Breaks: olddeb-base (<< 13.0.0), olddeb-fetch (<< 13.0.0)
 Replaces: olddeb-base (<< 13.0.0), olddeb-fetch (<< 13.0.0)
-Filename: ./moth-base_13.0.3_all.deb
-Size: 1467902
-MD5sum: bdb9bc774fd0c44dd6541737a3790519
-SHA1: f32611c2dc4fa4b20fd5ef8027f4579bb94c03d8
-SHA256: ea0d1137c1cd9c39a365bf76f8adb8897570b794a5c4e92c8ea9b823bcd4b925
+Filename: ./moth-base_13.0.4_all.deb
+Size: 1469992
+MD5sum: 18dc2dff8a30a03c1728d492d40001be
+SHA1: d73aa944e30cb638fe8c8b712ab7471ff53369d2
+SHA256: 5a7a5ef2aa2b1d3c0a8ec6d93165d8584b490ccb8c16f435c4282f0068306894
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/moth-os
@@ -23,18 +23,18 @@ Description: MOTH OS base system helpers
  old PCs.
 
 Package: moth-browser
-Version: 13.0.3
+Version: 13.0.4
 Architecture: i386
 Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
 Installed-Size: 24
 Depends: firefox-esr, xdg-utils
 Breaks: olddeb-browser (<< 13.0.0)
 Replaces: olddeb-browser (<< 13.0.0)
-Filename: ./moth-browser_13.0.3_i386.deb
-Size: 2726
-MD5sum: a7ae07e370cc7f7ff7185dedf506794c
-SHA1: 8b09b40eceba9862b134b6bd3b3b57089c08f0d8
-SHA256: 947c1afeeacad14b5d841af14401c7b6bd3b7a6a63789906906c9037d0353499
+Filename: ./moth-browser_13.0.4_i386.deb
+Size: 2728
+MD5sum: 766760b4a784a74a7d9d84cbc18d3f7f
+SHA1: 8ccb3fa75344d9d92cefe88f60182f7b5e7caaa4
+SHA256: c59bf8e1a027ed14243fdc79855a8eaf8abb04de0146600989d7e7560d269b89
 Section: web
 Priority: optional
 Homepage: https://github.com/qqqqr250/moth-os
@@ -45,18 +45,18 @@ Description: Default web browser for MOTH OS
  build.
 
 Package: moth-browser
-Version: 13.0.3
+Version: 13.0.4
 Architecture: amd64
 Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
 Installed-Size: 420000
 Depends: fonts-noto-mono, libatomic1, libnspr4, libnss3, libasound2, libatk1.0-0, libatk-bridge2.0-0, libcups2, libgbm1, libxkbcommon0, libatspi2.0-0, libavahi-client3, libgnutls30, libvulkan1, libxcomposite1, libxdamage1, libxfixes3, libxrandr2, libxshmfence1, libxcb-dri3-0, xdg-utils, curl, xz-utils
 Breaks: olddeb-browser (<< 13.0.0)
 Replaces: olddeb-browser (<< 13.0.0)
-Filename: ./moth-browser_13.0.3_amd64.deb
-Size: 4106
-MD5sum: 282ba0e57ad3c9ed1949ec45a4255a76
-SHA1: 2c9fb13d9eb4c02185d133d47ad23f32ec1b49ab
-SHA256: 9492eab12b9a3fc0ca35709739b33698b711c8f41b7616e05248a34c5c00a422
+Filename: ./moth-browser_13.0.4_amd64.deb
+Size: 4108
+MD5sum: 23ceab73d997e44738e536426591abc3
+SHA1: 014e98c5db050069c805a311d1cdbfa5d1816a47
+SHA256: a76ede0cbc9d696c78d687efdec431e8093900871a16d506315a7becf15fe0bd
 Section: web
 Priority: optional
 Homepage: https://github.com/qqqqr250/moth-os
@@ -67,16 +67,16 @@ Description: Default web browser for MOTH OS
  build.
 
 Package: moth-desk
-Version: 13.0.3
+Version: 13.0.4
 Architecture: all
 Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
 Installed-Size: 24
-Depends: moth-base (>= 13.0.3), moth-desktop (>= 13.0.3), moth-browser (>= 13.0.3)
-Filename: ./moth-desk_13.0.3_all.deb
-Size: 1570
-MD5sum: 811beb182513bc9740c1c758df59cf1b
-SHA1: 76e74b424b91b227728d29b97cf53de56abd2fd3
-SHA256: dd10b08ae032be7fc7d9796f90f1a80d6ea71deeab69686b3ac26181ac923a3b
+Depends: moth-base (>= 13.0.4), moth-desktop (>= 13.0.4), moth-browser (>= 13.0.4)
+Filename: ./moth-desk_13.0.4_all.deb
+Size: 1568
+MD5sum: 81b58d2db44abc538351210f3c95bd26
+SHA1: add93c53ca3f65d9bd6fe474deca71fef6ceb98b
+SHA256: 55aa920f30303c45a056b4d551a22db744417c5f7d35729311fe24690e655474
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/moth-os
@@ -86,7 +86,7 @@ Description: MOTH OS desktop scenario
  This is the set the live ISO and the upgrade repository carry.
 
 Package: moth-desktop
-Version: 13.0.3
+Version: 13.0.4
 Architecture: all
 Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
 Installed-Size: 1080
@@ -94,11 +94,11 @@ Depends: xserver-xorg, xserver-xorg-legacy, xinit, x11-xserver-utils, x11-utils,
 Recommends: moth-base, moth-browser
 Breaks: olddeb-desktop (<< 13.0.0)
 Replaces: olddeb-desktop (<< 13.0.0)
-Filename: ./moth-desktop_13.0.3_all.deb
-Size: 164016
-MD5sum: 3d1c41efe4a7c5ed63ecc0aa7e8e1398
-SHA1: eea9930640810e787df8d9c0bd7c2082e076cf8f
-SHA256: 11023ba060197cc16ec593ac237627fbb3f9205b91a942f503c7f994f4ed949e
+Filename: ./moth-desktop_13.0.4_all.deb
+Size: 164730
+MD5sum: 08eba61c9bdb58dab8351995a68479e6
+SHA1: c2a775a60a87f49ad01697b700524046560fd819
+SHA256: ed412f494c1c038de10b2fb6d63169bbf94d1c69e3ab9ecd123ef94d0ac57cb4
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/moth-os
@@ -112,15 +112,15 @@ Description: MOTH OS desktop session (Openbox + deshell)
  palette (Super+Space).
 
 Package: moth-keyring
-Version: 13.0.3
+Version: 13.0.4
 Architecture: all
 Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
 Installed-Size: 32
-Filename: ./moth-keyring_13.0.3_all.deb
-Size: 2952
-MD5sum: 94e0d96c89287146f563efe47b0661e6
-SHA1: 92cf28de520b3e6470d3b2ee41e6f11f6aa7f013
-SHA256: e73031dd18e188a7b51d92e50b47c3089ad07b47ae9d11b1102409ee6ef056d4
+Filename: ./moth-keyring_13.0.4_all.deb
+Size: 2948
+MD5sum: d3963f9483e30a2ebc8e39da7914d60a
+SHA1: c5cb7468c0fd41be3555e0b89f4c7bce5d539aea
+SHA256: 0fb1eca6eb6d72f1f6c8e9e36378a846a6fef9bb7bd2e79dc532a5a640a55829
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/moth-os
@@ -131,16 +131,16 @@ Description: GnuPG archive key for the MOTH OS apt repository
  signed before and after the rename stay verifiable.
 
 Package: moth-lamp
-Version: 13.0.3
+Version: 13.0.4
 Architecture: all
 Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
 Installed-Size: 24
-Depends: moth-base (>= 13.0.3)
-Filename: ./moth-lamp_13.0.3_all.deb
-Size: 1646
-MD5sum: 16c0e5a3dd239a1b866c1dba2bdca0c3
-SHA1: 827e2291d9baaf86b6c37737e9cebde48614e5d5
-SHA256: e930a8fd2e3ee4e7f6d3095de962581df429450c3db1629e00246389992eefa4
+Depends: moth-base (>= 13.0.4)
+Filename: ./moth-lamp_13.0.4_all.deb
+Size: 1644
+MD5sum: 134e751229dd6f33ad34919e752e840a
+SHA1: c304351afe5859a0c54b10f005986a41b281afe2
+SHA256: e9bd56b659dac059751bb04e03f8c1b329586befc9f115afbf04ab6c23eb8c86
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/moth-os
@@ -152,18 +152,18 @@ Description: MOTH OS low-power lamp scenario
  Dim / Low-Power mode.
 
 Package: moth-repo
-Version: 13.0.3
+Version: 13.0.4
 Architecture: all
 Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
 Installed-Size: 52
-Depends: apt, ca-certificates, moth-keyring (>= 13.0.3)
+Depends: apt, ca-certificates, moth-keyring (>= 13.0.4)
 Breaks: olddeb-repo (<< 13.0.0)
 Replaces: olddeb-repo (<< 13.0.0)
-Filename: ./moth-repo_13.0.3_all.deb
-Size: 3396
-MD5sum: 0e6af5db9927614de1bcf1c3b9f63f94
-SHA1: 9c27869da35d272b7e4bc3691bee25b6f350fdcb
-SHA256: de5d7df2dea1639c9d9f4e72631e599069343c243307749cef07916906b72830
+Filename: ./moth-repo_13.0.4_all.deb
+Size: 3388
+MD5sum: a105470f1608e0b9e099b8e29efe177b
+SHA1: 917cd6131d3b3e226eab8e7488cee8e0caaf8ea3
+SHA256: 5156aa01df9d4217498478ddb0c31b33dc8990b87a47c433f994408b51c0f0a8
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/moth-os
@@ -173,17 +173,39 @@ Description: MOTH OS apt repository
  (desktop, browser, base files) update in place with apt instead of needing
  a reinstall.
 
+Package: moth-tv
+Version: 13.0.4
+Architecture: amd64
+Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
+Installed-Size: 200
+Depends: moth-base (>= 13.0.4), moth-desktop (>= 13.0.4), kodi (>= 2:20.0), kodi-pvr-iptvsimple, kodi-inputstream-adaptive, kodi-inputstream-rtmp, kodi-inputstream-ffmpegdirect, kodi-peripheral-joystick, kodi-visualization-spectrum, libcec6, cec-utils, ir-keytable, lirc, lirc-x, evtest, joystick
+Filename: ./moth-tv_13.0.4_amd64.deb
+Size: 127398
+MD5sum: 22eb280d151faf3354d487c09d506d70
+SHA1: e0e70f6bc1918453b5eee249c0b1cabf29546316
+SHA256: 9217579727e0ec99d29ab261b20dcd99d06a3232ff297dd045eb1c5a727a6580
+Section: misc
+Priority: optional
+Homepage: https://github.com/qqqqr250/moth-os
+Description: MOTH OS TV media-center edition
+ Kodi 20 media center with MOTH OS branding, auto-start on tty1, and
+ exit to the Openbox + deshell desktop with a terminal. Supports
+ HDMI-CEC, infrared remotes (ir-keytable and LIRC) and game controllers,
+ and includes IPTV Simple Client plus the Adaptive, RTMP and FFmpegDirect
+ inputstream addons. Installs on amd64 MOTH OS systems; the dedicated
+ moth-13-amd64-tv.iso carries the complete stack for offline use.
+
 Package: olddeb-base
-Version: 13.0.3
+Version: 13.0.4
 Architecture: all
 Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
 Installed-Size: 4
 Depends: moth-base (>= 13.0.0)
-Filename: ./olddeb-base_13.0.3_all.deb
-Size: 660
-MD5sum: f69899776f4bb427613f9ccce0e49be5
-SHA1: faf17ca9e73e202e65d75daa68d3f1fdd60f7e3f
-SHA256: 3970db570f4cc83a547913c4a6f0f76c7a7903bd68ea570efdfa3b29214ef47c
+Filename: ./olddeb-base_13.0.4_all.deb
+Size: 662
+MD5sum: f190208df8c2764917e0707ff3a7e000
+SHA1: 136948fc36bde404d1643eb1a6a73c2873b6d85d
+SHA256: bde67ac526e4a1f238ae40faa2699efcd98b4fe819b7c17f5e0a51bc252ea9b2
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/moth-os
@@ -192,16 +214,16 @@ Description: MOTH OS 12.x base helpers (transitional package)
  moth-base; it contains no files and can be removed after the upgrade.
 
 Package: olddeb-browser
-Version: 13.0.3
+Version: 13.0.4
 Architecture: all
 Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
 Installed-Size: 4
 Depends: moth-browser (>= 13.0.0)
-Filename: ./olddeb-browser_13.0.3_all.deb
+Filename: ./olddeb-browser_13.0.4_all.deb
 Size: 692
-MD5sum: b64126be4fa0ca3741dd8e12079f7d60
-SHA1: e98501165826b083ec7ab2caa3834e2a67efa457
-SHA256: 405ea07c2c5fa418e6b90199f89d90b25d3e0b72b43306bf752ba145671e5159
+MD5sum: ce0e0bf6db90714bde0b6c82bdfe477c
+SHA1: aa66c14247a38a8f6a078574559abc8e8fb11c44
+SHA256: a390d7a2debd23bc77495e8347fb3b944d0692fcf15b09a8a65c5f3b3418837d
 Section: web
 Priority: optional
 Homepage: https://github.com/qqqqr250/moth-os
@@ -211,16 +233,16 @@ Description: MOTH OS 12.x default browser (transitional package)
  and can be removed after the upgrade.
 
 Package: olddeb-desktop
-Version: 13.0.3
+Version: 13.0.4
 Architecture: all
 Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
 Installed-Size: 4
 Depends: moth-desktop (>= 13.0.0)
-Filename: ./olddeb-desktop_13.0.3_all.deb
+Filename: ./olddeb-desktop_13.0.4_all.deb
 Size: 684
-MD5sum: 364006ff0504e557ce7fd3d6e6a201ae
-SHA1: f22b59051770b700f6cc4eb0476eacaff25933d0
-SHA256: 82f970323eea8436de7b60c725e2eee20b6a820fd5c69d4737c298a406fc52d3
+MD5sum: e12ce96e256686720e1666c88fec1a87
+SHA1: f9f87d05192da668c4e495fef872fdcc5b1a524f
+SHA256: a99949ff7ebd67c29a1fbee85eca848709b8bcd7d93a7cd27cd9a2d92b4096b0
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/moth-os
@@ -230,16 +252,16 @@ Description: MOTH OS 12.x desktop session (transitional package)
  files and can be removed after the upgrade.
 
 Package: olddeb-fetch
-Version: 13.0.3
+Version: 13.0.4
 Architecture: all
 Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
 Installed-Size: 4
 Depends: moth-base (>= 13.0.0)
-Filename: ./olddeb-fetch_13.0.3_all.deb
-Size: 692
-MD5sum: 0693714e6ebe5fa7fd492a854e810c8a
-SHA1: 17b1d83a17d2c5e8d328e4cc4f1b5fa8ff7aad2d
-SHA256: 98fa3909854c8085cb92a7c045739b77fa511b8c45f7a95ce4cf903615e2d828
+Filename: ./olddeb-fetch_13.0.4_all.deb
+Size: 690
+MD5sum: 6cd2df1981de2af3017770b8d39b1b52
+SHA1: 6392701cf9857ca5622937a693be254f94c15d41
+SHA256: 07b2fae3ad9c373671fc7e094cfe52bed5c31217fb116fa3f2902d8b77771fcc
 Section: utils
 Priority: optional
 Homepage: https://github.com/qqqqr250/moth-os
@@ -249,16 +271,16 @@ Description: MOTH OS 12.x fetch tool (transitional package)
  upgrades, installs moth-base and contains no files of its own.
 
 Package: olddeb-repo
-Version: 13.0.3
+Version: 13.0.4
 Architecture: all
 Maintainer: MOTH OS <qqqqr250@users.noreply.github.com>
 Installed-Size: 4
 Depends: moth-repo (>= 13.0.0)
-Filename: ./olddeb-repo_13.0.3_all.deb
+Filename: ./olddeb-repo_13.0.4_all.deb
 Size: 712
-MD5sum: ccbd7be97f44004d24992f7358086510
-SHA1: e0c0c60fe72c2cc9812332e350abab93ad00bddf
-SHA256: 7b41b4f4bfe07bf86df961b62375c28882980715ce9f5619cfc1e10121c62298
+MD5sum: 9bc825f3d72d1d24ea6a0624f31f1d39
+SHA1: a8d5c22850a1aab9dd181f4462070f34b39009aa
+SHA256: 96f576c750f4feaad692d55a11f9844f4547d78895d5b8258b7bd7e3767cbee8
 Section: misc
 Priority: optional
 Homepage: https://github.com/qqqqr250/moth-os
