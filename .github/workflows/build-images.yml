@@ -6,11 +6,11 @@ on:
       version:
         description: MOTH OS package version
         required: true
-        default: "13.0.3"
+        default: "13.0.4"
       tag:
         description: Release tag to create or update as a draft
         required: true
-        default: "v13.0.3"
+        default: "v13.0.4"
       arch:
         description: "Targets to build: all (i386 + amd64 + amd64-tv), amd64 (desktop + TV), i386 or tv"
         required: false
