@@ -10,7 +10,7 @@ under a new name, look and control center.
 
 Debian 12 "bookworm" · CLI first · optional deshell desktop · BIOS + UEFI/Secure Boot (amd64) · i386 + amd64
 
-Read more at **[moth.nl0.net](https://moth.nl0.net/)**.
+Read more at **[moth.nl0.net](https://moth.nl0.net/)**. If MOTH OS is useful to you, you can support development on [Ko-fi](https://ko-fi.com/jc592301).
 
 ![MOTH OS desktop](docs/assets/desktop.png)
 
