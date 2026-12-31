@@ -192,7 +192,16 @@ jobs:
             usr/local/sbin/wifi-connect \
             etc/NetworkManager/conf.d/10-moth.conf \
             etc/systemd/system/moth-rfkill.service \
-            etc/systemd/system/multi-user.target.wants/NetworkManager.service; do
+            etc/systemd/system/multi-user.target.wants/NetworkManager.service \
+            usr/bin/pulseaudio \
+            usr/bin/pactl \
+            usr/bin/alsamixer \
+            usr/bin/amixer \
+            usr/sbin/alsactl \
+            usr/bin/pavucontrol \
+            usr/local/sbin/moth-audio-init \
+            etc/systemd/system/moth-audio-init.service \
+            etc/systemd/system/multi-user.target.wants/moth-audio-init.service; do
             grep -q "$path" "$tmp/files" || {
               echo "ERROR: $path is missing from $iso" >&2
               exit 1
@@ -207,8 +216,12 @@ jobs:
               echo "ERROR: Realtek NIC firmware is missing from $iso" >&2
               exit 1
             }
+            grep -q 'lib/firmware/intel/sof' "$tmp/files" || {
+              echo "ERROR: Intel SOF audio firmware is missing from $iso" >&2
+              exit 1
+            }
           fi
-          echo "Verified NetworkManager, nmcli/nmtui and Wi-Fi firmware inside $iso"
+          echo "Verified NetworkManager, nmcli/nmtui, Wi-Fi firmware and audio stack inside $iso"
           if [ "${{ matrix.target }}" = amd64-tv ]; then
             grep -qx 'Package: moth-tv$' "$tmp/status"
             for pkg in kodi kodi-pvr-iptvsimple kodi-inputstream-adaptive \

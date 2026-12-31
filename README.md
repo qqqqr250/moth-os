@@ -321,6 +321,10 @@ installs it:
   `OFFLINE`; click it for the NetworkManager device summary, **Network
   settings** and **Wi-Fi setup (nmtui)**. NetworkManager handles scanning,
   saved networks, DHCP and DNS.
+- **Sound** is handled by PulseAudio + ALSA (`pactl`, `alsamixer`,
+  `pavucontrol`); the panel has a volume indicator, media keys work with an
+  OSD, and `moth-audio-init.service` unmutes the common mixer controls on first
+  boot. Intel SOF/SST firmware is included for modern laptop codecs.
 - The **`dim` pill** next to it toggles Dim / Low-Power mode, as does `>dim`
   or `mothctl dim toggle`. The flag is per user and shared by the panel,
   palette and command; the panel and memory indicator poll less often while
