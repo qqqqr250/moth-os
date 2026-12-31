@@ -21,9 +21,9 @@ and download **one** file:
 
 | Your PC | File |
 |---|---|
-| 64-bit PC (most PCs) | [`moth-13-amd64-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.4/moth-13-amd64-desktop.iso) |
-| 64-bit PC as a TV / media center (amd64 only) | [`moth-13-amd64-tv.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.4/moth-13-amd64-tv.iso) |
-| Old 32-bit PC | [`moth-13-i386-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.4/moth-13-i386-desktop.iso) |
+| 64-bit PC (most PCs) | [`moth-13-amd64-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.5/moth-13-amd64-desktop.iso) |
+| 64-bit PC as a TV / media center (amd64 only) | [`moth-13-amd64-tv.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.5/moth-13-amd64-tv.iso) |
+| Old 32-bit PC | [`moth-13-i386-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.5/moth-13-i386-desktop.iso) |
 
 All three are the same live system (console, installer and desktop); the TV
 ISO additionally carries Kodi and the media-center stack for offline installs.
@@ -32,7 +32,7 @@ Write the ISO to a USB stick or CD-RW, boot it and log in as `user` / `live`
 (autologin on tty1, passwordless `sudo`):
 
 ```sh
-sha256sum -c SHA256SUMS-v13.0.4                   # optional: check the file
+sha256sum -c SHA256SUMS-v13.0.5                   # optional: check the file
 sudo dd if=moth-13-amd64-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
@@ -81,8 +81,8 @@ with the `moth-*` update packages already installed:
 |---|---|
 | `moth-13-<arch>.img.zst` | Raw MBR/ext4 disk image with GRUB and the desktop included — `dd` it to a disk, no installer. The amd64 image also carries an EFI System Partition and boots on UEFI/Secure Boot. It autologins `user` on tty1 and starts the desktop; `Ctrl+Alt+F2` gives a console. |
 | `moth-13-<arch>-rootfs.tar.zst` | Root filesystem tarball with the desktop included (for chroot or containers). |
-| `SHA256SUMS-v13.0.4`, `MANIFEST.txt` | Checksums and sizes of the release files. |
-| Legacy 12.x transitional repository package | In the v13.0.4 release assets (filename kept for compatibility); pulls in `moth-repo`, which switches apt to `/etc/apt/sources.list.d/moth.list` and `moth-keyring`. |
+| `SHA256SUMS-v13.0.5`, `MANIFEST.txt` | Checksums and sizes of the release files. |
+| Legacy 12.x transitional repository package | In the v13.0.5 release assets (filename kept for compatibility); pulls in `moth-repo`, which switches apt to `/etc/apt/sources.list.d/moth.list` and `moth-keyring`. |
 
 ## What MOTH OS 13 adds
 
@@ -244,7 +244,7 @@ key is also published at
 and verify `InRelease` with
 `gpgv --keyring /usr/share/keyrings/moth-archive-keyring.gpg InRelease`.
 
-The current package set is **13.0.4**. A normal upgrade from the 12.x series
+The current package set is **13.0.5**. A normal upgrade from the 12.x series
 migrates in place:
 
 - Empty transitional packages keep the 12.x package names installable; they
@@ -317,6 +317,10 @@ installs it:
   zram compression ratio, amber below 20% available and red below 10%
   (earlyoom acts at 5%). Click it for the breakdown, top memory processes and
   a **Free Page Cache** button.
+- The **network indicator** shows the active Wi-Fi SSID, `Wired` or
+  `OFFLINE`; click it for the NetworkManager device summary, **Network
+  settings** and **Wi-Fi setup (nmtui)**. NetworkManager handles scanning,
+  saved networks, DHCP and DNS.
 - The **`dim` pill** next to it toggles Dim / Low-Power mode, as does `>dim`
   or `mothctl dim toggle`. The flag is per user and shared by the panel,
   palette and command; the panel and memory indicator poll less often while
@@ -384,11 +388,12 @@ It takes effect at the next boot.
 - Debian 12 is the last bootable 32-bit Debian; LTS support ends June 2028.
 - Verification logs and screenshots for the 12.x series remain at
   [moth-verification](https://github.com/qqqqr250/moth-verification). For
-  MOTH OS 13.0.4 the build passes its image checks, the amd64 UEFI and Secure
-  Boot smoke boots reach the login prompt, the TV ISO squashfs checks and UEFI
-  smoke boot pass, and the signed 13.0.4 apt repository is published; full
-  QEMU desktop, TV auto-start and 12.x → 13 in-place upgrade verification is
-  still pending.
+  MOTH OS 13.0.5 the full build passes its image checks (including
+  NetworkManager, nmcli/nmtui and Wi-Fi/NIC firmware inside the squashfs), the
+  amd64 UEFI and Secure Boot boots reach the login prompt, the TV ISO checks
+  and UEFI boot pass, the QEMU live-Internet smoke test gets DHCP, DNS and HTTP
+  to deb.debian.org through NetworkManager, and the signed 13.0.5 apt
+  repository is published at https://moth.nl0.net/repo.
 
 ## License
 

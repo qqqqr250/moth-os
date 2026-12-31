@@ -228,9 +228,9 @@
         and a <strong>glow command palette</strong>.
       </p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.4/moth-13-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
-        <a class="btn" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.4/moth-13-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
-        <a class="btn" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.4/moth-13-amd64-tv.iso">Download TV <small>Kodi media center, amd64</small></a>
+        <a class="btn primary" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.5/moth-13-i386-desktop.iso">Download i386 <small>desktop ISO</small></a>
+        <a class="btn" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.5/moth-13-amd64-desktop.iso">Download amd64 <small>desktop ISO</small></a>
+        <a class="btn" href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.5/moth-13-amd64-tv.iso">Download TV <small>Kodi media center, amd64</small></a>
         <a class="all" href="https://github.com/qqqqr250/moth-os/releases">all artifacts &amp; checksums →</a>
       </div>
     </div>
@@ -366,8 +366,8 @@
       <h2>Install</h2>
       <p class="muted">Write the ISO to a USB stick or CD-RW, boot it, and install:</p>
 <pre><span class="c"># on any Linux machine</span>
-gh release download v13.0.4 -R qqqqr250/moth-os
-sha256sum -c SHA256SUMS-v13.0.4
+gh release download v13.0.5 -R qqqqr250/moth-os
+sha256sum -c SHA256SUMS-v13.0.5
 <span class="p">sudo</span> dd if=moth-13-i386-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
 
 <span class="c"># boot the stick: user / live, then start the desktop</span>
@@ -428,8 +428,8 @@ mothctl dim status
 <span class="p">sudo</span> mothctl lamp</pre>
 
       <h3 style="margin-top:28px">Or write a disk image directly</h3>
-      <p class="muted">The raw images are in the v13.0.4 release:</p>
-<pre>gh release download v13.0.4 -R qqqqr250/moth-os
+      <p class="muted">The raw images are in the v13.0.5 release:</p>
+<pre>gh release download v13.0.5 -R qqqqr250/moth-os
 zstd -d moth-13-i386.img.zst -o moth.img
 <span class="p">sudo</span> dd if=moth.img of=/dev/sdX bs=4M status=progress conv=fsync</pre>
       <p class="muted">Disk-image login: <code>user</code> / <code>live</code>.
@@ -718,9 +718,9 @@ zstd -d moth-13-i386.img.zst -o moth.img
           <tr><th>Your PC</th><th>File</th></tr>
         </thead>
         <tbody>
-          <tr><td>64-bit (most PCs)</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.4/moth-13-amd64-desktop.iso">moth-13-amd64-desktop.iso</a></td></tr>
-          <tr><td>64-bit TV / media center</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.4/moth-13-amd64-tv.iso">moth-13-amd64-tv.iso</a></td></tr>
-          <tr><td>Old 32-bit PC</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.4/moth-13-i386-desktop.iso">moth-13-i386-desktop.iso</a></td></tr>
+          <tr><td>64-bit (most PCs)</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.5/moth-13-amd64-desktop.iso">moth-13-amd64-desktop.iso</a></td></tr>
+          <tr><td>64-bit TV / media center</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.5/moth-13-amd64-tv.iso">moth-13-amd64-tv.iso</a></td></tr>
+          <tr><td>Old 32-bit PC</td><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.5/moth-13-i386-desktop.iso">moth-13-i386-desktop.iso</a></td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
@@ -737,15 +737,15 @@ zstd -d moth-13-i386.img.zst -o moth.img
           <tr><th>File</th><th>What it is</th></tr>
         </thead>
         <tbody>
-          <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.4/moth-13-i386.img.zst">moth-13-i386.img.zst</a> / <a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.4/moth-13-amd64.img.zst">moth-13-amd64.img.zst</a></td><td>raw MBR/ext4 disk image with GRUB — <code>dd</code> to a disk, no installer. Autologins <code>user</code> on tty1 and starts the desktop; <code>Ctrl+Alt+F2</code> for a console</td></tr>
-          <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.4/moth-13-i386-rootfs.tar.zst">moth-13-i386-rootfs.tar.zst</a> / <a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.4/moth-13-amd64-rootfs.tar.zst">moth-13-amd64-rootfs.tar.zst</a></td><td>root filesystem tarball (for chroot or containers)</td></tr>
-          <tr><td>Legacy 12.x transitional repository package</td><td>In the v13.0.4 release assets (filename kept for compatibility); pulls in <code>moth-repo</code> and <code>moth-keyring</code></td></tr>
-          <tr><td>SHA256SUMS-v13.0.4 / MANIFEST.txt</td><td>checksums and sizes for this release</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.5/moth-13-i386.img.zst">moth-13-i386.img.zst</a> / <a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.5/moth-13-amd64.img.zst">moth-13-amd64.img.zst</a></td><td>raw MBR/ext4 disk image with GRUB — <code>dd</code> to a disk, no installer. Autologins <code>user</code> on tty1 and starts the desktop; <code>Ctrl+Alt+F2</code> for a console</td></tr>
+          <tr><td><a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.5/moth-13-i386-rootfs.tar.zst">moth-13-i386-rootfs.tar.zst</a> / <a href="https://github.com/qqqqr250/moth-os/releases/download/v13.0.5/moth-13-amd64-rootfs.tar.zst">moth-13-amd64-rootfs.tar.zst</a></td><td>root filesystem tarball (for chroot or containers)</td></tr>
+          <tr><td>Legacy 12.x transitional repository package</td><td>In the v13.0.5 release assets (filename kept for compatibility); pulls in <code>moth-repo</code> and <code>moth-keyring</code></td></tr>
+          <tr><td>SHA256SUMS-v13.0.5 / MANIFEST.txt</td><td>checksums and sizes for this release</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">
         All files are from the
-        <a href="https://github.com/qqqqr250/moth-os/releases/tag/v13.0.4">v13.0.4 release</a>.
+        <a href="https://github.com/qqqqr250/moth-os/releases/tag/v13.0.5">v13.0.5 release</a>.
         The <a href="https://github.com/qqqqr250/moth-os/releases/tag/v12.5.0">v12.5.0 release</a>
         remains available as the last 12.x build; its systems upgrade in
         place through <code>apt</code>.
@@ -807,6 +807,7 @@ zstd -d moth-13-i386.img.zst -o moth.img
           <tr><td>Graphical installer (12.5.0)</td><td class="ok">the live desktop wizard installed onto a 12 GiB virtio disk; the summary, progress stages and completion page matched the answers, the installed system had the requested hostname, locale, autologin, SSH and GRUB settings, and the live desktop entry, PolicyKit rule and sudoers entry were absent; the raw images and rootfs tarballs carry the installer but none of those live-only files; console <code>sudo install-to-disk</code> still works (amd64)</td></tr>
           <tr><td>MOTH OS 13.0.0</td><td>build-time checks passed for both ISOs (MOTH_13 volume label, MOTH OS os-release identity, new logo in squashfs); pending: QEMU boot, desktop, Dim mode, palette, <code>mothctl</code>, and 12.x → 13 <code>apt upgrade</code> verification on a Linux host</td></tr>
           <tr><td>MOTH OS 13.0.3</td><td class="ok">full build passed for both ISOs and disk images: legacy BIOS and UEFI + Secure Boot boots reach <code>moth login:</code> in QEMU/OVMF (ISO and raw disk image), the deshell smoke suite passes (85 unit tests + Xvfb startup), the signed 13.0.3 apt repository is published, and an installed 13.0.0 system upgrades in place with <code>sudo apt update &amp;&amp; sudo apt upgrade</code> to <code>moth-desktop 13.0.3</code> (deshell 0.2.1)</td></tr>
+          <tr><td>MOTH OS 13.0.5</td><td class="ok">full build passed for the i386 and amd64 desktop ISOs, the TV ISO, disk images and rootfs tarballs; squashfs checks confirm NetworkManager, <code>nmcli</code>/<code>nmtui</code>, MediaTek and Realtek NIC firmware; amd64 UEFI + Secure Boot boots reach <code>moth login:</code>, the QEMU live-Internet smoke test gets DHCP, DNS and HTTP to deb.debian.org through NetworkManager, the TV ISO boots under UEFI, deshell 0.2.2 adds the network panel indicator, and the signed 13.0.5 apt repository is published at <code>https://moth.nl0.net/repo</code></td></tr>
           <tr><td>MOTH OS 13.0.4</td><td class="ok">full build passed for the i386 and amd64 desktop ISOs, disk images and rootfs tarballs; amd64 UEFI + Secure Boot boots (ISO and raw disk image) reach the <code>moth login:</code> prompt, the signed 13.0.4 apt repository is published with <code>moth-tv</code>, and the TV edition build passes its squashfs checks (Kodi 20 and the IPTV/inputstream/CEC/IR stack, <code>DESKTOP=tv</code>, <code>/etc/moth/live-tv</code>, wrapper, splash, launcher entry, no browser) and boots under UEFI to <code>moth login:</code>; normal amd64 media keep Helium and carry no <code>moth-tv</code> stack</td></tr>
           <tr><td>MOTH OS 13 TV edition</td><td>build-time checks and the UEFI boot smoke test to <code>moth login:</code> pass for <code>moth-13-amd64-tv.iso</code> (squashfs contains <code>moth-tv</code>, Kodi 20, IPTV/inputstream/CEC/IR packages, <code>DESKTOP=tv</code>, <code>/etc/moth/live-tv</code>, wrapper, splash and launcher entry, and no browser; normal amd64 media keep Helium and no <code>moth-tv</code> stack). Full QEMU Kodi auto-start, exit-to-desktop and TV install verification are still pending</td></tr>
         </tbody>
