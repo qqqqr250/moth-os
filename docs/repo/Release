@@ -1,18 +1,18 @@
 Architectures: all amd64 i386
 Codename: moth
-Date: Fri, 01 Jan 2027 09:06:22 +0000
+Date: Fri, 01 Jan 2027 10:17:18 +0000
 Label: MOTH OS
 Origin: MOTH OS
 Suite: moth
 MD5Sum:
- 72c93a45cd067fd9fb1bd61a8c5113aa            12706 Packages
- 1b119d88d3e1e58500967cf91337ca0d             4375 Packages.gz
+ 86e9940986cdcc2439ec69f7e221458b            12707 Packages
+ 266c61b4ad9637315103693d884505e7             4372 Packages.gz
 SHA1:
- f2edae6fa329ae63c632f6985c8aac708464bb95            12706 Packages
- d2ac92254b679184680e58fab2bf46876cd334df             4375 Packages.gz
+ 9228e2c176f341e411c9c8074f6c6f62af1c16a9            12707 Packages
+ 9a166d78f87eb16d8b9acb6e636fbc34c2bdc29d             4372 Packages.gz
 SHA256:
- 495562b8ca59bc5f9c39cff14733c96955a44249bd18e4ea620e127aabc034dd            12706 Packages
- 1a1e1457e4fbabcbdc4ab151fff8355f088880045ed74e935d71cfefc8666dfc             4375 Packages.gz
+ 115b654f21ad1c37361fa4488be75f102dadd859452fd513f2660ea91332bb22            12707 Packages
+ 3e0e48d0d8e1677fe812dfdc5d2668974619c5792007d4bb17c9bfda901a283f             4372 Packages.gz
 SHA512:
- e213cdfde00e543d9d1bee4db006043b488b59daec54966cf4f2c980dd2f2c1d99cdf5efb296941779ba770bd5465594c44707b2c78b14059b24df975f51574a            12706 Packages
- b25336cdad3d029a6160d71b1f6a3d241c3ed52d77e1189af0e363bd429e44d5ef9518ab29a5e37fff87d6dd6ea3ea273c37b4753f719e03a61c4241195a1750             4375 Packages.gz
+ 7c2a7d6b2365f84d2970b47c7a717a1bad504a788b3eba8c323389d60168ee1a3b26c260964b193b1dc437b3a450bc0986745acc0d924f98ed8cfab74ca6d6b1            12707 Packages
+ ec8a7b2635e807d4f0955438b05cf5295827bfde78d0bc4bb1efd323d22cb0e6b1889a85aaa6e78528f0a5d9c0d8d0f29efbc653b0fc94e7ed4325bbf2c8f93b             4372 Packages.gz
