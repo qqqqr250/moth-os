@@ -780,12 +780,15 @@ zstd -d moth-13-i386.img.zst -o moth.img
     <section id="verified">
       <h2>Verified in QEMU</h2>
       <p class="muted">The 12.x rows were recorded before the MOTH OS 13 rename.
-      For MOTH OS 13, the build-time checks (MOTH_13 volume label, MOTH OS
-      os-release identity and the new moth icons in the live filesystem),
-      the UEFI + Secure Boot boot smoke tests, the TV ISO squashfs checks and
-      its UEFI boot smoke test, and the published 13.x apt repository have
-      passed. Full QEMU desktop, TV auto-start and in-place upgrade from the
-      12.x series verification is still pending.</p>
+      For MOTH OS 13.0.9, the build-time checks (MOTH_13 volume label, MOTH OS
+      os-release identity and the new moth icons in the live filesystem), the
+      UEFI + Secure Boot boot smoke tests, the TV ISO squashfs checks and its
+      UEFI boot smoke test, and the published 13.0.9 apt repository passed.
+      Full QEMU verification also passed for the i386 console ISO, the Yami
+      Wayland desktop on amd64, the TV edition (live Kodi auto-start, exit,
+      relaunch, offline TV install and installed Kodi auto-start) and an
+      in-place 12.5.0 → 13.0.9 <code>apt full-upgrade</code> (state, custom
+      firewall and MOTH branding migrated and preserved across reboot).</p>
       <table>
         <thead><tr><th>Test</th><th>Result</th></tr></thead>
         <tbody>
@@ -813,7 +816,8 @@ zstd -d moth-13-i386.img.zst -o moth.img
           <tr><td>MOTH OS 13.0.6</td><td class="ok">full build passed for the i386 and amd64 desktop ISOs, the TV ISO, disk images and rootfs tarballs; squashfs checks confirm NetworkManager, <code>nmcli</code>/<code>nmtui</code>, MediaTek/Realtek NIC firmware, PulseAudio/ALSA tools (<code>pulseaudio</code>, <code>pactl</code>, <code>alsamixer</code>, <code>pavucontrol</code>, <code>moth-audio-init</code>) and Intel SOF firmware; amd64 UEFI + Secure Boot boots reach <code>moth login:</code>, the QEMU live-Internet smoke test gets DHCP, DNS and HTTP to deb.debian.org through NetworkManager, the TV ISO boots under UEFI, deshell 0.2.2 adds the network panel indicator, and the signed 13.0.6 apt repository is published at <code>https://moth.nl0.net/repo</code></td></tr>
           <tr><td>MOTH OS 13.0.5</td><td class="ok">full build passed for the i386 and amd64 desktop ISOs, the TV ISO, disk images and rootfs tarballs; squashfs checks confirm NetworkManager, <code>nmcli</code>/<code>nmtui</code>, MediaTek and Realtek NIC firmware; amd64 UEFI + Secure Boot boots reach <code>moth login:</code>, the QEMU live-Internet smoke test gets DHCP, DNS and HTTP to deb.debian.org through NetworkManager, the TV ISO boots under UEFI, deshell 0.2.2 adds the network panel indicator, and the signed 13.0.5 apt repository is published at <code>https://moth.nl0.net/repo</code></td></tr>
           <tr><td>MOTH OS 13.0.4</td><td class="ok">full build passed for the i386 and amd64 desktop ISOs, disk images and rootfs tarballs; amd64 UEFI + Secure Boot boots (ISO and raw disk image) reach the <code>moth login:</code> prompt, the signed 13.0.4 apt repository is published with <code>moth-tv</code>, and the TV edition build passes its squashfs checks (Kodi 20 and the IPTV/inputstream/CEC/IR stack, <code>DESKTOP=tv</code>, <code>/etc/moth/live-tv</code>, wrapper, splash, launcher entry, no browser) and boots under UEFI to <code>moth login:</code>; normal amd64 media keep Helium and carry no <code>moth-tv</code> stack</td></tr>
-          <tr><td>MOTH OS 13 TV edition</td><td>build-time checks and the UEFI boot smoke test to <code>moth login:</code> pass for <code>moth-13-amd64-tv.iso</code> (squashfs contains <code>moth-tv</code>, Kodi 20, IPTV/inputstream/CEC/IR packages, <code>DESKTOP=tv</code>, <code>/etc/moth/live-tv</code>, wrapper, splash and launcher entry, and no browser; normal amd64 media keep Helium and no <code>moth-tv</code> stack). Full QEMU Kodi auto-start, exit-to-desktop and TV install verification are still pending</td></tr>
+          <tr><td>MOTH OS 13.0.9</td><td class="ok">full build passed for the i386 and amd64 desktop ISOs, the TV ISO, disk images and rootfs tarballs; amd64 UEFI + Secure Boot boots reach <code>moth login:</code>, the QEMU live-Internet smoke test gets DHCP, DNS and HTTP to deb.debian.org through NetworkManager, and the signed 13.0.9 apt repository is published at <code>https://moth.nl0.net/repo</code>; QEMU checks pass for the i386 console ISO (256 MB), the Yami Wayland desktop on amd64, the TV edition, and an in-place 12.5.0 → 13.0.9 <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code> (old apt/keyring/profile/xinit files and conffiles cleaned, state and customised firewall migrated to <code>/etc/moth</code>, MOTH OS branding written, and all of it preserved across reboot)</td></tr>
+          <tr><td>MOTH OS 13 TV edition</td><td class="ok">build-time checks and the UEFI boot smoke test to <code>moth login:</code> pass for <code>moth-13-amd64-tv.iso</code> (squashfs contains <code>moth-tv</code>, Kodi 20, IPTV/inputstream/CEC/IR packages, <code>DESKTOP=tv</code>, <code>/etc/moth/live-tv</code>, wrapper, splash and launcher entry, and no browser; normal amd64 media keep Helium and no <code>moth-tv</code> stack). QEMU passes for live TV auto-start into Kodi, exiting to Openbox + deshell, relaunching Kodi, offline install from the TV ISO and auto-start of installed Kodi; <code>/etc/localtime</code> is the Debian <code>Etc/UTC</code> link on live and installed systems</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin-top:16px">

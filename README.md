@@ -394,13 +394,18 @@ It takes effect at the next boot.
 - Debian 12 is the last bootable 32-bit Debian; LTS support ends June 2028.
 - Verification logs and screenshots for the 12.x series remain at
   [moth-verification](https://github.com/qqqqr250/moth-verification). For
-  MOTH OS 13.0.6 the full build passes its image checks (including
+  MOTH OS 13.0.9 the full build passes its image checks (including
   NetworkManager, nmcli/nmtui, Wi-Fi/NIC firmware, PulseAudio/ALSA tools and
   Intel SOF firmware inside the squashfs), the amd64 UEFI and Secure Boot
   boots reach the login prompt, the TV ISO checks and UEFI boot pass, the QEMU
   live-Internet smoke test gets DHCP, DNS and HTTP to deb.debian.org through
-  NetworkManager, and the signed 13.0.6 apt repository is published at
-  https://moth.nl0.net/repo.
+  NetworkManager, and the signed 13.0.9 apt repository is published at
+  https://moth.nl0.net/repo. Full QEMU verification on 13.0.9 passed for the
+  i386 console ISO, the Yami Wayland desktop on amd64, the TV edition (live
+  Kodi auto-start, exit to Openbox + deshell, relaunch, offline TV install and
+  installed Kodi auto-start), and an in-place 12.5.0 -> 13.0.9
+  `sudo apt update && sudo apt full-upgrade` with state, custom firewall and
+  branding migration across reboot.
 
 ## License
 
