@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Package version to publish (must be higher than installed, e.g. 13.0.6)
+        description: Package version to publish (must be higher than installed, e.g. 13.0.9)
         required: true
-        default: "13.0.6"
+        default: "13.0.9"
 
 permissions:
   contents: write

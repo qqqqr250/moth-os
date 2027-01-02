@@ -21,9 +21,9 @@ and download **one** file:
 
 | Your PC | File |
 |---|---|
-| 64-bit PC (most PCs) | [`moth-13-amd64-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.6/moth-13-amd64-desktop.iso) |
-| 64-bit PC as a TV / media center (amd64 only) | [`moth-13-amd64-tv.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.6/moth-13-amd64-tv.iso) |
-| Old 32-bit PC | [`moth-13-i386-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.6/moth-13-i386-desktop.iso) |
+| 64-bit PC (most PCs) | [`moth-13-amd64-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.9/moth-13-amd64-desktop.iso) |
+| 64-bit PC as a TV / media center (amd64 only) | [`moth-13-amd64-tv.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.9/moth-13-amd64-tv.iso) |
+| Old 32-bit PC | [`moth-13-i386-desktop.iso`](https://github.com/qqqqr250/moth-os/releases/download/v13.0.9/moth-13-i386-desktop.iso) |
 
 All three are the same live system (console, installer and desktop); the TV
 ISO additionally carries Kodi and the media-center stack for offline installs.
@@ -32,7 +32,7 @@ Write the ISO to a USB stick or CD-RW, boot it and log in as `user` / `live`
 (autologin on tty1, passwordless `sudo`):
 
 ```sh
-sha256sum -c SHA256SUMS-v13.0.6                   # optional: check the file
+sha256sum -c SHA256SUMS-v13.0.9                   # optional: check the file
 sudo dd if=moth-13-amd64-desktop.iso of=/dev/sdX bs=4M status=progress conv=fsync
 ```
 
@@ -81,8 +81,8 @@ with the `moth-*` update packages already installed:
 |---|---|
 | `moth-13-<arch>.img.zst` | Raw MBR/ext4 disk image with GRUB and the desktop included — `dd` it to a disk, no installer. The amd64 image also carries an EFI System Partition and boots on UEFI/Secure Boot. It autologins `user` on tty1 and starts the desktop; `Ctrl+Alt+F2` gives a console. |
 | `moth-13-<arch>-rootfs.tar.zst` | Root filesystem tarball with the desktop included (for chroot or containers). |
-| `SHA256SUMS-v13.0.6`, `MANIFEST.txt` | Checksums and sizes of the release files. |
-| Legacy 12.x transitional repository package | In the v13.0.6 release assets (filename kept for compatibility); pulls in `moth-repo`, which switches apt to `/etc/apt/sources.list.d/moth.list` and `moth-keyring`. |
+| `SHA256SUMS-v13.0.9`, `MANIFEST.txt` | Checksums and sizes of the release files. |
+| Legacy 12.x transitional repository package | In the v13.0.9 release assets (filename kept for compatibility); pulls in `moth-repo`, which switches apt to `/etc/apt/sources.list.d/moth.list` and `moth-keyring`. |
 
 ## What MOTH OS 13 adds
 
@@ -108,9 +108,10 @@ and evolves them into one coherent system:
   are also installed as wrappers.
 - **Keyring package and migration.** `moth-keyring` owns
   `/usr/share/keyrings/moth-archive-keyring.gpg`; `moth-repo` depends on it
-  and installs `/etc/apt/sources.list.d/moth.list`. Normal apt upgrades migrate
-  systems from the 12.x series in place; empty transitional packages keep the
-  12.x package names installable and depend on the new `moth-*` packages.
+  and installs `/etc/apt/sources.list.d/moth.list`. In-place `apt full-upgrade`
+  upgrades migrate systems from the 12.x series; empty transitional packages
+  keep the 12.x package names installable and depend on the new `moth-*`
+  packages.
 - **MOTH OS TV edition (amd64 only).** A dedicated `moth-13-amd64-tv.iso`
   live media-center image and a **MOTH OS TV (Kodi)** desktop choice in both
   installers. Kodi 20 starts automatically on tty1 inside the normal MOTH X11
@@ -213,7 +214,7 @@ deb [signed-by=/usr/share/keyrings/moth-archive-keyring.gpg] https://moth.nl0.ne
 Installed systems update in place — no reinstall for a new MOTH OS release:
 
 ```sh
-sudo apt update && sudo apt upgrade
+sudo apt update && sudo apt full-upgrade
 ```
 
 Debian security updates come from Debian's own repositories, as usual. The
@@ -244,8 +245,9 @@ key is also published at
 and verify `InRelease` with
 `gpgv --keyring /usr/share/keyrings/moth-archive-keyring.gpg InRelease`.
 
-The current package set is **13.0.6**. A normal upgrade from the 12.x series
-migrates in place:
+The current package set is **13.0.9**. An in-place upgrade from the 12.x
+series (or an earlier 13.x release) with
+`sudo apt update && sudo apt full-upgrade` migrates in place:
 
 - Empty transitional packages keep the 12.x package names installable; they
   depend on `moth-base`, `moth-desktop`, `moth-browser`, `moth-repo` and
